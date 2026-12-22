@@ -130,6 +130,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
 #touch button{min-height:0;padding:0;background:rgba(30,44,28,.8);font-size:18px}
 #touch .act{display:grid;grid-template-columns:repeat(3,58px);gap:8px;align-items:center;justify-items:center;pointer-events:auto;touch-action:none}#touch .act button{width:58px;height:58px;border-radius:50%;font-size:15px;touch-action:none}
 #touch .act .big{grid-column:span 2;width:124px;border-radius:29px;font-size:20px;background:rgba(120,40,30,.85)}
+.fxb{display:block;height:6px;border-radius:3px;background:#0c140b;margin-top:4px;overflow:hidden}.fxb i{display:block;height:100%}#fxL{display:grid;gap:6px}
 .mo{display:none!important}
 @media (pointer:coarse){#touch{display:flex}.pc,#stage #tb kbd,#stage #hot kbd{display:none!important}.mo{display:revert!important}.keys.mo{display:grid!important}}
 #touch .act button.hl{background:#c79a2e;color:#1a1408;font-weight:700;box-shadow:0 0 0 3px rgba(255,220,120,.55)}
@@ -224,6 +225,13 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
       <div class="row"><button id="ltAll" class="on">เก็บทั้งหมด<span class="pc"> (E)</span></button><button id="ltX">ทิ้งไว้ ปิด</button></div>
       <div id="ltL"></div>
     </section>
+    <section class="win" data-p="fix" hidden>
+      <button class="x" aria-label="ปิด">✕</button>
+      <h2>โต๊ะซ่อมอาวุธ</h2>
+      <p class="note" id="fxM"></p>
+      <div id="fxL"></div>
+      <p class="note">ยิ่งเสียหายน้อย ยิ่งใช้วัสดุน้อย · ซ่อมได้เฉพาะอาวุธที่อยู่ในกระเป๋า</p>
+    </section>
     <section class="win" data-p="stash" hidden>
       <button class="x" aria-label="ปิด">✕</button>
       <h2>ลังเก็บของ <small id="stWt"></small></h2>
@@ -300,7 +308,7 @@ const D4=[[1,0],[-1,0],[0,1],[0,-1]];
 /* ขนาดแผนที่: โลกจริงสูง WY ช่อง ใต้ลงไป (y>=WY) เป็นห้องชั้น 2 ที่ซ่อนไว้ ห้องละช่อง 18x11
    ห้องชั้น 2 ใช้ตารางเดียวกับโลก (ของ ซอมบี้ เซฟ เล่นด้วยกัน จึงทำงานเหมือนเดิม) แต่ตอนวาดจะย้ายไปอยู่บนอาคารจริง
    เซฟเก่าที่ไม่มีขนาดบันทึกไว้ = แผนที่เดิม 128x96 ไม่มีชั้น 2 */
-const MW=192,MH=194,MWY=144,UCW=18,UCH=11,UCN=10,UMAX=40,UH=1.62,MAPV=3;
+const MW=192,MH=194,MWY=144,UCW=18,UCH=11,UCN=10,UMAX=40,UH=1.62,MAPV=4;
 let W=MW,H=MH,WY=MWY,VOS=[];
 const VO0={x:0,y:0,z:0,u:-1};
 function setSize(w,h,wy){W=w;H=h;WY=wy}
@@ -318,7 +326,7 @@ const CROPS={tomato:{n:'มะเขือเทศ',seed:'sTomato',time:30,y:[2
 const WEP={fists:{n:'มือเปล่า',d:12,cd:.45,r:1.1,arc:.7},knife:{n:'มีดทำครัว',d:18,cd:.3,r:1.05,arc:.55,dur:40,c:'#c9ccd1'},baton:{n:'ไม้กระบอง',d:22,cd:.42,r:1.4,arc:.9,dur:60,c:'#222'},bat:{n:'ไม้เบสบอล',d:27,cd:.5,r:1.65,arc:1.1,dur:50,c:'#c0925a'},crowbar:{n:'ชะแลง',d:30,cd:.55,r:1.45,arc:.9,dur:90,c:'#b8342a'},machete:{n:'มีดพร้า',d:38,cd:.45,r:1.45,arc:1.05,dur:55,c:'#d6d9de'},axe:{n:'ขวานเหล็ก',d:34,cd:.6,r:1.6,arc:1,dur:60,c:'#9aa0a8',axe:1},hatchet:{n:'ขวานทำมือ',d:20,cd:.55,r:1.35,arc:.85,dur:35,c:'#8a8f96',axe:1},spear:{n:'หอกไม้',d:24,cd:.6,r:2.6,arc:.3,dur:30,c:'#cfd3d8'},nailbat:{n:'ไม้ตอกตะปู',d:33,cd:.5,r:1.65,arc:1.1,dur:45,c:'#a0764a'},sledge:{n:'ค้อนปอนด์',d:58,cd:1,r:1.8,arc:1.35,dur:70,kb:28,c:'#555'},pistol:{n:'ปืนพก',d:60,cd:.5,r:9,gun:1,mag:12,rl:1.6,dur:200,c:'#222'},rifle:{n:'ปืนไรเฟิล',d:110,cd:1.1,r:14,gun:1,rifle:1,mag:5,rl:2.6,dur:120,c:'#3a2a1c'},shotgun:{n:'ปืนลูกซอง',d:16,pel:7,spr:.36,cd:.9,r:6.5,gun:1,rifle:1,mag:6,rl:3,dur:110,kb:30,c:'#3a2a1c',at:'shell'},mp5:{n:'ปืน MP5',d:16,cd:.11,r:10,gun:1,rifle:1,auto:1,mag:30,rl:2.2,dur:260,c:'#1e1e1e',at:'smg'}};
 /* ชนิดกระสุนของปืนแต่ละกระบอก: ปืนพก/ไรเฟิล = ammo · ลูกซอง = shell · MP5 = smg */
 const AK=w=>(w&&w.at)||'ammo';
-const BUILD=[{k:'plot',n:'แปลงผัก',cost:{wood:2}},{k:'wall',n:'กำแพงไม้',cost:{wood:3,nail:2},hp:120},{k:'door',n:'ประตู',cost:{wood:4,nail:2},hp:100},{k:'bed',n:'เตียง',cost:{wood:4,scrap:1}},{k:'barrel',n:'ถังรองน้ำฝน',cost:{wood:3,scrap:2}},{k:'fire',n:'กองไฟ',cost:{wood:3}},{k:'bench',n:'โต๊ะช่าง',cost:{wood:4,nail:3}},{k:'fence',n:'รั้วเตี้ย (กระโดดข้ามได้)',cost:{wood:2,nail:1},hp:60},{k:'tent',n:'เต็นท์ (ย้ายฐาน)',cost:{tent:1}},{k:'stash',n:'ลังเก็บของ',cost:{wood:4,nail:2}}];
+const BUILD=[{k:'plot',n:'แปลงผัก',cost:{wood:2}},{k:'wall',n:'กำแพงไม้',cost:{wood:3,nail:2},hp:120},{k:'door',n:'ประตู',cost:{wood:4,nail:2},hp:100},{k:'bed',n:'เตียง',cost:{wood:4,scrap:1}},{k:'barrel',n:'ถังรองน้ำฝน',cost:{wood:3,scrap:2}},{k:'fire',n:'กองไฟ',cost:{wood:3}},{k:'bench',n:'โต๊ะช่าง',cost:{wood:4,nail:3}},{k:'fence',n:'รั้วเตี้ย (กระโดดข้ามได้)',cost:{wood:2,nail:1},hp:60},{k:'tent',n:'เต็นท์ (ย้ายฐาน)',cost:{tent:1}},{k:'stash',n:'ลังเก็บของ',cost:{wood:4,nail:2}},{k:'wbench',n:'โต๊ะซ่อมอาวุธ',cost:{wood:4,nail:4,scrap:4}}];
 const CRAFT=[
  {k:'hatchet',n:'ขวานทำมือ',cost:{wood:2,nail:2},d:'ใช้โค่นต้นไม้ และใช้เป็นอาวุธได้'},
  {k:'spear',n:'หอกไม้',cost:{wood:3},d:'อาวุธที่ตีได้ไกลกว่าปกติ'},
@@ -659,7 +667,7 @@ function addSurvivor(bi){
 }
 
 /* ---------- world helpers ---------- */
-const SOL={stair:1,stash:1,tree:1,hwall:1,wall:1,box:1,barrel:1,bench:1,fence:1,lamp:1,pbench:1,barr:1,rock:1,hay:1,table:1,sofa:1};
+const SOL={wbench:1,stair:1,stash:1,tree:1,hwall:1,wall:1,box:1,barrel:1,bench:1,fence:1,lamp:1,pbench:1,barr:1,rock:1,hay:1,table:1,sofa:1};
 /* ของเตี้ยที่กระโดดข้ามได้ */
 const LOWT={fence:1,pbench:1,barr:1,rock:1,hay:1,table:1,sofa:1};
 const VH={fence:.55,pbench:.5,barr:.6,rock:.5,hay:.78,table:.76,sofa:.6,car:1.12,crate:.76,bin:.82,counter:.96,desk:.76};
@@ -702,7 +710,20 @@ function equipBag(k){if(!(S.inv[k]>0)||!BAGS[k])return;S.inv[k]--;if(S.bag)add(S
 const afford=c=>{const b=NB();return Object.entries(c).every(([k,v])=>cnt(k,b)>=v)};
 const costTxt=c=>Object.entries(c).map(([k,v])=>NAMES[k]+' '+v).join(' · ');
 const wep=()=>S.eq>=0&&S.weps[S.eq]?WEP[S.weps[S.eq].k]:WEP.fists;const ewk=e=>e===S.p?(S.eq>=0&&S.weps[S.eq]?S.weps[S.eq].k:'fists'):(e.wk||'fists'),ewp=e=>WEP[ewk(e)]||WEP.fists,eqd=e=>ewk(e)!=='fists';
-const hasAxe=()=>S.weps.some(w=>WEP[w.k].axe);
+const hasAxe=()=>S.weps.some(w=>WEP[w.k].axe&&!(w.d<=0));
+const brk=w=>msg(WEP[w.k].n+'พังอยู่ ต้องซ่อมที่โต๊ะซ่อมอาวุธก่อน','bad');
+/* วัสดุที่ใช้ซ่อมจากพังจนเต็ม: เสียหายน้อยก็ใช้น้อยลงตามสัดส่วน */
+const FIX={knife:{scrap:2},baton:{scrap:1,nail:1},bat:{wood:2,nail:1},crowbar:{scrap:3},machete:{scrap:3},axe:{wood:1,scrap:2},hatchet:{wood:1,nail:1},spear:{wood:2},nailbat:{wood:1,nail:3},sledge:{wood:1,scrap:3},pistol:{scrap:4,nail:2},rifle:{wood:1,scrap:5,nail:3},shotgun:{wood:1,scrap:5,nail:3},mp5:{scrap:6,nail:4}};
+const fixCost=w=>{const f=1-Math.max(0,w.d)/WEP[w.k].dur;return Object.fromEntries(Object.entries(FIX[w.k]||{scrap:2}).map(([k,v])=>[k,Math.max(1,Math.ceil(v*f-1e-9))]))};
+function nearFix(){const p=S.p;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const x=tl(p.x)+dx,y=tl(p.y)+dy;if(inb(x,y)&&S.obj[I(x,y)]?.t==='wbench')return true}return false}
+function fixWep(i){const w=S.weps[i];if(!w||!started||S.over||S.p.dead)return;const d=WEP[w.k];if(!nearFix()){setP(null);return}if(w.d>=d.dur)return;
+ const c=fixCost(w);if(!afford(c)){msg('วัสดุไม่พอ: '+costTxt(c),'bad');return}
+ const b=NB();for(const[k,v]of Object.entries(c))use(k,v,b);w.d=d.dur;w.lw=0;if(S.eq<0)S.eq=i;
+ fxt(S.p.x,S.p.y-16,'ซ่อม'+d.n,'#e6c25a');msg('ซ่อม'+d.n+'แล้ว ใช้ได้เหมือนใหม่','good');renderUI(true)}
+function fixUI(){if(!nearFix()){setP(null);return}const nb=NB();
+ setH($('fxM'),'วัสดุที่มี: '+['wood','nail','scrap'].map(k=>NAMES[k]+' '+cnt(k,nb)).join(' · ')+(nb?' (รวมในลัง)':''),'fxM');
+ setH($('fxL'),S.weps.map((w,i)=>({w,i,q:w.d/WEP[w.k].dur})).sort((a,b)=>a.q-b.q).map(({w,i,q})=>{const d=WEP[w.k],full=w.d>=d.dur,c=full?null:fixCost(w),pc=Math.max(0,Math.round(q*100));
+  return`<div class="lr">${icon(w.k)}<span>${d.n}${S.eq===i?' (ถืออยู่)':''}<small>${w.d<=0?'<b style="color:#ff8a7a">พัง</b>':'สภาพ '+pc+'%'}${c?' · ใช้ '+costTxt(c):''}</small><i class="fxb"><i style="width:${pc}%;background:${pc<=20?'#e2513a':pc<=50?'#e0b03a':'#7fb35a'}"></i></i></span>${full?'<button disabled>สมบูรณ์</button>':`<button data-w="${i}" class="${afford(c)?'on':''}" ${afford(c)?'':'disabled'}>${afford(c)?'ซ่อม':'วัสดุไม่พอ'}</button>`}</div>`}).join('')||'<p class="note">ไม่มีอาวุธในกระเป๋า</p>','fxL')}
 function nearBench(){const p=S.p;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const x=tl(p.x)+dx,y=tl(p.y)+dy;if(inb(x,y)&&S.obj[I(x,y)]?.t==='bench')return true}return false}
 function craft(k){const c=CRAFT.find(r=>r.k===k);if(!c||!started||S.over)return;
  if(c.bench&&!nearBench()){msg('ต้องอยู่ใกล้โต๊ะช่างถึงจะทำ'+c.n+'ได้','bad');return}
@@ -962,7 +983,7 @@ function actFor(x,y){
    if(o.m&&o.fr)return{l:'เก็บมะม่วง',d:1,f:()=>{if(!o.fr)return;o.fr=0;o.rg=48;const n=R(2,3);add('mango',n);fxt((x+.5)*T,(y+.5)*T,'+'+n+' มะม่วง','#f2b632')}};
    if(o.m)return{l:'ต้นมะม่วง (ผลกำลังออกใหม่)',no:1};
    if(!hasAxe())return{l:'ต้องมีขวานถึงจะโค่นต้นไม้ได้ · '+KT('กด C คราฟขวานทำมือ','คราฟขวานทำมือในหน้าคราฟต์'),no:1};
-   {const good=S.weps.some(w=>w.k==='axe');return{l:'โค่นต้นไม้',chop:1,face:Math.atan2((y+.5)*T-p.y,(x+.5)*T-p.x),d:good?1.6:2.4,f:()=>{if(S.obj[i]!==o)return;S.obj[i]=null;const n=good?4:3;add('wood',n);fxt((x+.5)*T,(y+.5)*T,'+'+n+' ไม้','#e6c25a');S.g.chop=1;p.rest=Math.max(0,p.rest-3)}}}
+   {const good=S.weps.some(w=>w.k==='axe'&&!(w.d<=0));return{l:'โค่นต้นไม้',chop:1,face:Math.atan2((y+.5)*T-p.y,(x+.5)*T-p.x),d:good?1.6:2.4,f:()=>{if(S.obj[i]!==o)return;S.obj[i]=null;const n=good?4:3;add('wood',n);fxt((x+.5)*T,(y+.5)*T,'+'+n+' ไม้','#e6c25a');S.g.chop=1;p.rest=Math.max(0,p.rest-3)}}}
   case 'box':return o.loot>0?{l:(o.sr?'ดูของที่เหลือใน':'ค้น')+BOXN[o.k],d:o.sr?.15:o.k==='car'?1.8:1.3,f:()=>openLoot(i)}:{l:BOXN[o.k]+' ว่างเปล่า',no:1,far:1};
   case 'plot':
    if(o.c&&o.g>=CROPS[o.c].time)return{l:'เก็บเกี่ยว'+CROPS[o.c].n,d:1.2,f:()=>harvest(o,x,y,'คุณ')};
@@ -972,6 +993,7 @@ function actFor(x,y){
   case 'barrel':return o.w>=1?{l:'ตักน้ำจากถัง ('+Math.floor(o.w)+')',d:1,f:()=>{const n=Math.floor(o.w);o.w-=n;add('water',n)}}:null;
   case 'stair':return{l:o.d?'ลงบันไดไปชั้นล่าง':'ขึ้นบันไดไปชั้น 2',d:.45,f:()=>useStair(o,x,y)};
   case 'bench':return{l:'โต๊ะช่าง · เปิดเมนูคราฟต์',d:.05,f:()=>setP('craft')};
+  case 'wbench':return{l:'โต๊ะซ่อมอาวุธ · เปิดหน้าซ่อม',d:.05,f:()=>setP('fix')};
   case 'stash':return{l:'เปิดลังเก็บของ',d:.05,f:()=>CO.guest?msg('ลังเก็บของเป็นของหัวหน้าห้อง','bad'):setP('stash')};
   case 'pile':return{l:'ดูของบนพื้น',d:.3,f:()=>openLoot(i)};
   case 'fire':return p.rest<95?{l:'นั่งพักข้างกองไฟ (แรง +30)',d:4,f:()=>{p.rest=Math.min(100,p.rest+30);fxt(p.x,p.y,'+30 แรง','#ffd27a')}}:{l:'กองไฟ (แรงเต็มแล้ว)',no:1,far:1};
@@ -992,7 +1014,7 @@ function getInteract(){
   let d=Math.hypot((x+.5)*T-p.x,(y+.5)*T-p.y);if(d>T*1.6)continue;if(x===mx&&y===my&&mouseAim())d-=40;const ang=Math.abs(((Math.atan2((y+.5)*T-p.y,(x+.5)*T-p.x)-p.f+Math.PI*3)%(Math.PI*2))-Math.PI);d+=ang*6;if(a.no)d+=a.far?60:30;if(d<bd){bd=d;best=a}}
  return best;
 }
-const VERB=[['ค้นหมด','ว่าง'],['ค้น','ค้น'],['ดูของ','ดูของ'],['โค่น','ตัด'],['เก็บเกี่ยว','เก็บ'],['เก็บ','เก็บ'],['ปลูก','ปลูก'],['รดน้ำ','รดน้ำ'],['ตักน้ำ','ตักน้ำ'],['ดื่ม','ดื่ม'],['นอน','นอน'],['งีบ','นอน'],['นั่งพัก','พัก'],['ชวน','ชวน'],['เปิดลัง','เปิด'],['โต๊ะช่าง','คราฟต์'],['ขึ้น','ขึ้น'],['ลง','ลง']];
+const VERB=[['ค้นหมด','ว่าง'],['ค้น','ค้น'],['ดูของ','ดูของ'],['โค่น','ตัด'],['เก็บเกี่ยว','เก็บ'],['เก็บ','เก็บ'],['ปลูก','ปลูก'],['รดน้ำ','รดน้ำ'],['ตักน้ำ','ตักน้ำ'],['ดื่ม','ดื่ม'],['นอน','นอน'],['งีบ','นอน'],['นั่งพัก','พัก'],['ชวน','ชวน'],['เปิดลัง','เปิด'],['โต๊ะช่าง','คราฟต์'],['โต๊ะซ่อม','ซ่อม'],['ขึ้น','ขึ้น'],['ลง','ลง']];
 function tBtn(id,t,c){const b=$(id);if(b._t!==t){b._t=t;b.textContent=t}if(b._c!==c){b._c=c;b.classList.toggle('hl',c==='hl');b.classList.toggle('dim',c==='dim')}}
 function touchUI(){const p=S.p;if(!started||S.over||p.dead)return;
  if(sel)tBtn('tE','ยกเลิก','hl');else if(p._a)tBtn('tE','กำลังทำ','dim');
@@ -1001,12 +1023,12 @@ function touchUI(){const p=S.p;if(!started||S.over||p.dead)return;
  const w=wep();tBtn('tHit',w.gun?'ยิง':'ตี','');
  tBtn('tR','รีโหลด',!w.gun?'dim':!p.rl&&!(S.weps[S.eq].m>0)&&S.inv[AK(w)]>0?'hl':'')}
 function interact(){if(!started||S.over||S.p._a||paused||S.p.dead)return;const a=getInteract();if(!a)return;if(a.no){msg(a.l);return}
- if(a.chop){/* หยิบขวานขึ้นมาถือ (เลือกขวานเหล็กก่อน) */const w=S.weps,cur=S.eq>=0&&w[S.eq]&&WEP[w[S.eq].k].axe;let i=w.findIndex(x=>x.k==='axe');if(i<0)i=w.findIndex(x=>WEP[x.k].axe);if(i>=0&&(!cur||w[S.eq].k!=='axe'))S.eq=i;S.p._ct=0}
+ if(a.chop){/* หยิบขวานขึ้นมาถือ (เลือกขวานเหล็กก่อน) */const w=S.weps,cur=S.eq>=0&&w[S.eq]&&WEP[w[S.eq].k].axe;let i=w.findIndex(x=>x.k==='axe'&&!(x.d<=0));if(i<0)i=w.findIndex(x=>WEP[x.k].axe&&!(x.d<=0));if(i>=0&&(!cur||w[S.eq].k!=='axe'))S.eq=i;S.p._ct=0}
  S.p._a={t:0,d:a.d,f:a.f,l:a.l,chop:a.chop,face:a.face}}
 function reload(){const p=S.p;if(!started||S.over||p.dead||paused||p.rl)return;const wo=S.eq>=0?S.weps[S.eq]:null,w=wo&&WEP[wo.k];if(!w||!w.gun)return;
  if((wo.m||0)>=w.mag){msg('แม็กกาซีนเต็มแล้ว');return}if(!(S.inv[AK(w)]>0)){msg('ไม่มี'+NAMES[AK(w)]+'สำรอง หาได้จากป้อมตำรวจ ซากรถ หรือคราฟต์ที่โต๊ะช่าง','bad');return}
  p.rl={t:0,d:w.rl,w:wo};p._a=null;fxt(p.x,p.y-18,'รีโหลด…','#e6c25a');renderUI(true)}
-function swapWep(i){if(!started||S.over||S.p.dead)return;if(i==null)i=S.eq+1>=S.weps.length?-1:S.eq+1;if(i>=S.weps.length)return;S.eq=i;S.p.rl=null;msg('ถือ'+wep().n+(wep().gun?' · แม็ก '+(S.weps[S.eq].m||0)+'/'+wep().mag:''))}
+function swapWep(i){if(!started||S.over||S.p.dead)return;if(i==null){i=S.eq+1;while(i<S.weps.length&&S.weps[i].d<=0)i++;if(i>=S.weps.length)i=-1}if(i>=S.weps.length)return;if(i>=0&&S.weps[i].d<=0){brk(S.weps[i]);return}S.eq=i;S.p.rl=null;msg('ถือ'+wep().n+(wep().gun?' · แม็ก '+(S.weps[S.eq].m||0)+'/'+wep().mag:''))}
 /* ทิ้งของ: วางเป็นกองไว้ที่พื้น กลับมาเก็บได้ */
 /* ใช้ของชิ้นที่เลือกในกระเป๋า */
 function useItem(k){const p=S.p;if(GEAR[k])return wearG(k);if(BAGS[k])return equipBag(k);if(k==='flashlight'||k==='torch')return toggleLight(k);if(k==='water')return drink();if(k==='bandage')return heal();if(k==='anti'||k==='pain')return med(k);
@@ -1016,7 +1038,7 @@ const USABLE=k=>!!(GEAR[k]||BAGS[k]||FOOD[k]||['water','bandage','anti','pain','
 /* ---------- แถบลัด 4 ช่อง ----------
    อาวุธ: ติดป้าย h บนตัวอาวุธ (0/1 = ช่อง, -1 = เอาออกจากแถบเอง) · ของกิน/ยา: S.hot[0..1] ถ้าไม่ได้ตั้งไว้เกมเลือกให้ */
 const HOTOK=k=>USABLE(k)&&!GEAR[k]&&!BAGS[k];
-function hotW(s){let i=S.weps.findIndex(w=>w.h===s);if(i<0){i=S.weps.findIndex(w=>w.h==null);if(i>=0)S.weps[i].h=s}return i}
+function hotW(s){let i=S.weps.findIndex(w=>w.h===s);if(i<0){i=S.weps.findIndex(w=>w.h==null&&!(w.d<=0));if(i>=0)S.weps[i].h=s}return i}
 function hotK(s){const h=S.hot||(S.hot=[null,null]);if(h[s])return h[s];return(s?['bandage','pain','anti']:[...EAT.filter(k=>k!=='rice'),'water']).find(k=>S.inv[k]>0&&h[1-s]!==k)||null}
 function hotSetW(i,s){const w=S.weps[i];if(!w)return;if(w.h===s){w.h=-1;return}const o=w.h;S.weps.forEach(x=>{if(x!==w&&x.h===s)x.h=o===0||o===1?o:-1});w.h=s;msg(WEP[w.k].n+' อยู่ช่องลัด '+(s+1)+' แล้ว','good')}
 function hotSetK(k,s){const h=S.hot||(S.hot=[null,null]);if(h[s]===k){h[s]=null;return}if(h[1-s]===k)h[1-s]=null;h[s]=k;msg(NAMES[k]+' อยู่ช่องลัด '+(s+3)+' แล้ว','good')}
@@ -1025,7 +1047,7 @@ function hotUse(n){if(!started||S.over||paused||S.p.dead)return;
  else{const k=hotK(n-2);if(!k){invCat=n===2?'food':'med';setP('inv');msg('ช่องนี้ว่าง เลือกของในกระเป๋าแล้วกด "ช่องลัด '+(n+1)+'"');return}if(!(S.inv[k]>0)){msg(NAMES[k]+'หมดแล้ว','bad');return}useItem(k)}
  renderUI(true)}
 function hotUI(){let h='';
- for(let n=0;n<4;n++){if(n<2){const i=hotW(n),w=S.weps[i],d=w&&WEP[w.k];h+=`<button data-n="${n}" class="tl${w?S.eq===i?' on':'':' e'}" aria-label="ช่องลัด ${n+1} ${d?d.n:'ว่าง'}"><kbd>${n+1}</kbd>${w?icon(w.k)+(d.gun?`<b>${w.m||0}</b>`:'')+`<span class="du"><i style="width:${Math.round(w.d/d.dur*100)}%"></i></span>`:'<small>อาวุธ</small>'}</button>`}
+ for(let n=0;n<4;n++){if(n<2){const i=hotW(n),w=S.weps[i],d=w&&WEP[w.k];h+=`<button data-n="${n}" class="tl${w?S.eq===i?' on':'':' e'}" aria-label="ช่องลัด ${n+1} ${d?d.n:'ว่าง'}"><kbd>${n+1}</kbd>${w?icon(w.k)+(w.d<=0?'<b style="color:#ff8a7a">พัง</b>':d.gun?`<b>${w.m||0}</b>`:'')+`<span class="du"><i style="width:${Math.round(w.d/d.dur*100)}%"></i></span>`:'<small>อาวุธ</small>'}</button>`}
   else{const k=hotK(n-2),c=k?S.inv[k]||0:0;h+=`<button data-n="${n}" class="tl${k?c?'':' no':' e'}${n===2?' gap':''}" aria-label="ช่องลัด ${n+1} ${k?NAMES[k]:'ว่าง'}"><kbd>${n+1}</kbd>${k?icon(k)+`<b>${c}</b>`:`<small>${n===2?'อาหาร':'ยา'}</small>`}</button>`}}
  setH($('hot'),h,'hot')}
 const hotBt=(a,b,on)=>`<button data-a="h${a}" class="${on(a)?'on':''}">ช่องลัด ${a+1}</button><button data-a="h${b}" class="${on(b)?'on':''}">ช่องลัด ${b+1}</button>`;
@@ -1044,7 +1066,7 @@ function stRender(){if(stSel&&!((stSel.s==='i'?S.inv:S.stash)[stSel.k]>0))stSel=
 function depW(i){const w=S.weps[i];if(!w)return;S.weps.splice(i,1);if(S.eq===i){S.eq=-1;S.p.rl=null}else if(S.eq>i)S.eq--;S.stashW.push(w)}
 function takeSt(k,c){const all=S.stash[k]||0,n=Math.min(all,c??Infinity);if(!n)return;const room=capW()-carryW(),per=WT[k]??.2;let t=per>0?Math.floor(room/per):n;t=cl(t,1,n);S.stash[k]=all-t;add(k,t);if(t<n)msg('หยิบได้ '+t+' จาก '+n+' (กระเป๋าเต็ม)','bad')}
 function takeStW(i){const w=S.stashW[i];if(!w)return;S.stashW.splice(i,1);S.weps.push(w);if(S.eq<0)S.eq=S.weps.length-1}
-function wearWep(){if(S.eq<0)return;const w=S.weps[S.eq];w.d--;if(w.d<=0){msg(WEP[w.k].n+' พังแล้ว!','bad');S.weps.splice(S.eq,1);S.eq=-1;let b=0;S.weps.forEach((x,i)=>{if(!WEP[x.k].gun&&WEP[x.k].d>b){b=WEP[x.k].d;S.eq=i}})}}
+function wearWep(){if(S.eq<0)return;const w=S.weps[S.eq];w.d--;if(w.d>0&&w.d<=WEP[w.k].dur*.2&&!w.lw){w.lw=1;msg(WEP[w.k].n+'ใกล้พังแล้ว เอาไปซ่อมที่โต๊ะซ่อมอาวุธ','bad')}if(w.d<=0){w.d=0;S.p.rl=null;msg(WEP[w.k].n+'พังแล้ว! เอาไปซ่อมที่โต๊ะซ่อมอาวุธได้','bad');S.eq=-1;let b=0;S.weps.forEach((x,i)=>{if(!WEP[x.k].gun&&!(x.d<=0)&&WEP[x.k].d>b){b=WEP[x.k].d;S.eq=i}})}}
 /* กระโดด (Space): ลอยตัวช่วงสั้นๆ ระหว่างลอยซอมบี้ตะปบไม่โดน ใช้แรง */
 /* ย่อง (Z): เดินช้าลง ซอมบี้มองเห็นได้ใกล้กว่าปกติ */
 function crouch(){const p=S.p;if(!started||S.over||paused||p.dead)return;p.crouch=!p.crouch;msg(p.crouch?'ย่อง: ซอมบี้จะเห็นคุณได้ยากขึ้น':'ลุกขึ้นยืน')}
@@ -1156,7 +1178,7 @@ function tryBuild(x,y){
  S.obj[i]={t:b.k};if(b.hp){S.obj[i].hp=b.hp;S.obj[i].mx=b.hp}if(b.k==='fence'){const fv=t=>['fence','wall','door','hwall'].includes(S.obj[I(x,t)]?.t);S.obj[i].o=(inb(x,y-1)&&fv(y-1))||(inb(x,y+1)&&fv(y+1))?'v':'h'}if(b.k==='tent'){BASE.x=x;BASE.y=y;S.base={x,y};msg('กางเต็นท์แล้ว ฐานย้ายมาที่นี่ ซอมบี้ที่บุกตอนกลางคืนจะมาที่นี่แทน','good')}if(b.k==='plot')Object.assign(S.obj[i],{c:null,g:0,w:0});if(b.k==='barrel')S.obj[i].w=0;
  fxt((x+.5)*T,(y+.5)*T,b.n,'#fff');objT=0;_stC=null;
 }
-function canPlace(b,x,y){if(!inb(x,y))return'นอกแผนที่';const i=I(x,y),t=S.tiles[i];if(t===3)return'วางบนน้ำไม่ได้';if(y>=WY&&!['bed','bench','stash'].includes(b.k))return'บนชั้น 2 วางได้เฉพาะเตียง โต๊ะช่าง และลังเก็บของ';if(S.obj[i])return'ตรงนี้มีของอยู่แล้ว';if(b.k==='plot'&&(t===1||t>=10))return'แปลงผักต้องอยู่บนดิน';
+function canPlace(b,x,y){if(!inb(x,y))return'นอกแผนที่';const i=I(x,y),t=S.tiles[i];if(t===3)return'วางบนน้ำไม่ได้';if(y>=WY&&!['bed','bench','stash','wbench'].includes(b.k))return'บนชั้น 2 วางได้เฉพาะเตียง โต๊ะช่าง โต๊ะซ่อมอาวุธ และลังเก็บของ';if(S.obj[i])return'ตรงนี้มีของอยู่แล้ว';if(b.k==='plot'&&(t===1||t>=10))return'แปลงผักต้องอยู่บนดิน';
  if(Math.hypot((x+.5)*T-S.p.x,(y+.5)*T-S.p.y)>T*5.5)return'ไกลเกินไป';
  if(b.k==='wall'||b.k==='door'||b.k==='barrel'||b.k==='fence'){for(const e of[S.p,...S.sv,...S.zs])if(tl(e.x)===x&&tl(e.y)===y)return'มีคนยืนอยู่ตรงนั้น'}
  if(!afford(b.cost))return'ของไม่พอ: ต้องใช้ '+costTxt(b.cost);return''}
@@ -1277,6 +1299,13 @@ function mkObj(o,x,y){const g=new THREE.Group();{const vf=vo(x*T,y*T);g.position
   case 'plot':g.add(part('box',o.w>0?'#3f2a1a':'#5b3d25',.94,.12,.94,0,.06,0,false));for(let k=0;k<3;k++)g.add(part('box',o.w>0?'#33210f':'#4b311c',.85,.05,.12,0,.13,-.3+k*.3,false));if(o.c){const st=o.g/CROPS[o.c].time;cropMesh(g,o.c,st,-.2,-.15);cropMesh(g,o.c,st,.2,.18)}break;
   case 'barrel':g.add(part('cyl','#2f5f8a',.75,.9,.75,0,.45,0));g.add(part('cyl','#6fb3e0',.62,.02,.62,0,.12+.78*(o.w/12),0,false));g.add(part('cyl','#24496b',.8,.06,.8,0,.9,0,false));break;
   case 'bed':g.add(part('box','#5a3a22',.8,.3,.95,0,.15,0));g.add(part('box','#d9d4c4',.66,.12,.25,0,.36,-.3));g.add(part('box','#4f6fa8',.72,.12,.6,0,.34,.15));break;
+  case 'wbench':g.add(part('box','#565d63',1,.1,.7,0,.74,0));for(const a of[-.36,.36])g.add(part('box','#3a4046',.22,.69,.6,a,.345,0));
+   g.add(part('box','#6b4a2e',1,.72,.06,0,1.15,-.32));                                                        /* แผงแขวนเครื่องมือ */
+   g.add(part('box','#b8bec4',.05,.36,.04,-.34,1.18,-.27,false));g.add(part('box','#b8342a',.05,.16,.05,-.34,.98,-.27,false));
+   g.add(part('box','#c9ccd1',.2,.09,.05,-.12,1.32,-.27,false));g.add(part('box','#c0925a',.05,.34,.04,-.12,1.12,-.27,false));
+   g.add(part('box','#1e1e1e',.36,.07,.05,.24,1.26,-.27,false));g.add(part('box','#1e1e1e',.07,.16,.05,.12,1.17,-.27,false));
+   g.add(part('box','#2f5f8a',.18,.16,.2,-.32,.87,.12,false));g.add(part('box','#9aa0a8',.24,.06,.07,-.32,.97,.12,false));  /* ปากกาจับชิ้นงาน */
+   g.add(part('box','#2a2a2a',.42,.05,.08,.16,.82,.08,false));g.add(part('box','#3a2a1c',.14,.06,.12,.36,.82,.1,false));break;
   case 'bench':g.add(part('box','#8a5a32',1,.1,.7,0,.72,0));for(const[a,b]of[[-.42,-.28],[.42,-.28],[-.42,.28],[.42,.28]])g.add(part('box','#5a3a22',.08,.7,.08,a,.35,b,false));g.add(part('box','#6a6f5a',.3,.12,.2,-.25,.83,.05,false));g.add(part('box','#9aa0a8',.06,.06,.4,.2,.8,-.1,false));g.add(part('box','#c0925a',.05,.05,.35,.3,.8,.1,false));break;
   case 'fence':{const hz=o.o!=='v',c=o.hp/o.mx<.5?'#6a4e32':'#8a6a45';for(const s of[-.44,0,.44])g.add(part('box','#5e452c',.1,.78,.1,hz?s:0,.39,hz?0:s));for(const yy of[.3,.6])g.add(part('box',c,hz?1.02:.07,.09,hz?.07:1.02,0,yy,0));break}
   case 'lamp':{g.add(part('cyl','#3a3d40',.1,2.7,.1,0,1.35,0));g.add(part('box','#3a3d40',.55,.06,.06,.25,2.66,0,false));const l=new THREE.Mesh(G.box,lampM);l.scale.set(.26,.07,.16);l.position.set(.5,2.6,0);g.add(l);g.add(part('cyl','#2a2c2e',.22,.12,.22,0,.06,0,false));g.rotation.y=(h%4)*Math.PI/2;break}
@@ -1711,7 +1740,7 @@ let invSel=null;
 let invCat='all';
 $('invAct').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||!invSel)return;const a=b.dataset.a;
  if(/^h[0-3]$/.test(a)){const n=+a[1];if(n<2)hotSetW(+invSel.slice(1),n);else hotSetK(invSel,n-2);renderUI(true);return}
- if(invSel[0]==='W'){const i=+invSel.slice(1);if(a==='eq'){S.eq=S.eq===i?-1:i;S.p.rl=null}else if(a==='rl'){if(S.eq!==i){S.eq=i;S.p.rl=null}reload()}else if(a==='dw'){dropIt(null,i);invSel=null}renderUI(true);return}
+ if(invSel[0]==='W'){const i=+invSel.slice(1);if((a==='eq'||a==='rl')&&S.weps[i]&&S.weps[i].d<=0){brk(S.weps[i]);return}if(a==='eq'){S.eq=S.eq===i?-1:i;S.p.rl=null}else if(a==='rl'){if(S.eq!==i){S.eq=i;S.p.rl=null}reload()}else if(a==='dw'){dropIt(null,i);invSel=null}renderUI(true);return}
  const k=invSel,n=S.inv[k]||0;
  if(a==='use')useItem(k);else if(a==='seed'){const c=Object.keys(CROPS).find(c=>CROPS[c].seed===k);if(c){S.seed=c;msg('จะปลูก'+CROPS[c].n+'เป็นอย่างแรก')}}else if(a==='d1')dropIt(k,null,1);else if(a==='dh')dropIt(k,null,Math.ceil(n/2));else if(a==='da')dropIt(k,null,n);
  if(!(S.inv[k]>0))invSel=null;renderUI(true)});
@@ -1743,6 +1772,7 @@ function setP(p){panel=p;document.querySelectorAll('.win').forEach(w=>w.hidden=w
 const togP=p=>setP(panel===p?null:p);
 $('tb').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b&&started)togP(b.dataset.p)});
 document.querySelectorAll('.win>.x').forEach(b=>b.onclick=()=>setP(null));
+$('fxL').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(b)fixWep(+b.dataset.w)});
 $('craft').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b)craft(b.dataset.c)});
 $('team').addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(!b)return;const s=S.sv.find(v=>v.id==b.dataset.s);if(!s||s.out)return;s.job=b.dataset.j;s._t=s._n=s._z=null;s.pt=0;renderUI(true)});
 function togglePause(){if(!started||S.over)return;if(CO.on){msg('โหมดเล่นด้วยกันหยุดเกมไม่ได้','bad');return}paused=!paused;$('bPause').textContent=(paused?'เล่นต่อ':'หยุดเกม')+KT(' (P)','');$('bPause').classList.toggle('on',paused)}
@@ -1779,6 +1809,7 @@ function update(dt){
  const p=S.p;
  /* ตายแล้ว: ล้มลง ซอมบี้ยังเดินอยู่ แล้วขึ้นหน้าสรุป */
  if(p.dead){p.dead.t+=dt;p.mv=0;worldTick(dt);if(p.dead.t>2.6)gameOver();return}
+ if(S.eq>=0&&S.weps[S.eq]&&S.weps[S.eq].d<=0)S.eq=-1;
  S.hour+=dt/HOUR;if(S.hour>=24){S.hour-=24;S.day++;msg('เริ่มวันที่ '+S.day)}
  const fh=Math.floor(S.hour);if(fh!==S.lh){S.lh=fh;if(!CO.guest)hourTick(false)}
  needs(dt/HOUR,false);
@@ -1905,14 +1936,14 @@ function renderUI(force){
      +`<button data-s="${cw2?'W'+S.eq:''}" class="${cw2&&invSel==='W'+S.eq?'on':''}">${icon(cw2?cw2.k:'fists')}<span><span class="eql">ในมือ</span><br>${cd?cd.n:'มือเปล่า'}<small>${cd?(cd.gun?'แม็ก '+(cw2.m||0)+'/'+cd.mag+' · สำรอง '+(S.inv[AK(cd)]||0):'ความทน '+cw2.d+'/'+cd.dur):'พลัง 12 · ระยะ 1.1 ช่อง'}</small></span></button>`,'ieq');
     setH($('invF'),CATS.map(([c,n])=>`<button data-c="${c}" class="${invCat===c?'on':''}" role="tab" aria-selected="${invCat===c}">${n}</button>`).join(''),'if');
     const items=order.filter(k=>S.inv[k]>0&&(invCat==='all'||catOf(k)===invCat)).map(k=>`<button class="tl${invSel===k?' sel':''}" data-s="${k}" title="${NAMES[k]}" aria-label="${NAMES[k]} ${S.inv[k]}">${icon(k)}<b>${S.inv[k]}</b>${/^s[A-Z]/.test(k)&&CROPS[S.seed]&&CROPS[S.seed].seed===k?'<em>ปลูก</em>':''}</button>`);
-    const ws=(invCat==='all'||invCat==='wep')?S.weps.map((w,i)=>{const d=WEP[w.k];return`<button class="tl${S.eq===i?' on':''}${invSel==='W'+i?' sel':''}" data-s="W${i}" title="${d.n}" aria-label="${d.n}">${icon(w.k)}${d.gun?`<em>${w.m||0}/${d.mag}</em>`:S.eq===i?'<em>ถือ</em>':''}<span class="du"><i style="width:${Math.round(w.d/d.dur*100)}%"></i></span></button>`}):[];
+    const ws=(invCat==='all'||invCat==='wep')?S.weps.map((w,i)=>{const d=WEP[w.k];return`<button class="tl${S.eq===i?' on':''}${invSel==='W'+i?' sel':''}" data-s="W${i}" title="${d.n}" aria-label="${d.n}">${icon(w.k)}${w.d<=0?'<em style="color:#ff8a7a">พัง</em>':d.gun?`<em>${w.m||0}/${d.mag}</em>`:S.eq===i?'<em>ถือ</em>':''}<span class="du"><i style="width:${Math.round(w.d/d.dur*100)}%"></i></span></button>`}):[];
     const all=[...ws,...items],pad=Math.max(0,16-all.length);
     setH($('inv'),all.join('')+'<span class="tl e"></span>'.repeat(pad),'inv');
     let dt='';const sl=invSel;
     if(sl&&sl[0]==='W'){const i=+sl.slice(1),w=S.weps[i],d=WEP[w.k];dt=`${icon(w.k)}<h4>${d.n}${S.eq===i?' <small>ถืออยู่</small>':''}</h4><p>${DESC[w.k]||''}</p><p class="m">พลัง ${d.d} · ระยะ ${d.r} ช่อง · ความทน ${w.d}/${d.dur}${d.gun?' · แม็ก '+(w.m||0)+'/'+d.mag:''} · ${WW[w.k]||1} กก.</p><div class="bt"><button data-a="eq">${S.eq===i?'เก็บอาวุธ (มือเปล่า)':'ถืออาวุธนี้'}</button>${d.gun?'<button data-a="rl">รีโหลด'+KT(' (R)','')+'</button>':''}${hotBt(0,1,n=>w.h===n)}<button data-a="dw" class="dr">ทิ้ง</button></div>`}
     else if(sl){const k=sl,n=S.inv[k];dt=`${icon(k)}<h4>${NAMES[k]} <small>×${n}</small></h4><p>${DESC[k]||''}</p><p class="m">ชิ้นละ ${WT[k]??.2} กก. · รวม ${((WT[k]??.2)*n).toFixed(1)} กก.${FOOD[k]?' · อิ่ม +'+FOOD[k]:''}</p><div class="bt">${USABLE(k)?`<button data-a="use">${GEAR[k]?'สวม':BAGS[k]?'สะพายใบนี้':FOOD[k]?'กิน':k==='water'||k==='coffee'||k==='energy'?'ดื่ม':k==='flashlight'?(S.light==='flashlight'?'ปิดไฟฉาย':'เปิดไฟฉาย'):k==='torch'?(S.light==='torch'?'ดับคบเพลิง':'จุดคบเพลิง'):'ใช้'}</button>`:''}${HOTOK(k)?hotBt(2,3,n=>!!S.hot&&S.hot[n-2]===k):''}${/^s[A-Z]/.test(k)?'<button data-a="seed">ปลูกเมล็ดนี้ก่อน</button>':''}<button data-a="d1" class="dr">ทิ้ง 1</button>${n>2?`<button data-a="dh" class="dr">ทิ้งครึ่ง (${Math.ceil(n/2)})</button>`:''}${n>1?`<button data-a="da" class="dr">ทิ้งทั้งหมด</button>`:''}</div>`}
     setH($('invAct'),dt,'ia')}
-   if(panel==='gear')gearUI();if(panel==='loot')ltUI(cw,cp);
+   if(panel==='gear')gearUI();if(panel==='loot')ltUI(cw,cp);if(panel==='fix')fixUI();
    if(panel==='stash'){const wc=(w,i,a)=>`<button class="chip w" data-w="${i}">${icon(w.k)}${WEP[w.k].n}${WEP[w.k].gun?' '+(w.m||0)+'/'+WEP[w.k].mag:''}${a&&S.eq===i?' (ถืออยู่)':''}</button>`;
     setH($('stWt'),'แบกอยู่ '+cw.toFixed(1)+'/'+cp+' กก.','stw');
     setH($('stInv'),(order.filter(k=>S.inv[k]>0).map(k=>ch(k,S.inv[k],stSel&&stSel.s==='i'&&stSel.k===k?'aria-pressed="true"':'')).join('')+S.weps.map((w,i)=>wc(w,i,1)).join(''))||'<span class="note">ไม่มีของในตัว</span>','sti');

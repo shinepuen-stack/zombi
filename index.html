@@ -95,7 +95,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
 #ovl[hidden]{display:none}
 #ovl.ti{background:radial-gradient(ellipse at 30% 50%,rgba(6,8,7,.25),rgba(4,5,4,.88) 75%),linear-gradient(90deg,rgba(4,5,4,.9),rgba(4,5,4,.15) 60%);place-items:center start;padding:4vh 6vw}
 #ovl.ti .box{background:none;border:0;box-shadow:none;padding:0;max-width:520px;overflow:visible}
-#stage.titling #hud,#stage.titling #clock,#stage.titling #mm,#stage.titling #tb,#stage.titling #touch,#stage.titling #labels,#stage.titling #hint,#stage.titling #toast,#stage.titling #goal1{display:none!important}
+#stage.titling #hud,#stage.titling #clock,#stage.titling #mm,#stage.titling #tb,#stage.titling #hot,#stage.titling #touch,#stage.titling #labels,#stage.titling #hint,#stage.titling #toast,#stage.titling #goal1{display:none!important}
 .logo{font:800 clamp(64px,13vw,132px)/.9 Kanit,sans-serif;letter-spacing:.06em;background:linear-gradient(180deg,#f1ead6 0%,#d8cfb4 45%,#b3261c 46%,#6e120c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(0,0,0,.8)) drop-shadow(0 0 30px rgba(160,20,10,.35));position:relative;display:inline-block;animation:flick 6s infinite}
 .logo::after{content:"";position:absolute;left:8%;right:10%;top:46%;height:40%;background:repeating-linear-gradient(90deg,transparent 0 9%,rgba(110,14,8,.9) 9% 10.4%,transparent 10.4% 23%,rgba(110,14,8,.85) 23% 24.2%,transparent 24.2% 41%,rgba(110,14,8,.9) 41% 42.6%,transparent 42.6% 63%,rgba(110,14,8,.85) 63% 64.1%,transparent 64.1%);-webkit-mask:linear-gradient(180deg,#000 30%,transparent);mask:linear-gradient(180deg,#000 30%,transparent);transform:translateY(55%);animation:drip 4s ease-in infinite;pointer-events:none}
 @keyframes drip{0%{clip-path:inset(0 0 100% 0)}60%,100%{clip-path:inset(0 0 0 0)}}
@@ -130,12 +130,17 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
 #touch .act{display:grid;grid-template-columns:repeat(3,58px);gap:8px;align-items:center;justify-items:center;pointer-events:auto;touch-action:none}#touch .act button{width:58px;height:58px;border-radius:50%;font-size:15px;touch-action:none}
 #touch .act .big{grid-column:span 2;width:124px;border-radius:29px;font-size:20px;background:rgba(120,40,30,.85)}
 @media (pointer:coarse){#touch{display:flex}}
+#hot{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);display:flex;gap:6px;z-index:3;touch-action:none}
+#hot .tl{width:56px;height:56px;flex:none;background:rgba(20,31,19,.9);padding:8px}#hot .on{border:2px solid var(--gold);background:rgba(58,72,36,.95);padding:7px}#hot .e{background:rgba(14,21,13,.7)}#hot .gap{margin-inline-start:10px}#hot .no svg{opacity:.3}
+#hot kbd{position:absolute;left:5px;top:1px;font:600 11px Kanit,sans-serif;color:var(--gold);text-shadow:0 1px 2px #000;z-index:1}#hot small{font:500 12px Kanit,sans-serif;color:var(--mute)}
+#stage #hint{bottom:120px}
+@media(max-width:640px){#hot{bottom:92px}#touch{bottom:158px!important}#stage #hint{bottom:156px}}
 #rot{display:none}
 /* มือถือแนวนอน: จอยซ้าย ปุ่มทำงานขวา เมนูย้ายขึ้นบน */
 @media (pointer:coarse) and (orientation:landscape){#stage{min-height:0}
  #touch{bottom:10px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));align-items:flex-end}
  #stage #tb{bottom:auto;top:6px;max-width:calc(100% - 330px);gap:3px}#stage #tb button{min-height:28px;padding:2px 6px;font-size:11.5px}#stage #tb kbd{display:none}
- #stage #toast{top:46px}#stage #hint{bottom:12px;max-width:calc(100% - 420px)}#stage #hud{width:160px;gap:3px}#stage .bar{height:15px;line-height:15px;font-size:11px}#stage #stat{font-size:11px}
+ #stage #toast{top:46px}#stage #hint{bottom:68px;max-width:calc(100% - 420px)}#stage #hot{bottom:10px;gap:5px}#stage #hot .tl{width:50px;height:50px;padding:6px}#stage #hot .gap{margin-inline-start:6px}#stage #hot kbd{display:none}#touch{bottom:10px!important}#stage #hud{width:160px;gap:3px}#stage .bar{height:15px;line-height:15px;font-size:11px}#stage #stat{font-size:11px}
  #stage .win{top:42px;bottom:8px}#stage #mm{width:96px;height:72px;top:60px}}
 @media (pointer:coarse) and (orientation:portrait){#rot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0a0f0a;color:#e8e2cf;font:500 18px Kanit,sans-serif;text-align:center;padding:24px}#rot.off{display:none}
  #rot .ph{width:38px;height:66px;border:4px solid #e8e2cf;border-radius:9px;animation:rotp 1.8s ease-in-out infinite}}
@@ -184,6 +189,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
       <div class="joy" id="joy" role="application" aria-label="ปุ่มบังคับทิศทาง ลากเพื่อเดิน"><i></i></div>
       <div class="act"><button id="tL">ไฟ</button><button id="tW">อาวุธ</button><button id="tR">รีโหลด</button><button id="tC">ย่อง</button><button id="tE">ใช้</button><button data-k="Run">วิ่ง</button><button id="tJ">โดด</button><button id="tHit" class="big">ตี</button></div>
     </div>
+    <div id="hot" role="group" aria-label="แถบลัด"></div>
     <nav id="tb" aria-label="เมนูเกม">
       <button data-p="inv">กระเป๋า<kbd>I</kbd></button><button data-p="gear">สวมใส่<kbd>K</kbd></button><button data-p="craft">คราฟต์<kbd>C</kbd></button><button data-p="build">สร้าง<kbd>B</kbd></button><button data-p="team">ทีม<kbd>T</kbd></button><button data-p="map">สถานที่<kbd>M</kbd></button><button data-p="goals">เป้าหมาย<kbd>J</kbd></button><button data-p="menu">เมนู<kbd>Esc</kbd></button>
     </nav>
@@ -196,7 +202,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
       <div class="grid" id="inv"></div>
       <div class="det" id="invAct"></div>
       <div class="row"><button id="bOpenSt">เปิดลังเก็บของ</button></div>
-      <p class="note">ปุ่มลัด: F กิน · Q ดื่มน้ำ · H พันแผล · G ใช้ยา · V กาแฟ · R รีโหลด · Tab หรือ 1-9 สลับอาวุธ</p>
+      <p class="note">ปุ่มลัด: F กิน · Q ดื่มน้ำ · H พันแผล · G ใช้ยา · V กาแฟ · R รีโหลด · Tab สลับอาวุธ · 1-4 ใช้ช่องลัด · 0 มือเปล่า</p>
     </section>
     <section class="win wide" data-p="gear" hidden>
       <button class="x" aria-label="ปิด">✕</button>
@@ -252,7 +258,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
       <h2>Zombi</h2>
       <div class="row"><button id="bChar">แต่งตัวละคร</button><button id="bPause">หยุดเกม (P)</button><button id="bNew">เกมใหม่</button><button id="bCo">เล่นด้วยกัน</button></div>
       <h3>ปุ่มควบคุม</h3>
-      <div class="keys"><b>WASD</b><span>เดิน (ตัวละครหันมองตามเมาส์)</span><b>Shift</b><span>วิ่ง</span><b>คลิก</b><span>โจมตี</span><b>Space</b><span>กระโดด (ลอยตัวอยู่ ซอมบี้ตะปบไม่โดน)</span><b>Z</b><span>ย่อง (ซอมบี้เห็นยากขึ้น)</span><b>L</b><span>เปิด/ปิดไฟฉาย หรือจุดคบเพลิง</span><b>K</b><span>หน้าสวมใส่ชุดและเกราะ</span><b>E</b><span>ใช้งาน ค้นของ โค่นต้นไม้ ปลูก นอน ชวนคน</span><b>R</b><span>รีโหลดปืน</span><b>Tab · 1-9</b><span>สลับอาวุธ</span><b>F · Q · H · G</b><span>กิน · ดื่ม · พันแผล · ใช้ยา</span><b>I · C · B · T · M · J</b><span>กระเป๋า · คราฟต์ · สร้าง · ทีม · สถานที่ · เป้าหมาย</span><b>X</b><span>รื้อสิ่งก่อสร้าง</span><b>ล้อเมาส์</b><span>ซูมกล้อง</span></div>
+      <div class="keys"><b>WASD</b><span>เดิน (ตัวละครหันมองตามเมาส์)</span><b>Shift</b><span>วิ่ง</span><b>คลิก</b><span>โจมตี</span><b>Space</b><span>กระโดด (ลอยตัวอยู่ ซอมบี้ตะปบไม่โดน)</span><b>Z</b><span>ย่อง (ซอมบี้เห็นยากขึ้น)</span><b>L</b><span>เปิด/ปิดไฟฉาย หรือจุดคบเพลิง</span><b>K</b><span>หน้าสวมใส่ชุดและเกราะ</span><b>E</b><span>ใช้งาน ค้นของ โค่นต้นไม้ ปลูก นอน ชวนคน</span><b>R</b><span>รีโหลดปืน</span><b>1 · 2</b><span>ถืออาวุธช่องลัด (กดซ้ำเพื่อเก็บ)</span><b>3 · 4</b><span>ใช้อาหารหรือยาช่องลัด</span><b>Tab · 0</b><span>สลับอาวุธ · มือเปล่า</span><b>F · Q · H · G</b><span>กิน · ดื่ม · พันแผล · ใช้ยา</span><b>I · C · B · T · M · J</b><span>กระเป๋า · คราฟต์ · สร้าง · ทีม · สถานที่ · เป้าหมาย</span><b>X</b><span>รื้อสิ่งก่อสร้าง</span><b>ล้อเมาส์</b><span>ซูมกล้อง</span></div>
     </section>
     <div id="zz"></div>
     <div id="ovl" hidden></div>
@@ -874,10 +880,26 @@ function reload(){const p=S.p;if(!started||S.over||p.dead||paused||p.rl)return;c
 function swapWep(i){if(!started||S.over||S.p.dead)return;if(i==null)i=S.eq+1>=S.weps.length?-1:S.eq+1;if(i>=S.weps.length)return;S.eq=i;S.p.rl=null;msg('ถือ'+wep().n+(wep().gun?' · แม็ก '+(S.weps[S.eq].m||0)+'/'+wep().mag:''))}
 /* ทิ้งของ: วางเป็นกองไว้ที่พื้น กลับมาเก็บได้ */
 /* ใช้ของชิ้นที่เลือกในกระเป๋า */
-function useItem(k){const p=S.p;if(GEAR[k])return wearG(k);if(BAGS[k])return equipBag(k);if(k==='flashlight'||k==='torch')return toggleLight(k);if(k==='water')return drink();if(k==='bandage')return heal();if(k==='anti'||k==='pain')return med();
+function useItem(k){const p=S.p;if(GEAR[k])return wearG(k);if(BAGS[k])return equipBag(k);if(k==='flashlight'||k==='torch')return toggleLight(k);if(k==='water')return drink();if(k==='bandage')return heal();if(k==='anti'||k==='pain')return med(k);
  if(k==='coffee'||k==='energy'){if(p.rest>=97){msg('ยังมีแรงเต็มอยู่');return}S.inv[k]--;const r=k==='coffee'?30:55;p.rest=Math.min(100,p.rest+r);p.drink=Math.min(100,p.drink+(k==='coffee'?5:10));fxt(p.x,p.y,'+'+r+' แรง','#ffd27a');return}
  if(FOOD[k]){if(k==='rice'&&!nearFire()){msg('ข้าวสารต้องหุงที่กองไฟก่อน','bad');return}if(p.food>92){msg('ยังไม่หิว');return}S.inv[k]--;p.food=Math.min(100,p.food+FOOD[k]);fxt(p.x,p.y,'กิน'+(k==='rice'?'ข้าวสวย':NAMES[k]),'#ffd27a')}}
 const USABLE=k=>!!(GEAR[k]||BAGS[k]||FOOD[k]||['water','bandage','anti','pain','coffee','energy','flashlight','torch'].includes(k));
+/* ---------- แถบลัด 4 ช่อง ----------
+   อาวุธ: ติดป้าย h บนตัวอาวุธ (0/1 = ช่อง, -1 = เอาออกจากแถบเอง) · ของกิน/ยา: S.hot[0..1] ถ้าไม่ได้ตั้งไว้เกมเลือกให้ */
+const HOTOK=k=>USABLE(k)&&!GEAR[k]&&!BAGS[k];
+function hotW(s){let i=S.weps.findIndex(w=>w.h===s);if(i<0){i=S.weps.findIndex(w=>w.h==null);if(i>=0)S.weps[i].h=s}return i}
+function hotK(s){const h=S.hot||(S.hot=[null,null]);if(h[s])return h[s];return(s?['bandage','pain','anti']:[...EAT.filter(k=>k!=='rice'),'water']).find(k=>S.inv[k]>0&&h[1-s]!==k)||null}
+function hotSetW(i,s){const w=S.weps[i];if(!w)return;if(w.h===s){w.h=-1;return}const o=w.h;S.weps.forEach(x=>{if(x!==w&&x.h===s)x.h=o===0||o===1?o:-1});w.h=s;msg(WEP[w.k].n+' อยู่ช่องลัด '+(s+1)+' แล้ว','good')}
+function hotSetK(k,s){const h=S.hot||(S.hot=[null,null]);if(h[s]===k){h[s]=null;return}if(h[1-s]===k)h[1-s]=null;h[s]=k;msg(NAMES[k]+' อยู่ช่องลัด '+(s+3)+' แล้ว','good')}
+function hotUse(n){if(!started||S.over||paused||S.p.dead)return;
+ if(n<2){const i=hotW(n);if(i<0){invCat='wep';setP('inv');msg('ช่องนี้ว่าง เลือกอาวุธในกระเป๋าแล้วกด "ช่องลัด '+(n+1)+'"');return}swapWep(S.eq===i?-1:i)}
+ else{const k=hotK(n-2);if(!k){invCat=n===2?'food':'med';setP('inv');msg('ช่องนี้ว่าง เลือกของในกระเป๋าแล้วกด "ช่องลัด '+(n+1)+'"');return}if(!(S.inv[k]>0)){msg(NAMES[k]+'หมดแล้ว','bad');return}useItem(k)}
+ renderUI(true)}
+function hotUI(){let h='';
+ for(let n=0;n<4;n++){if(n<2){const i=hotW(n),w=S.weps[i],d=w&&WEP[w.k];h+=`<button data-n="${n}" class="tl${w?S.eq===i?' on':'':' e'}" aria-label="ช่องลัด ${n+1} ${d?d.n:'ว่าง'}"><kbd>${n+1}</kbd>${w?icon(w.k)+(d.gun?`<b>${w.m||0}</b>`:'')+`<span class="du"><i style="width:${Math.round(w.d/d.dur*100)}%"></i></span>`:'<small>อาวุธ</small>'}</button>`}
+  else{const k=hotK(n-2),c=k?S.inv[k]||0:0;h+=`<button data-n="${n}" class="tl${k?c?'':' no':' e'}${n===2?' gap':''}" aria-label="ช่องลัด ${n+1} ${k?NAMES[k]:'ว่าง'}"><kbd>${n+1}</kbd>${k?icon(k)+`<b>${c}</b>`:`<small>${n===2?'อาหาร':'ยา'}</small>`}</button>`}}
+ setH($('hot'),h,'hot')}
+const hotBt=(a,b,on)=>`<button data-a="h${a}" class="${on(a)?'on':''}">ช่องลัด ${a+1}</button><button data-a="h${b}" class="${on(b)?'on':''}">ช่องลัด ${b+1}</button>`;
 function dropIt(k,wi,cnt){const p=S.p;let x=tl(p.x),y=tl(p.y),j=-1;for(const[a,b]of[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const q=I(x+a,y+b);if(inb(x+a,y+b)&&S.tiles[q]!==3&&(!S.obj[q]||S.obj[q].t==='pile')){j=q;break}}
  if(j<0){msg('ไม่มีที่ว่างให้วางของ','bad');return}const o=S.obj[j]&&S.obj[j].t==='pile'?S.obj[j]:{t:'pile',it:{},ws:[]};
  if(wi!=null){const w=S.weps[wi];if(!w)return;S.weps.splice(wi,1);if(S.eq===wi)S.eq=-1;else if(S.eq>wi)S.eq--;p.rl=null;o.ws.push(w);msg('ทิ้ง'+WEP[w.k].n+'ไว้ที่พื้น')}
@@ -979,7 +1001,7 @@ function boost(){const p=S.p;if(!started||S.over||p.dead)return;if(p.rest>=97){m
 function nearFire(){const p=S.p;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const x=tl(p.x)+dx,y=tl(p.y)+dy;if(inb(x,y)&&S.obj[I(x,y)]?.t==='fire')return true}return false}
 function drink(){const p=S.p;if(p.drink>95){msg('ยังไม่กระหาย');return}if(S.inv.water>0){S.inv.water--;p.drink=Math.min(100,p.drink+35);fxt(p.x,p.y,'ดื่มน้ำ','#8fd0f5')}else msg('ไม่มีน้ำดื่ม ไปที่บ่อน้ำหรือถังรองน้ำ','bad')}
 function heal(){const p=S.p;if(p.hp>=100){msg('ยังไม่บาดเจ็บ');return}if(S.inv.bandage>0){S.inv.bandage--;p.hp=Math.min(100,p.hp+35);fxt(p.x,p.y,'+35','#9fe07a')}else msg('ไม่มีผ้าพันแผล','bad')}
-function med(){const p=S.p;if(p.inf){if(S.inv.anti>0){S.inv.anti--;p.inf=0;msg('กินยาปฏิชีวนะ หายติดเชื้อแล้ว','good')}else msg('ติดเชื้ออยู่ แต่ไม่มียาปฏิชีวนะ ลองค้นตู้ยาในคลินิก','bad');return}
+function med(k){const p=S.p;if(k==='anti'&&!p.inf){msg('ยังไม่ติดเชื้อ เก็บยาปฏิชีวนะไว้ก่อน');return}if(p.inf&&k!=='pain'){if(S.inv.anti>0){S.inv.anti--;p.inf=0;msg('กินยาปฏิชีวนะ หายติดเชื้อแล้ว','good')}else msg('ติดเชื้ออยู่ แต่ไม่มียาปฏิชีวนะ ลองค้นตู้ยาในคลินิก','bad');return}
  if(S.inv.pain>0&&(p.hp<100||p.rest<90)){S.inv.pain--;p.hp=Math.min(100,p.hp+15);p.rest=Math.min(100,p.rest+25);fxt(p.x,p.y,'ยาแก้ปวด','#9fe07a')}else msg(S.inv.pain>0?'ยังไม่จำเป็นต้องใช้ยา':'ไม่มียา')}
 function tryBuild(x,y){
  const p=S.p,i=I(x,y);if(!inb(x,y))return;
@@ -1492,13 +1514,15 @@ addEventListener('keydown',e=>{
  else if(c==='KeyR')reload();
  else if(c==='Tab'){if(S.weps.length)swapWep()}
  else if((sel||panel==='build')&&/^Digit[1-9]$/.test(c)&&BUILD[+c.slice(5)-1]){sel=BUILD[+c.slice(5)-1].k;setP(null)}
- else if(/^Digit[0-9]$/.test(c))swapWep(+c.slice(5)-1);
+ else if(/^Digit[1-4]$/.test(c)){if(!e.repeat)hotUse(+c.slice(5)-1)}
+ else if(c==='Digit0')swapWep(-1);
  renderUI(true)});
 addEventListener('keyup',e=>keys[e.code]=false);
 addEventListener('blur',()=>keys={});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.blur()});
 document.querySelectorAll('#touch [data-k]').forEach(b=>{const k=b.dataset.k,on=v=>e=>{e.preventDefault();keys[k]=v};b.addEventListener('pointerdown',on(true));b.addEventListener('pointerup',on(false));b.addEventListener('pointerleave',on(false));b.addEventListener('pointercancel',on(false))});
 $('tE').addEventListener('pointerdown',e=>{e.preventDefault();interact()});
+$('hot').addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-n]');if(!b)return;e.preventDefault();e.stopPropagation();hotUse(+b.dataset.n)});
 $('tL').addEventListener('pointerdown',e=>{e.preventDefault();toggleLight()});
 $('rotX').addEventListener('click',()=>$('rot').classList.add('off'));
 /* จอยสติ๊กทิศทาง (มือถือ): ลากจากกลางวง เดินได้ 8 ทิศ */
@@ -1517,6 +1541,7 @@ $('tW').addEventListener('pointerdown',e=>{e.preventDefault();if(S.weps.length)s
 let invSel=null;
 let invCat='all';
 $('invAct').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||!invSel)return;const a=b.dataset.a;
+ if(/^h[0-3]$/.test(a)){const n=+a[1];if(n<2)hotSetW(+invSel.slice(1),n);else hotSetK(invSel,n-2);renderUI(true);return}
  if(invSel[0]==='W'){const i=+invSel.slice(1);if(a==='eq'){S.eq=S.eq===i?-1:i;S.p.rl=null}else if(a==='rl'){if(S.eq!==i){S.eq=i;S.p.rl=null}reload()}else if(a==='dw'){dropIt(null,i);invSel=null}renderUI(true);return}
  const k=invSel,n=S.inv[k]||0;
  if(a==='use')useItem(k);else if(a==='seed'){const c=Object.keys(CROPS).find(c=>CROPS[c].seed===k);if(c){S.seed=c;msg('จะปลูก'+CROPS[c].n+'เป็นอย่างแรก')}}else if(a==='d1')dropIt(k,null,1);else if(a==='dh')dropIt(k,null,Math.ceil(n/2));else if(a==='da')dropIt(k,null,n);
@@ -1562,7 +1587,7 @@ function intro(cont){const sv=cont?load():null,day=sv&&sv.day?sv.day:0,nm=sv&&sv
  Object.assign(cont?{oGo:go,oFresh:()=>{fresh();creator(go)}}:{oGo:()=>creator(go)},{oCo:()=>CO.lobby(),oHow:()=>howTo(cont)}),'title')}
 function howTo(cont){overlay(`<h2>วิธีเล่น</h2><p>เมืองนี้เต็มไปด้วยซอมบี้ คุณมีเต็นท์หนึ่งหลังข้างบ่อน้ำ ไม้ไม่กี่ท่อนและเมล็ดผักนิดหน่อย</p>
 <p>เมืองอยู่ทางตะวันออก ฟาร์มอยู่ทางใต้ ออกสำรวจซูเปอร์มาร์เก็ต ร้านกาแฟ โรงเรียน คลินิก ป้อมตำรวจ ร้านวัสดุ อู่ซ่อมรถ โกดัง อพาร์ตเมนต์ และบ้านร้าง เพื่อหาอาวุธ อาหาร ยา และวัสดุ สร้างฐาน ปลูกผัก แล้วชวนผู้รอดชีวิต (เครื่องหมาย <b style="color:#e6c25a">!</b>) มาช่วยกัน ทุกคืนเวลาสามทุ่มซอมบี้จะบุกฐาน ระวังถูกกัดแล้วติดเชื้อ</p>
-<div class="keys"><b>WASD / ลูกศร</b><span>เดิน</span><b>คลิก</b><span>โจมตี (หันตามเมาส์)</span><b>Space</b><span>กระโดด หลบการตะปบ · ชิดรั้ว ลัง หรือรถแล้วกดเพื่อกระโดดข้าม</span><b>V</b><span>ดื่มกาแฟ/เครื่องดื่มชูกำลัง เพิ่มแรง</span><b>Z</b><span>ย่อง เดินช้าแต่ซอมบี้เห็นยาก</span><b>E</b><span>ค้นของ ตัดไม้ เก็บผลไม้ ปลูก รดน้ำ นอน ชวนคน</span><b>Shift</b><span>วิ่ง (ใช้แรง)</span><b>R</b><span>รีโหลดปืน</span><b>Tab · 1-9</b><span>สลับอาวุธ</span><b>I · C · B · T · M · J</b><span>กระเป๋า · คราฟต์ · สร้าง · ทีม · สถานที่ · เป้าหมาย</span><b>Esc</b><span>เมนูเกม</span><b>X</b><span>รื้อสิ่งก่อสร้าง</span><b>F · Q · H · G</b><span>กิน · ดื่ม · พันแผล · ใช้ยา</span><b>ล้อเมาส์</b><span>ซูมกล้อง</span><b>P</b><span>หยุดเกม</span></div>
+<div class="keys"><b>WASD / ลูกศร</b><span>เดิน</span><b>คลิก</b><span>โจมตี (หันตามเมาส์)</span><b>Space</b><span>กระโดด หลบการตะปบ · ชิดรั้ว ลัง หรือรถแล้วกดเพื่อกระโดดข้าม</span><b>V</b><span>ดื่มกาแฟ/เครื่องดื่มชูกำลัง เพิ่มแรง</span><b>Z</b><span>ย่อง เดินช้าแต่ซอมบี้เห็นยาก</span><b>E</b><span>ค้นของ ตัดไม้ เก็บผลไม้ ปลูก รดน้ำ นอน ชวนคน</span><b>Shift</b><span>วิ่ง (ใช้แรง)</span><b>R</b><span>รีโหลดปืน</span><b>1 · 2 · 3 · 4</b><span>ช่องลัด: อาวุธ 2 อาหาร/ยา 2</span><b>Tab · 0</b><span>สลับอาวุธ · มือเปล่า</span><b>I · C · B · T · M · J</b><span>กระเป๋า · คราฟต์ · สร้าง · ทีม · สถานที่ · เป้าหมาย</span><b>Esc</b><span>เมนูเกม</span><b>X</b><span>รื้อสิ่งก่อสร้าง</span><b>F · Q · H · G</b><span>กิน · ดื่ม · พันแผล · ใช้ยา</span><b>ล้อเมาส์</b><span>ซูมกล้อง</span><b>P</b><span>หยุดเกม</span></div>
 <div class="row"><button id="oBack" class="on">กลับหน้าหลัก</button></div>`,{oBack:()=>intro(cont)})}
 function go(){started=true;hideOv();landscape()}
 function fresh(){S=newGame();resetScene()}
@@ -1683,7 +1708,7 @@ function drawMini(){
 /* ---------- UI ---------- */
 function setH(el,h,k){if(sig[k]!==h){sig[k]=h;el.innerHTML=h}}
 function renderUI(force){
- if(force)sig={};const p=S.p;
+ if(force)sig={};const p=S.p;hotUI();
  for(const[id,v]of[['bHp',p.hp],['bFood',p.food],['bDrink',p.drink],['bRest',p.rest]])$(id).firstElementChild.style.width=cl(v,0,100)+'%';
  setH($('stat'),`<span>${(S.name||'คุณ').replace(/[&<>"]/g,'')}</span><span>${wep().n}${wep().gun?' · '+(S.weps[S.eq].m||0)+'/'+wep().mag+' · สำรอง '+(S.inv[AK(wep())]||0):''}</span>${p.rl?'<span>กำลังรีโหลด '+Math.round(p.rl.t/p.rl.d*100)+'%</span>':''}${p.inf?'<span class="inf">ติดเชื้อ</span>':''}${p.crouch?'<span>ย่องอยู่</span>':''}${S.light?'<span>'+(S.light==='torch'?'คบเพลิง ~'+Math.ceil(S.torchT||0)+' ชม.':'ไฟฉายเปิด')+'</span>':''}${!p.mv&&!p._a&&!p.dead&&p.rest<70?'<span>พักหายใจ ฟื้นแรง</span>':''}${loadPct>=0?'<span>กำลังโหลดตัวละคร 3D '+loadPct+'%</span>':''}`,'stat');
  const hh=Math.floor(S.hour),mi=Math.floor((S.hour%1)*6)*10;
@@ -1707,8 +1732,8 @@ function renderUI(force){
     const all=[...ws,...items],pad=Math.max(0,16-all.length);
     setH($('inv'),all.join('')+'<span class="tl e"></span>'.repeat(pad),'inv');
     let dt='';const sl=invSel;
-    if(sl&&sl[0]==='W'){const i=+sl.slice(1),w=S.weps[i],d=WEP[w.k];dt=`${icon(w.k)}<h4>${d.n}${S.eq===i?' <small>ถืออยู่</small>':''}</h4><p>${DESC[w.k]||''}</p><p class="m">พลัง ${d.d} · ระยะ ${d.r} ช่อง · ความทน ${w.d}/${d.dur}${d.gun?' · แม็ก '+(w.m||0)+'/'+d.mag:''} · ${WW[w.k]||1} กก.</p><div class="bt"><button data-a="eq">${S.eq===i?'เก็บอาวุธ (มือเปล่า)':'ถืออาวุธนี้'}</button>${d.gun?'<button data-a="rl">รีโหลด (R)</button>':''}<button data-a="dw" class="dr">ทิ้ง</button></div>`}
-    else if(sl){const k=sl,n=S.inv[k];dt=`${icon(k)}<h4>${NAMES[k]} <small>×${n}</small></h4><p>${DESC[k]||''}</p><p class="m">ชิ้นละ ${WT[k]??.2} กก. · รวม ${((WT[k]??.2)*n).toFixed(1)} กก.${FOOD[k]?' · อิ่ม +'+FOOD[k]:''}</p><div class="bt">${USABLE(k)?`<button data-a="use">${GEAR[k]?'สวม':BAGS[k]?'สะพายใบนี้':FOOD[k]?'กิน':k==='water'||k==='coffee'||k==='energy'?'ดื่ม':k==='flashlight'?(S.light==='flashlight'?'ปิดไฟฉาย':'เปิดไฟฉาย'):k==='torch'?(S.light==='torch'?'ดับคบเพลิง':'จุดคบเพลิง'):'ใช้'}</button>`:''}${/^s[A-Z]/.test(k)?'<button data-a="seed">ปลูกเมล็ดนี้ก่อน</button>':''}<button data-a="d1" class="dr">ทิ้ง 1</button>${n>2?`<button data-a="dh" class="dr">ทิ้งครึ่ง (${Math.ceil(n/2)})</button>`:''}${n>1?`<button data-a="da" class="dr">ทิ้งทั้งหมด</button>`:''}</div>`}
+    if(sl&&sl[0]==='W'){const i=+sl.slice(1),w=S.weps[i],d=WEP[w.k];dt=`${icon(w.k)}<h4>${d.n}${S.eq===i?' <small>ถืออยู่</small>':''}</h4><p>${DESC[w.k]||''}</p><p class="m">พลัง ${d.d} · ระยะ ${d.r} ช่อง · ความทน ${w.d}/${d.dur}${d.gun?' · แม็ก '+(w.m||0)+'/'+d.mag:''} · ${WW[w.k]||1} กก.</p><div class="bt"><button data-a="eq">${S.eq===i?'เก็บอาวุธ (มือเปล่า)':'ถืออาวุธนี้'}</button>${d.gun?'<button data-a="rl">รีโหลด (R)</button>':''}${hotBt(0,1,n=>w.h===n)}<button data-a="dw" class="dr">ทิ้ง</button></div>`}
+    else if(sl){const k=sl,n=S.inv[k];dt=`${icon(k)}<h4>${NAMES[k]} <small>×${n}</small></h4><p>${DESC[k]||''}</p><p class="m">ชิ้นละ ${WT[k]??.2} กก. · รวม ${((WT[k]??.2)*n).toFixed(1)} กก.${FOOD[k]?' · อิ่ม +'+FOOD[k]:''}</p><div class="bt">${USABLE(k)?`<button data-a="use">${GEAR[k]?'สวม':BAGS[k]?'สะพายใบนี้':FOOD[k]?'กิน':k==='water'||k==='coffee'||k==='energy'?'ดื่ม':k==='flashlight'?(S.light==='flashlight'?'ปิดไฟฉาย':'เปิดไฟฉาย'):k==='torch'?(S.light==='torch'?'ดับคบเพลิง':'จุดคบเพลิง'):'ใช้'}</button>`:''}${HOTOK(k)?hotBt(2,3,n=>!!S.hot&&S.hot[n-2]===k):''}${/^s[A-Z]/.test(k)?'<button data-a="seed">ปลูกเมล็ดนี้ก่อน</button>':''}<button data-a="d1" class="dr">ทิ้ง 1</button>${n>2?`<button data-a="dh" class="dr">ทิ้งครึ่ง (${Math.ceil(n/2)})</button>`:''}${n>1?`<button data-a="da" class="dr">ทิ้งทั้งหมด</button>`:''}</div>`}
     setH($('invAct'),dt,'ia')}
    if(panel==='gear')gearUI();
    if(panel==='stash'){const wc=(w,i,a)=>`<button class="chip w" data-w="${i}">${icon(w.k)}${WEP[w.k].n}${WEP[w.k].gun?' '+(w.m||0)+'/'+WEP[w.k].mag:''}${a&&S.eq===i?' (ถืออยู่)':''}</button>`;

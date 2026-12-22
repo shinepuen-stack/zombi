@@ -37,11 +37,16 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
 .chip{background:#273624;border-radius:7px;padding:3px 9px;font-size:14px}
 .chip b{color:var(--gold);margin-inline-start:4px}
 .inv button.chip{border:0;color:inherit;cursor:pointer;font:inherit;font-size:14px}.inv button.chip:hover{background:#355030}.inv button.chip.bag{background:#2c3550}.inv button.chip.w{background:#3a2c24}.inv button.chip[aria-pressed=true]{outline:2px solid var(--gold);background:#355030}
-#stAct{position:sticky;bottom:0;z-index:2;box-shadow:0 -8px 16px #000a}
+#stAct,#gDet{position:sticky;bottom:0;z-index:2;box-shadow:0 -8px 16px #000a}
 .qty{grid-column:1/-1;display:flex;align-items:center;gap:6px;margin-top:6px}.qty input{flex:1;min-width:60px;accent-color:#e6c25a}.qty b{min-width:36px;text-align:center;color:var(--gold);font-size:18px}.qty button{min-width:44px;min-height:34px}
 .win.wide{width:min(560px,calc(100% - 20px))}
 .wbar{position:relative;height:22px;background:#0e150d;border-radius:6px;overflow:hidden;font:500 13px/22px Kanit,sans-serif;margin:2px 0 8px}.wbar i{position:absolute;inset:0 auto 0 0}.wbar span{position:relative;padding-inline-start:8px;text-shadow:0 1px 2px #000}
 .eq{display:grid;grid-template-columns:1fr 1fr;gap:8px}.eq button{display:flex;gap:8px;align-items:center;text-align:start;padding:5px 8px;line-height:1.2}.eq button small{display:block;font:400 12px Sarabun,sans-serif;color:var(--mute)}.eq .eql{font:500 11px Kanit,sans-serif;color:var(--gold)}
+.gw{display:grid;grid-template-columns:1fr 170px 1fr;gap:8px;align-items:center}.gs{display:grid;gap:6px;align-content:center;min-width:0}
+.gs button{display:flex;gap:7px;align-items:center;text-align:start;padding:5px 6px;line-height:1.2;font-size:13px;min-height:52px;min-width:0}.gs button>span{min-width:0}.gs svg{width:36px;height:36px;flex:none;background:#0e150d;border-radius:7px;padding:3px}.gs .e svg{opacity:.28}.gs .e{color:var(--mute)}.gs .eql{font:500 11px Kanit,sans-serif;color:var(--gold)}.gs .on .eql{color:#fff}
+#gPv{height:280px;background:radial-gradient(ellipse at 50% 85%,#34482f,#0e150d 75%);border-radius:10px;overflow:hidden}#gPv canvas{width:170px;height:280px;display:block;cursor:grab;touch-action:none}
+.gst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.gst span{background:#0e150d;border-radius:7px;padding:4px 6px;font-size:12px;color:var(--mute);text-align:center}.gst b{display:block;font:600 16px Kanit,sans-serif;color:var(--gold)}
+@media(max-width:520px){.gw{grid-template-columns:1fr 120px 1fr;gap:5px}#gPv{height:230px}#gPv canvas{width:140px;height:230px;margin-left:-10px}.gs button{flex-direction:column;gap:2px;text-align:center;font-size:12px;padding:4px 2px}.gs svg{width:28px;height:28px}}
 .eq svg{width:42px;height:42px;flex:none;background:#0e150d;border-radius:7px;padding:3px}
 .ft{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 8px}.ft button{min-height:30px;padding:2px 10px;font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px}
@@ -129,7 +134,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
 /* มือถือแนวนอน: จอยซ้าย ปุ่มทำงานขวา เมนูย้ายขึ้นบน */
 @media (pointer:coarse) and (orientation:landscape){#stage{min-height:0}
  #touch{bottom:10px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));align-items:flex-end}
- #stage #tb{bottom:auto;top:6px;max-width:calc(100% - 400px)}#stage #tb button{min-height:28px;padding:2px 7px;font-size:12px}#stage #tb kbd{display:none}
+ #stage #tb{bottom:auto;top:6px;max-width:calc(100% - 330px);gap:3px}#stage #tb button{min-height:28px;padding:2px 6px;font-size:11.5px}#stage #tb kbd{display:none}
  #stage #toast{top:46px}#stage #hint{bottom:12px;max-width:calc(100% - 420px)}#stage #hud{width:160px;gap:3px}#stage .bar{height:15px;line-height:15px;font-size:11px}#stage #stat{font-size:11px}
  #stage .win{top:42px;bottom:8px}#stage #mm{width:96px;height:72px;top:60px}}
 @media (pointer:coarse) and (orientation:portrait){#rot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0a0f0a;color:#e8e2cf;font:500 18px Kanit,sans-serif;text-align:center;padding:24px}#rot.off{display:none}
@@ -180,7 +185,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
       <div class="act"><button id="tL">ไฟ</button><button id="tW">อาวุธ</button><button id="tR">รีโหลด</button><button id="tC">ย่อง</button><button id="tE">ใช้</button><button data-k="Run">วิ่ง</button><button id="tJ">โดด</button><button id="tHit" class="big">ตี</button></div>
     </div>
     <nav id="tb" aria-label="เมนูเกม">
-      <button data-p="inv">กระเป๋า<kbd>I</kbd></button><button data-p="craft">คราฟต์<kbd>C</kbd></button><button data-p="build">สร้าง<kbd>B</kbd></button><button data-p="team">ทีม<kbd>T</kbd></button><button data-p="map">สถานที่<kbd>M</kbd></button><button data-p="goals">เป้าหมาย<kbd>J</kbd></button><button data-p="menu">เมนู<kbd>Esc</kbd></button>
+      <button data-p="inv">กระเป๋า<kbd>I</kbd></button><button data-p="gear">สวมใส่<kbd>K</kbd></button><button data-p="craft">คราฟต์<kbd>C</kbd></button><button data-p="build">สร้าง<kbd>B</kbd></button><button data-p="team">ทีม<kbd>T</kbd></button><button data-p="map">สถานที่<kbd>M</kbd></button><button data-p="goals">เป้าหมาย<kbd>J</kbd></button><button data-p="menu">เมนู<kbd>Esc</kbd></button>
     </nav>
     <section class="win wide" data-p="inv" hidden>
       <button class="x" aria-label="ปิด">✕</button>
@@ -192,6 +197,16 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
       <div class="det" id="invAct"></div>
       <div class="row"><button id="bOpenSt">เปิดลังเก็บของ</button></div>
       <p class="note">ปุ่มลัด: F กิน · Q ดื่มน้ำ · H พันแผล · G ใช้ยา · V กาแฟ · R รีโหลด · Tab หรือ 1-9 สลับอาวุธ</p>
+    </section>
+    <section class="win wide" data-p="gear" hidden>
+      <button class="x" aria-label="ปิด">✕</button>
+      <h2>สวมใส่</h2>
+      <div class="gw"><div class="gs" id="gL"></div><div id="gPv" aria-label="ภาพตัวละคร ลากเพื่อหมุน"></div><div class="gs" id="gR"></div></div>
+      <div class="gst" id="gStat"></div>
+      <div class="det" id="gDet"></div>
+      <h3>ชุดในกระเป๋า</h3>
+      <div class="grid" id="gBag"></div>
+      <p class="note" id="gNote"></p>
     </section>
     <section class="win" data-p="stash" hidden>
       <button class="x" aria-label="ปิด">✕</button>
@@ -237,7 +252,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
       <h2>Zombi</h2>
       <div class="row"><button id="bChar">แต่งตัวละคร</button><button id="bPause">หยุดเกม (P)</button><button id="bNew">เกมใหม่</button><button id="bCo">เล่นด้วยกัน</button></div>
       <h3>ปุ่มควบคุม</h3>
-      <div class="keys"><b>WASD</b><span>เดิน (ตัวละครหันมองตามเมาส์)</span><b>Shift</b><span>วิ่ง</span><b>คลิก</b><span>โจมตี</span><b>Space</b><span>กระโดด (ลอยตัวอยู่ ซอมบี้ตะปบไม่โดน)</span><b>Z</b><span>ย่อง (ซอมบี้เห็นยากขึ้น)</span><b>L</b><span>เปิด/ปิดไฟฉาย หรือจุดคบเพลิง</span><b>E</b><span>ใช้งาน ค้นของ โค่นต้นไม้ ปลูก นอน ชวนคน</span><b>R</b><span>รีโหลดปืน</span><b>Tab · 1-9</b><span>สลับอาวุธ</span><b>F · Q · H · G</b><span>กิน · ดื่ม · พันแผล · ใช้ยา</span><b>I · C · B · T · M · J</b><span>กระเป๋า · คราฟต์ · สร้าง · ทีม · สถานที่ · เป้าหมาย</span><b>X</b><span>รื้อสิ่งก่อสร้าง</span><b>ล้อเมาส์</b><span>ซูมกล้อง</span></div>
+      <div class="keys"><b>WASD</b><span>เดิน (ตัวละครหันมองตามเมาส์)</span><b>Shift</b><span>วิ่ง</span><b>คลิก</b><span>โจมตี</span><b>Space</b><span>กระโดด (ลอยตัวอยู่ ซอมบี้ตะปบไม่โดน)</span><b>Z</b><span>ย่อง (ซอมบี้เห็นยากขึ้น)</span><b>L</b><span>เปิด/ปิดไฟฉาย หรือจุดคบเพลิง</span><b>K</b><span>หน้าสวมใส่ชุดและเกราะ</span><b>E</b><span>ใช้งาน ค้นของ โค่นต้นไม้ ปลูก นอน ชวนคน</span><b>R</b><span>รีโหลดปืน</span><b>Tab · 1-9</b><span>สลับอาวุธ</span><b>F · Q · H · G</b><span>กิน · ดื่ม · พันแผล · ใช้ยา</span><b>I · C · B · T · M · J</b><span>กระเป๋า · คราฟต์ · สร้าง · ทีม · สถานที่ · เป้าหมาย</span><b>X</b><span>รื้อสิ่งก่อสร้าง</span><b>ล้อเมาส์</b><span>ซูมกล้อง</span></div>
     </section>
     <div id="zz"></div>
     <div id="ovl" hidden></div>
@@ -386,7 +401,84 @@ const DESC={wood:'วัสดุหลักสำหรับสร้าง�
  bSchool:'กระเป๋าใบเล็ก ความจุ +10 กก.',bDuffel:'กระเป๋าสะพายข้าง ความจุ +15 กก.',bHike:'เป้ใบใหญ่ ความจุ +24 กก.',bArmy:'เป้ทหาร ความจุ +32 กก.',
  fists:'ไม่ได้ถืออาวุธ',knife:'เบาและตีเร็ว แต่ระยะสั้น',baton:'ไม้กระบองตำรวจ ทนทาน',bat:'ตีกวาดกว้าง',crowbar:'ทนทานมาก',machete:'คม ดาเมจสูง',axe:'อาวุธและเครื่องมือโค่นต้นไม้ (ได้ไม้ 4)',hatchet:'โค่นต้นไม้ได้ (ได้ไม้ 3)',spear:'แทงได้ไกลที่สุด',nailbat:'แรงกว่าไม้เบสบอล',sledge:'ช้าแต่แรงมาก กระเด็นไกล',pistol:'ยิงไกล เสียงดังเรียกซอมบี้',rifle:'ยิงไกลและแรงมาก เสียงดัง'};
 const CATS=[['all','ทั้งหมด'],['food','อาหาร/น้ำ'],['med','ยา'],['mat','วัสดุ'],['seed','เมล็ด'],['wep','อาวุธ']];
-const catOf=k=>FOOD[k]||['water','coffee','energy'].includes(k)?'food':['bandage','pain','anti'].includes(k)?'med':/^s[A-Z]/.test(k)?'seed':(k==='ammo'||k==='shell'||k==='smg')?'wep':'mat';
+const catOf=k=>GEAR[k]?'gear':FOOD[k]||['water','coffee','energy'].includes(k)?'food':['bandage','pain','anti'].includes(k)?'med':/^s[A-Z]/.test(k)?'seed':(k==='ammo'||k==='shell'||k==='smg')?'wep':'mat';
+/* ---------- ชุดและอุปกรณ์สวมใส่ ----------
+   s=ช่อง · def=ลดดาเมจ % · inf=ลดโอกาสติดเชื้อ % · cap=แบกเพิ่ม กก. · spd=เดินเร็วขึ้น % · w=น้ำหนัก · lk=หน้าตาที่เปลี่ยนบนตัวละคร */
+const shade=(c,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('');
+const GSLOT=[['head','หัว'],['face','ใบหน้า'],['torso','เสื้อ'],['vest','เกราะ'],['hands','มือ'],['legs','กางเกง'],['feet','รองเท้า']];
+const GI={
+ cap:(c,d)=>`<path d="M6 19q0-11 10-11t10 11z" fill="${c}"/><path d="M15 18h15q0 4-5 4H15z" fill="${d}"/>`,
+ bean:(c,d)=>`<path d="M6 20q0-13 10-13t10 13z" fill="${c}"/><rect x="5" y="19" width="22" height="5" rx="2" fill="${d}"/><circle cx="16" cy="6" r="2.5" fill="${d}"/>`,
+ helm:(c,d)=>`<path d="M5 21q0-14 11-14t11 14z" fill="${c}"/><path d="M3 20h26v3H3z" fill="${d}"/><path d="M9 23q7 8 14 0" fill="none" stroke="${d}" stroke-width="2"/>`,
+ moto:(c,d)=>`<path d="M5 26V16Q5 5 16 5t11 11v10z" fill="${c}"/><rect x="8" y="13" width="19" height="7" rx="2" fill="${d}"/>`,
+ mask:(c,d)=>`<path d="M7 11h18v7q-4 7-9 7t-9-7z" fill="${c}"/><path d="M7 12Q2 14 7 19M25 12q5 2 0 7" fill="none" stroke="${d}"/><path d="M9 16h14M10 20h12" stroke="${d}"/>`,
+ gas:(c,d)=>`<path d="M7 8q9-6 18 0v11l-5 6h-8l-5-6z" fill="${c}"/><circle cx="12" cy="13" r="3.4" fill="#9fc4d8"/><circle cx="20" cy="13" r="3.4" fill="#9fc4d8"/><circle cx="16" cy="23" r="5" fill="${d}"/>`,
+ coat:(c,d)=>`<path d="M11 5h10l8 6-3 7-3-2v12H9V16l-3 2-3-7z" fill="${c}"/><path d="M12 5l4 6 4-6M16 11v17" fill="none" stroke="${d}" stroke-width="2"/>`,
+ vest:(c,d)=>`<path d="M9 4h4l1 4h4l1-4h4v7l2 3v14H7V14l2-3z" fill="${c}"/><rect x="9" y="19" width="6" height="6" fill="${d}"/><rect x="17" y="19" width="6" height="6" fill="${d}"/><path d="M8 15h16" stroke="${d}"/>`,
+ rig:(c,d)=>`<path d="M9 4h3v14H9zM20 4h3v14h-3z" fill="${c}"/><rect x="6" y="16" width="20" height="4" fill="${c}"/><rect x="6" y="19" width="6" height="8" fill="${d}"/><rect x="13" y="19" width="6" height="8" fill="${d}"/><rect x="20" y="19" width="6" height="8" fill="${d}"/>`,
+ glove:(c,d)=>`<path d="M9 27V16l-4-5 3-2 3 4V6h3v7h1V4h3v9h1V5h3v9h1V8h3v11l-3 8z" fill="${c}"/><rect x="9" y="25" width="14" height="4" fill="${d}"/>`,
+ pant:(c,d)=>`<path d="M8 4h16l2 24h-7l-3-15-3 15H6z" fill="${c}"/><path d="M8 4h16v3H8z" fill="${d}"/>`,
+ shoe:(c,d)=>`<path d="M5 9h9l3 7 10 3q3 1 3 5H5z" fill="${c}"/><path d="M4 23h26v3H4z" fill="${d}"/>`,
+ boot:(c,d)=>`<path d="M8 4h11v12l8 3q3 1 3 5H8z" fill="${c}"/><path d="M7 23h23v4H7z" fill="${d}"/><path d="M12 9h7M12 13h7" stroke="${d}"/>`};
+const GEAR={
+ gCap:{n:'หมวกแก๊ป',s:'head',def:1,w:.1,i:'cap',c:'#8a3a30',lk:{hat:'cap',hatc:'#8a3a30'}},
+ gBeanie:{n:'หมวกไหมพรม',s:'head',def:2,w:.1,i:'bean',c:'#4a5a78',lk:{hat:'beanie',hatc:'#4a5a78'}},
+ gMoto:{n:'หมวกกันน็อก',s:'head',def:9,inf:10,w:1.4,i:'moto',c:'#a8322a',lk:{hat:'moto',hatc:'#a8322a'}},
+ gArmyH:{n:'หมวกทหาร',s:'head',def:12,w:1.5,i:'helm',c:'#55603c',lk:{hat:'helmet',hatc:'#55603c'}},
+ gMask:{n:'หน้ากากอนามัย',s:'face',def:0,inf:20,w:.05,i:'mask',c:'#e4e8e6',lk:{face:'mask'}},
+ gGas:{n:'หน้ากากกันแก๊ส',s:'face',def:2,inf:45,w:.8,i:'gas',c:'#3a4038',lk:{face:'gas'}},
+ gHood:{n:'เสื้อฮู้ด',s:'torso',def:3,w:.6,i:'coat',c:'#5a6068',lk:{top:'long',tc:'#5a6068',hood:1}},
+ gDenim:{n:'แจ็กเก็ตยีนส์',s:'torso',def:5,w:.9,i:'coat',c:'#3f5f86',lk:{top:'jacket',tc:'#3f5f86'}},
+ gLeather:{n:'แจ็กเก็ตหนัง',s:'torso',def:9,inf:15,w:1.6,i:'coat',c:'#4a3226',lk:{top:'jacket',tc:'#4a3226'}},
+ gRig:{n:'สายรัดเก็บของ',s:'vest',def:2,cap:8,w:.7,i:'rig',c:'#6b6040',lk:{vest:'#6b6040',vt:'rig'}},
+ gVest:{n:'เสื้อเกราะตำรวจ',s:'vest',def:14,w:2.5,i:'vest',c:'#27324a',lk:{vest:'#27324a',vt:'vest'}},
+ gTac:{n:'เสื้อเกราะทหาร',s:'vest',def:20,cap:5,w:4,i:'vest',c:'#55603c',lk:{vest:'#55603c',vt:'vest'}},
+ gGlove:{n:'ถุงมือผ้า',s:'hands',def:1,inf:5,w:.1,i:'glove',c:'#8a7a5a',lk:{glove:'#8a7a5a'}},
+ gGloveL:{n:'ถุงมือหนัง',s:'hands',def:3,inf:12,w:.2,i:'glove',c:'#4a3020',lk:{glove:'#4a3020'}},
+ gJeans:{n:'กางเกงยีนส์',s:'legs',def:3,w:.7,i:'pant',c:'#34496a',lk:{bot:'pants',pc:'#34496a'}},
+ gCargo:{n:'กางเกงคาร์โก้',s:'legs',def:3,cap:4,w:.8,i:'pant',c:'#74684a',lk:{bot:'pants',pc:'#74684a',cargo:1}},
+ gPad:{n:'กางเกงเสริมเกราะ',s:'legs',def:8,w:1.8,i:'pant',c:'#4a5436',lk:{bot:'pants',pc:'#4a5436',pad:'#2a2e24'}},
+ gSneak:{n:'รองเท้าผ้าใบ',s:'feet',def:1,spd:8,w:.5,i:'shoe',c:'#b8483a',lk:{sc:'#b8483a'}},
+ gBoot:{n:'บูทเดินป่า',s:'feet',def:3,spd:4,w:1,i:'boot',c:'#6a4a2c',lk:{sc:'#6a4a2c',boot:1}},
+ gArmyB:{n:'บูททหาร',s:'feet',def:5,w:1.3,i:'boot',c:'#2c2824',lk:{sc:'#2c2824',boot:1}}};
+const GK=Object.keys(GEAR);
+const gTxt=d=>[d.def?'ป้องกัน '+d.def+'%':'',d.inf?'กันติดเชื้อ '+d.inf+'%':'',d.cap?'แบกเพิ่ม '+d.cap+' กก.':'',d.spd?'เดินเร็วขึ้น '+d.spd+'%':''].filter(Boolean).join(' · ');
+for(const[k,d]of Object.entries(GEAR)){NAMES[k]=d.n;WT[k]=d.w;QTY[k]=[1,1];IC[k]=GI[d.i](d.c,shade(d.c,.6));DESC[k]='สวมที่'+GSLOT.find(s=>s[0]===d.s)[1]+' · '+gTxt(d)}
+LT.cabinet.push(['gCap',.3],['gBeanie',.3],['gHood',.4],['gDenim',.3],['gJeans',.45],['gSneak',.35],['gGlove',.3],['gLeather',.12]);
+LT.desk.push(['gCap',.25],['gHood',.25],['gMask',.3]);LT.shelf.push(['gMask',.3],['gCap',.2],['gSneak',.2],['gBeanie',.2]);LT.med.push(['gMask',1.2],['gGas',.15]);
+LT.locker.push(['gVest',.9],['gTac',.3],['gArmyH',.5],['gArmyB',.6],['gPad',.4],['gGas',.35],['gRig',.4],['gGloveL',.4]);
+LT.tools.push(['gGloveL',.6],['gBoot',.5],['gCargo',.5],['gRig',.3],['gMoto',.3]);LT.crate.push(['gBoot',.35],['gCargo',.35],['gRig',.25],['gGlove',.4]);
+LT.car.push(['gMoto',.25],['gLeather',.2],['gSneak',.25],['gGlove',.25]);
+CATS.splice(4,0,['gear','ชุด']);
+const gr=()=>S.gear||(S.gear={});
+function gSum(a){let n=0;const g=S.gear;if(g)for(const k in g){const d=GEAR[g[k]];if(d)n+=d[a]||0}return a==='def'?Math.min(60,n):a==='inf'?Math.min(80,n):n}
+/* หน้าตาตอนสวมชุด: เอาหน้าตาเดิมมาทับด้วยชุดที่ใส่ ถอดแล้วกลับเป็นชุดเดิม */
+function gearLook(L){if(!L)return L;const o=Object.assign({},L),g=S.gear||{};for(const[s]of GSLOT){const d=GEAR[g[s]];if(d)Object.assign(o,d.lk)}return o}
+function wearG(k){const d=GEAR[k];if(!d||!(S.inv[k]>0)||S.p.dead)return;const g=gr(),o=g[d.s];S.inv[k]--;if(o)add(o,1);g[d.s]=k;S.p.lv=(S.p.lv||0)+1;msg('สวม'+d.n+' · '+gTxt(d),'good');renderUI(true)}
+function takeG(s){const g=gr(),k=g[s];if(!k||S.p.dead)return;delete g[s];add(k,1);S.p.lv=(S.p.lv||0)+1;msg('ถอด'+NAMES[k]+'เก็บลงกระเป๋า');renderUI(true)}
+let gSel=null,gv=null;   /* gSel: ชื่อช่อง หรือรหัสของในกระเป๋า */
+function gearUI(){const g=gr();if(gSel&&GEAR[gSel]&&!(S.inv[gSel]>0))gSel=null;
+ const sl=([s,n])=>{const k=g[s];return`<button data-s="${s}" class="${gSel===s?'on':''}${k?'':' e'}">${icon(k||{head:'gCap',face:'gMask',torso:'gHood',vest:'gVest',hands:'gGlove',legs:'gJeans',feet:'gSneak'}[s])}<span><span class="eql">${n}</span><br>${k?NAMES[k]:'ว่าง'}</span></button>`};
+ setH($('gL'),GSLOT.slice(0,4).map(sl).join(''),'gl');setH($('gR'),GSLOT.slice(4).map(sl).join('')+`<button data-s="bag" class="${S.bag?'':'e'}">${icon(S.bag||'_')}<span><span class="eql">หลัง</span><br>${S.bag?BAGS[S.bag].n:'ว่าง'}</span></button>`,'gr');
+ setH($('gStat'),[['ป้องกัน',gSum('def')+'%'],['กันติดเชื้อ',gSum('inf')+'%'],['แบกได้',capW()+' กก.'],['ความเร็ว','+'+gSum('spd')+'%']].map(([a,b])=>`<span>${a}<b>${b}</b></span>`).join(''),'gst');
+ let d='';const fs=GSLOT.find(s=>s[0]===gSel);
+ if(fs){const k=g[gSel];d=k?`${icon(k)}<h4>${NAMES[k]} <small>สวมอยู่</small></h4><p>${gTxt(GEAR[k])}</p><p class="m">${WT[k]} กก. (ตอนสวมไม่นับน้ำหนัก)</p><div class="bt"><button data-a="off">ถอด</button></div>`:''}
+ else if(gSel){const k=gSel,o=g[GEAR[k].s];d=`${icon(k)}<h4>${NAMES[k]} <small>${GSLOT.find(s=>s[0]===GEAR[k].s)[1]}</small></h4><p>${gTxt(GEAR[k])}</p><p class="m">${o?'แทน '+NAMES[o]+' ('+gTxt(GEAR[o])+')':'ช่องนี้ยังว่าง'}</p><div class="bt"><button data-a="on" class="on">สวม</button><button data-a="dr" class="dr">ทิ้ง</button></div>`}
+ setH($('gDet'),d,'gd');
+ const ks=GK.filter(k=>S.inv[k]>0&&(!fs||GEAR[k].s===gSel));
+ setH($('gBag'),ks.map(k=>`<button class="tl${gSel===k?' sel':''}" data-s="${k}" title="${NAMES[k]}" aria-label="${NAMES[k]}">${icon(k)}<b>${S.inv[k]}</b></button>`).join('')||`<p class="note" style="grid-column:1/-1">${fs?'ไม่มีชุดสำหรับช่องนี้ในกระเป๋า':'ยังไม่มีชุดในกระเป๋า'} · หาได้จากตู้ในบ้าน ล็อกเกอร์สถานีตำรวจ ชั้นเครื่องมือ ลังไม้ และซากรถ</p>`,'gb');
+ setH($('gNote'),(S.p.look||{}).body==='kachujin'?'ตัวละครแบบ Kachujin ใส่ชุดแล้วได้ค่าป้องกัน แต่จะไม่เห็นชุดบนตัว ถ้าอยากเห็นชุดให้เลือกแบบ "ปรับแต่งเอง"':'','gn')}
+/* ภาพตัวละครในหน้าสวมใส่: สร้างตอนเปิด ทิ้งตอนปิด */
+function tickGear(dt){const open=panel==='gear'&&started;
+ if(!open){if(gv){gv.pr.dispose();gv.pr.forceContextLoss&&gv.pr.forceContextLoss();gv.cv.remove();gv=null}return}
+ if(!gv){const cv2=document.createElement('canvas');$('gPv').appendChild(cv2);const c=gv={cv:cv2,rot:-Math.PI/2+.4,lv:null,ch:null,pr:new THREE.WebGLRenderer({canvas:cv2,antialias:true,alpha:true}),ps:new THREE.Scene(),pc:new THREE.PerspectiveCamera(32,170/280,.1,20)};
+  c.pr.setPixelRatio(Math.min(2,devicePixelRatio||1));c.pr.setSize(170,280,false);c.ps.add(new THREE.HemisphereLight(0xffffff,0x445533,.95));const dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(2,3,3);c.ps.add(dl);
+  c.pc.position.set(0,1,3.9);c.pc.lookAt(0,.86,0);let dg=null;
+  cv2.addEventListener('pointerdown',e=>{dg=e.clientX;cv2.setPointerCapture(e.pointerId)});cv2.addEventListener('pointermove',e=>{if(dg!=null){c.rot+=(e.clientX-dg)*.012;dg=e.clientX}});for(const n of['pointerup','pointercancel'])cv2.addEventListener(n,()=>{dg=null})}
+ const c=gv,sg=(S.p.lv||0)+'|'+S.bag+'|'+!!TPL.human;
+ if(c.lv!==sg){c.lv=sg;if(c.ch)c.ps.remove(c.ch);c.ch=buildChar('p',gearLook(S.p.look||{}));c.ps.add(c.ch);if(c.ch.userData.mx)setBagMesh(c.ch,S.bag||'')}
+ const u=c.ch.userData;if(u.mx){const a=u.acts.idle;if(a&&u.cur!==a){a.play();u.cur=a}u.mx.update(dt)}
+ c.ch.rotation.y=c.rot;c.pr.render(c.ps,c.pc)}
 const MATS=['wood','nail','scrap','tent','sTomato','sCarrot','sCabbage','sCorn'];
 NAMES.flashlight='ไฟฉาย';NAMES.torch='คบเพลิง';
 Object.assign(DESC,{flashlight:'กด L เปิด/ปิด ส่องทางข้างหน้าตอนกลางคืน ใช้ได้ไม่จำกัด',torch:'กด L จุดไฟ ส่องสว่างรอบตัว ใช้ได้ราว 5 ชั่วโมงในเกม',bFrame:'เป้โครงเหล็ก ใส่ของได้เยอะ ความจุ +42 กก.',bMil:'เป้สนามทหารใบใหญ่ที่สุด ความจุ +55 กก.'});
@@ -535,7 +627,7 @@ const cnt=(k,b)=>(S.inv[k]||0)+(b?(S.stash[k]||0):0);
 function use(k,n,b){const order=b===2?['stash','inv']:b?['inv','stash']:['inv'];for(const o of order){const h=S[o][k]||0,t=Math.min(h,n);if(t>0){S[o][k]=h-t;n-=t}if(n<=0)break}return true}
 function addB(k,n){if(stashes().length)S.stash[k]=(S.stash[k]||0)+n;else add(k,n)}
 function carryW(){let w=0;for(const k in S.inv)w+=(S.inv[k]||0)*(WT[k]??.2);for(const x of S.weps)w+=WW[x.k]||1;return w}
-function capW(){return POCKET+(S.bag&&BAGS[S.bag]?BAGS[S.bag].cap:0)}
+function capW(){return POCKET+(S.bag&&BAGS[S.bag]?BAGS[S.bag].cap:0)+gSum('cap')}
 const loadR=()=>carryW()/capW();
 function equipBag(k){if(!(S.inv[k]>0)||!BAGS[k])return;S.inv[k]--;if(S.bag)add(S.bag,1);S.bag=k;msg('สะพาย'+BAGS[k].n+' แบกของได้ '+capW()+' กก.','good');renderUI(true)}
 const afford=c=>{const b=NB();return Object.entries(c).every(([k,v])=>cnt(k,b)>=v)};
@@ -588,8 +680,8 @@ function noise(x,y,r){for(const z of S.zs)if(!z._tg&&Math.hypot(z.x-x,z.y-y)<r*T
 function say(e,t,c,loud){fxt(e.x,e.y-26,'"'+t+'"',c||'#fff3c4');if(loud)noise(e.x,e.y,loud)}
 function hitZ(z,d,by,kb=8){if(CO.guest){CO.ghit(z,d,kb);return}z.hp-=d;z.hit=.15;if(by){z._ag=by;z._agT=5}noise(z.x,z.y,6);const a=Math.atan2(z.y-by.y,z.x-by.x);moveEnt(z,Math.cos(a)*kb,Math.sin(a)*kb,'z');fxt(z.x,z.y,'-'+d,'#ffb0a0');
  if(z.hp<=0){S.zs=S.zs.filter(o=>o!==z);CO.zdead(z,by);if(by===S.p)S.kills++;else if(by&&by.n&&rnd()<.4)say(by,pick(['จัดการได้แล้ว!','ล้มไปอีกตัว!','เคลียร์!']));if(!(by&&(by._rp||by.bd))&&rnd()<.2){const it=['nail','scrap','can','bandage','chips','ammo'][R(0,5)];const n=it==='ammo'?R(2,4):1;add(it,n);fxt(z.x,z.y,'+'+n+' '+NAMES[it],'#e6c25a')}}}
-function hurt(h,d,src){if(h._rp){CO.hurtR(h,d,src);return}if(h.bd){hitB(h,d,null,0);return}if(h!==S.p&&!h.rec)d=Math.max(1,Math.round(d*.35));h.hp-=d;fxt(h.x,h.y,'-'+d,'#ff5a4a');h.hit=.15;h._htAt=GT;noise(h.x,h.y,7);if(h!==S.p&&h.hp>0&&rnd()<.35)say(h,pick(['โอ๊ย!','อั่ก!','ปล่อยนะ!']),'#ffb0a0');
- if(h===S.p){flash=.45;h._a=null;h.cause=src||'zombie';if(!src&&!h.inf&&rnd()<.1){h.inf=1;msg('คุณถูกกัด! ติดเชื้อแล้ว ต้องหายาปฏิชีวนะจากคลินิก','bad')}}
+function hurt(h,d,src){if(h._rp){CO.hurtR(h,d,src);return}if(h.bd){hitB(h,d,null,0);return}if(h!==S.p&&!h.rec)d=Math.max(1,Math.round(d*.35));if(h===S.p)d=Math.max(1,Math.round(d*(1-gSum('def')/100)));h.hp-=d;fxt(h.x,h.y,'-'+d,'#ff5a4a');h.hit=.15;h._htAt=GT;noise(h.x,h.y,7);if(h!==S.p&&h.hp>0&&rnd()<.35)say(h,pick(['โอ๊ย!','อั่ก!','ปล่อยนะ!']),'#ffb0a0');
+ if(h===S.p){flash=.45;h._a=null;h.cause=src||'zombie';if(!src&&!h.inf&&rnd()<.1*(1-gSum('inf')/100)){h.inf=1;msg('คุณถูกกัด! ติดเชื้อแล้ว ต้องหายาปฏิชีวนะจากคลินิก','bad')}}
  else if(h.hp<=0){S.sv=S.sv.filter(s=>s!==h);msg(h.n+(src?' ถูกนักปล้นฆ่าตาย...':' ถูกซอมบี้ฆ่าตาย...'),'bad');for(const o of S.sv)if(o.rec&&!o.out&&Math.hypot(o.x-h.x,o.y-h.y)<10*T){say(o,pick(['ไม่นะ! '+h.n+'!',h.n+'!!']),'#ffb0a0');break}}}
 function updateZ(dt){GT+=dt;
  const night=isNight(),sight=(night?9:6.5)*T,sp=(night?2:1.5)*T,hs=humans();
@@ -782,10 +874,10 @@ function reload(){const p=S.p;if(!started||S.over||p.dead||paused||p.rl)return;c
 function swapWep(i){if(!started||S.over||S.p.dead)return;if(i==null)i=S.eq+1>=S.weps.length?-1:S.eq+1;if(i>=S.weps.length)return;S.eq=i;S.p.rl=null;msg('ถือ'+wep().n+(wep().gun?' · แม็ก '+(S.weps[S.eq].m||0)+'/'+wep().mag:''))}
 /* ทิ้งของ: วางเป็นกองไว้ที่พื้น กลับมาเก็บได้ */
 /* ใช้ของชิ้นที่เลือกในกระเป๋า */
-function useItem(k){const p=S.p;if(BAGS[k])return equipBag(k);if(k==='flashlight'||k==='torch')return toggleLight(k);if(k==='water')return drink();if(k==='bandage')return heal();if(k==='anti'||k==='pain')return med();
+function useItem(k){const p=S.p;if(GEAR[k])return wearG(k);if(BAGS[k])return equipBag(k);if(k==='flashlight'||k==='torch')return toggleLight(k);if(k==='water')return drink();if(k==='bandage')return heal();if(k==='anti'||k==='pain')return med();
  if(k==='coffee'||k==='energy'){if(p.rest>=97){msg('ยังมีแรงเต็มอยู่');return}S.inv[k]--;const r=k==='coffee'?30:55;p.rest=Math.min(100,p.rest+r);p.drink=Math.min(100,p.drink+(k==='coffee'?5:10));fxt(p.x,p.y,'+'+r+' แรง','#ffd27a');return}
  if(FOOD[k]){if(k==='rice'&&!nearFire()){msg('ข้าวสารต้องหุงที่กองไฟก่อน','bad');return}if(p.food>92){msg('ยังไม่หิว');return}S.inv[k]--;p.food=Math.min(100,p.food+FOOD[k]);fxt(p.x,p.y,'กิน'+(k==='rice'?'ข้าวสวย':NAMES[k]),'#ffd27a')}}
-const USABLE=k=>!!(BAGS[k]||FOOD[k]||['water','bandage','anti','pain','coffee','energy','flashlight','torch'].includes(k));
+const USABLE=k=>!!(GEAR[k]||BAGS[k]||FOOD[k]||['water','bandage','anti','pain','coffee','energy','flashlight','torch'].includes(k));
 function dropIt(k,wi,cnt){const p=S.p;let x=tl(p.x),y=tl(p.y),j=-1;for(const[a,b]of[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const q=I(x+a,y+b);if(inb(x+a,y+b)&&S.tiles[q]!==3&&(!S.obj[q]||S.obj[q].t==='pile')){j=q;break}}
  if(j<0){msg('ไม่มีที่ว่างให้วางของ','bad');return}const o=S.obj[j]&&S.obj[j].t==='pile'?S.obj[j]:{t:'pile',it:{},ws:[]};
  if(wi!=null){const w=S.weps[wi];if(!w)return;S.weps.splice(wi,1);if(S.eq===wi)S.eq=-1;else if(S.eq>wi)S.eq--;p.rl=null;o.ws.push(w);msg('ทิ้ง'+WEP[w.k].n+'ไว้ที่พื้น')}
@@ -922,7 +1014,6 @@ let statics=null;
 const mats={},mat=c=>mats[c]||(mats[c]=new THREE.MeshLambertMaterial({color:c})),lampM=new THREE.MeshBasicMaterial({color:0xd9c98a});
 const G={box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(.5,.5,1,10),ico:new THREE.IcosahedronGeometry(.5,0),sph:new THREE.SphereGeometry(.5,8,6),cone:new THREE.ConeGeometry(.5,1,6),pyr:new THREE.ConeGeometry(.75,1,4)};
 function part(g,c,sx,sy,sz,x,y,z,cast=true){const m=new THREE.Mesh(G[g],typeof c==='string'?mat(c):c);m.scale.set(sx,sy,sz);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;return m}
-const shade=(c,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('');
 
 function groundTex(){
  const P=16,c=document.createElement('canvas');c.width=W*P;c.height=H*P;const g=c.getContext('2d');
@@ -1080,6 +1171,12 @@ function dress(inner,B,L){
  else{box(s2,topD,13,2.5,11,0,17.5,0);box(s2,skin,7,5,1,0,14,10.1*b)}
  if(L.top==='tee')box(s2,topL,6,6,1,7*b,6,10.1*b);
  if(L.z)for(let k=0;k<(L.blood||1);k++){const m=mm(['#6b1f1a','#5a1712','#7a2a1a'][k%3]);box(sp,m,5+k*2,5+k*2,1,(k-1)*7,6+k*5,9.7*b);box(sp,m,3,4,1,(k-1)*7+2,2+k*5,9.7*b)}
+ if(L.hood){box(s2,topD,19,7,8,0,15,-9);box(s2,topD,3,9,1.4,-3,9,10.4*b);box(s2,topD,3,9,1.4,3,9,10.4*b);box(sp,topD,17,8,1.4,0,5,9.7*b)}
+ /* เกราะ / สายรัดเก็บของ */
+ if(L.vest){const v=mm(L.vest),vD=mm(shade(L.vest,.65)),fz=(fem?12.6:11.6)*b;
+  if(L.vt==='rig'){for(const sx of[-1,1]){box(s2,v,3.5,24,1.5,sx*8*b,4,fz);box(s2,v,3.5,24,1.5,sx*8*b,4,-11*b);box(s2,v,3.5,2,23*b,sx*8*b,17.4,0)}box(sp,v,31*b,4,21*b,0,9,0)}
+  else{seg(sp,'Spine','Spine2',30.5*b,21.5*b,v,3,1,1);box(s2,v,29*b,17,3,0,3,fz-.6);box(s2,v,29*b,20,3,0,4,-10.8*b);for(const sx of[-1,1])box(s2,v,6,2.4,23*b,sx*9*b,17.6,0);box(s2,vD,12,4,1,0,7,fz+1.2)}
+  for(const sx of[-1,0,1]){box(sp,vD,7.4,8,3,sx*9*b,5,11.8*b);box(sp,v,7.8,2,3.4,sx*9*b,9,11.9*b)}}
  /* คอ */
  seg(att('Neck'),'Neck','Head',9,9,skin,4,-1);
  /* หัว */
@@ -1105,10 +1202,12 @@ function dress(inner,B,L){
   if(L.hat==='cap'){box(hd,hat,20.4,6,21.4,0,ht+1.5,0);box(hd,hatD,20.6,1.5,21.6,0,ht-1.2,0);box(hd,hat,16,1.4,9,0,ht-1.6,14);box(hd,hatD,3,2,3,0,ht+5,0);box(hd,white,6,3.5,1,0,ht+1.5,10.8)}
   if(L.hat==='beanie'){box(hd,hat,20.6,8,21.6,0,ht+1,0);box(hd,hatD,21.2,3.5,22.2,0,ht-3,0);box(hd,hatD,5,3,5,0,ht+6,0)}
   if(L.hat==='helmet'){box(hd,hat,22,8,23,0,ht+1.5,0,1);box(hd,hat,24,2,25,0,ht-2.5,0);box(hd,hatD,6,9,24,0,ht+2,0);box(hd,dark,22.4,1.2,23.4,0,ht-1,0)}
+  if(L.hat==='moto'){box(hd,hat,23,8,25,0,ht+1.5,0,1);box(hd,hat,23,hh+3,6,0,cy,-10);for(const sx of[-1,1])box(hd,hat,3,hh+3,22,sx*11,cy,0);box(hd,hat,22,6,4,0,cy-hh*.5+.5,12);box(hd,mm('#26323a'),20,7,1.4,0,cy+3,12.6);box(hd,hatD,4,9.5,25.4,0,ht+1.5,0)}
   if(L.hat==='bandana'){box(hd,hat,20.2,4,21.2,0,ht-4,0);box(hd,hatD,4,4,4,0,ht-4,-11.5);box(hd,hat,3,7,1.5,-1.5,ht-9,-12)}
   if(L.face==='beard'){box(hd,hair,18.4,7,4,0,cy-6,8.6);box(hd,hair,15.4,4,14,0,cy-hh*.5-1.5,2.5);box(hd,hair,9,2,1.5,0,cy-3.4,fz+.8);box(hd,mm(shade(L.skin,.6)),5,1,1,0,cy-5,fz+2)}
   if(L.face==='mustache'){box(hd,hair,9,2,1.6,0,cy-3.4,fz+.9);box(hd,hair,2,3,1.6,-4,cy-4.6,fz+.9);box(hd,hair,2,3,1.6,4,cy-4.6,fz+.9)}
   if(L.face==='glasses'){for(const sx of[-4.2,4.2]){box(hd,dark,6,1,1,sx,cy+3.6,fz+1);box(hd,dark,6,1,1,sx,cy-.6,fz+1);box(hd,dark,1,5,1,sx-3,cy+1.5,fz+1);box(hd,dark,1,5,1,sx+3,cy+1.5,fz+1);box(hd,mm('#9fc4d8'),4,3.2,.4,sx,cy+1.5,fz+.9)}box(hd,dark,2.4,1,1,0,cy+2.5,fz+1);box(hd,dark,1,1,10,-9.6,cy+2.5,4.5);box(hd,dark,1,1,10,9.6,cy+2.5,4.5)}
+  if(L.face==='gas'){const gm=mm('#3a4038'),gd=mm('#23271f');box(hd,gm,17.5,hh*.72,3,0,cy-1.5,fz+.8);for(const sx of[-4.4,4.4]){box(hd,gd,7,6.4,1.4,sx,cy+1.6,fz+2.2);box(hd,mm('#9fc4d8'),5,4.4,1,sx,cy+1.6,fz+2.8)}box(hd,gd,7,6.5,6,0,cy-6.5,fz+4);box(hd,gm,5,4.5,1.5,0,cy-6.5,fz+7.4);for(const sx of[-1,1])box(hd,gd,1,2.4,19,sx*9.8,cy+2,0)}
   if(L.face==='mask'){box(hd,white,16,8,2,0,cy-4,fz+.4);box(hd,mm('#cfd8dc'),16,1,2.2,0,cy-2,fz+.5);box(hd,white,1,1,10,-8.6,cy-2,4);box(hd,white,1,1,10,8.6,cy-2,4)}}
  /* แขน */
  const longS=L.top==='long'||L.top==='jacket';
@@ -1123,7 +1222,8 @@ function dress(inner,B,L){
   if(longS)seg(fa,s+'ForeArm',s+'Hand',10*b,10*b,topD,0,0,0,.92,.14);           /* ปลายแขนเสื้อ */
   else seg(fa,s+'ForeArm',s+'Hand',9.2*b,9.2*b,dark,0,0,0,.85,.08);            /* สายนาฬิกา/ข้อมือ */
   const hn=att(s+'Hand');if(hn){const d=rel(s+'ForeArm',s+'Hand').normalize(),mk=(m,sx,sy,sz,along,side,fw)=>{const o=new THREE.Mesh(G.box,m);o.scale.set(sx*u,sy*u,sz*u);o.quaternion.setFromUnitVectors(Yv,d);o.position.copy(d).multiplyScalar(along*u).add(new THREE.Vector3(0,0,fw*u));o.position.x+=side*u;hn.add(o)};
-   mk(skin,8,7,5,3.5,0,0);mk(skinD,7.6,5,4.4,9,0,-.2);mk(skin,3,6,3,4,0,3.5)}}
+   const gl=L.glove?mm(L.glove):skin,glD=L.glove?mm(shade(L.glove,.75)):skinD,k=L.glove?1.1:1;
+   mk(gl,8*k,7,5*k,3.5,0,0);mk(glD,7.6*k,5,4.4*k,9,0,-.2);mk(gl,3*k,6,3*k,4,0,3.5);if(L.glove)mk(glD,10.6*b,3,10.6*b,-1,0,0)}}
  /* ขา */
  for(const s of['Left','Right']){
   const ul=att(s+'UpLeg'),lg=att(s+'Leg'),ft=att(s+'Foot');
@@ -1132,6 +1232,9 @@ function dress(inner,B,L){
   box(lg,L.bot==='shorts'?skinD:pantsD,12.5*b,12.5*b,12.5*b,0,0,0);                         /* หัวเข่า */
   if(L.bot==='shorts'){seg(ul,s+'UpLeg',s+'Leg',16*b,16*b,pantsD,0,0,0,.86,.1);seg(lg,s+'Leg',s+'Foot',11*b,11*b,skin,2,0,1)}
   else{seg(lg,s+'Leg',s+'Foot',12*b,12*b,pants,2,0,1);seg(lg,s+'Leg',s+'Foot',13.2*b,13.2*b,pantsD,0,0,0,.9,.12)}
+  if(L.cargo)box(ul,pantsD,4,11,10,(s==='Left'?1:-1)*7.6*b,-24,0);
+  if(L.pad){const pd=mm(L.pad);box(lg,pd,12*b,11,4,0,0,6.6*b);seg(lg,s+'Leg',s+'Foot',9*b,4,pd,0,0,0,.45,.45).position.z+=6.4*b*u;seg(ul,s+'UpLeg',s+'Leg',11*b,4,pd,0,0,0,.45,.5).position.z+=7*b*u}
+  if(L.boot)seg(lg,s+'Leg',s+'Foot',14*b,14*b,shoe,0,0,1,.8,.38);
   if(ft){const toe=rel(s+'Foot',s+'Toe_End'),gy=Math.min(rel(s+'Foot',s+'ToeBase').y,toe.y)-1.5,fz=toe.z,top_=Math.max(4,-gy*.65);
    box(ft,shoe,11.5,-gy+3,13,0,gy/2+1,-1,1);                                              /* ข้อเท้า/ส้น */
    box(ft,shoe,11,-gy*.6,fz+3,0,gy+(-gy*.3)+1.2,(fz-2)/2+1);                              /* หลังเท้า */
@@ -1201,7 +1304,7 @@ function buildChar(kind,L){
  else g=mkPuppet(kind,L);
  return g}
 function humanClips(L){const o=Object.assign({},TPL.human.clips,(TPL.sx||{})[L.sex==='f'?'f':'m']);if(TPL.sx)for(const st of'ipwrc')for(const[n,c]of Object.entries(TPL.sx[st]))o[st+'_'+n]=c;return o}
-function mkChar(e,kind){if(CO.on&&kind!=='p'&&!e.look)_rng=mulb(hashS(kind+e.id));if(!e.look)e.look=randLook(kind,kind==='s'?SEX[e.id]:null);if(!e.look.sex)e.look.sex=kind==='s'&&SEX[e.id]||(kind==='p'?'m':rnd()<.5?'m':'f');_rng=Math.random;if(e.look.sex==='f'&&/beard|mustache/.test(e.look.face))e.look.face='none';const g=buildChar(kind,e.look);scene.add(g);return g}
+function mkChar(e,kind){if(CO.on&&kind!=='p'&&!e.look)_rng=mulb(hashS(kind+e.id));if(!e.look)e.look=randLook(kind,kind==='s'?SEX[e.id]:null);if(!e.look.sex)e.look.sex=kind==='s'&&SEX[e.id]||(kind==='p'?'m':rnd()<.5?'m':'f');_rng=Math.random;if(e.look.sex==='f'&&/beard|mustache/.test(e.look.face))e.look.face='none';const g=buildChar(kind,e===S.p?gearLook(e.look):e.look);g.userData.an=e.an||0;g.userData.jn=e.jn||0;scene.add(g);return g}
 const clipSpd=c=>(c&&TPL.spd&&TPL.spd.get(c))||1.5;
 function animChar(e,g,kind,dt,tm){
  const u=g.userData,nx=e.x/T,nz=e.y/T;
@@ -1383,7 +1486,7 @@ addEventListener('keydown',e=>{
  if(e.repeat||!started||S.over)return;
  const c=e.code;
  if(c==='KeyP'){togglePause();return}if(paused)return;
- const PK={KeyI:'inv',KeyC:'craft',KeyB:'build',KeyT:'team',KeyM:'map',KeyJ:'goals'};if(c==='Tab')e.preventDefault();
+ const PK={KeyI:'inv',KeyK:'gear',KeyC:'craft',KeyB:'build',KeyT:'team',KeyM:'map',KeyJ:'goals'};if(c==='Tab')e.preventDefault();
  if(PK[c]){togP(PK[c]);if(c==='KeyB')sel=null}else if(c==='KeyE')interact();else if(c==='Escape'){if(sel)sel=null;else if(panel)setP(null);else setP('menu')}else if(c==='KeyX')sel=sel==='del'?null:'del';else if(c==='Space')jump();else if(c==='KeyZ')crouch();else if(c==='KeyL')toggleLight();
  else if(c==='KeyV')boost();else if(c==='KeyF')eat();else if(c==='KeyQ')drink();else if(c==='KeyH')heal();else if(c==='KeyG')med();
  else if(c==='KeyR')reload();
@@ -1420,6 +1523,9 @@ $('invAct').addEventListener('click',e=>{const b=e.target.closest('button[data-a
  if(!(S.inv[k]>0))invSel=null;renderUI(true)});
 $('invF').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){invCat=b.dataset.c;renderUI(true)}});
 $('invEq').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const v=b.dataset.s;if(v){invSel=invSel===v?null:v;renderUI(true)}});
+for(const id of['gL','gR'])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const s=b.dataset.s;if(s==='bag'){setP('inv');return}gSel=gSel===s?null:s;renderUI(true)});
+$('gBag').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;gSel=gSel===b.dataset.s?null:b.dataset.s;renderUI(true)});
+$('gDet').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||!gSel)return;const a=b.dataset.a,k=gSel;if(a==='off')takeG(k);else if(a==='on'){gSel=null;wearG(k)}else if(a==='dr'){dropIt(k,null,1);renderUI(true)}});
 $('bOpenSt').onclick=()=>{if(stashNear())setP('stash');else msg('ต้องอยู่ใกล้ลังเก็บของในฐาน','bad')};
 $('inv').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const k=b.dataset.s;invSel=invSel===k?null:k;renderUI(true)});
 $('stInv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!stashNear())return;if(b.dataset.w!=null)depW(+b.dataset.w);else{const k=b.dataset.k;if(stSel&&stSel.s==='i'&&stSel.k===k)stSel=null;else{stSel={s:'i',k};stN=S.inv[k]||1}}renderUI(true)});
@@ -1485,7 +1591,7 @@ function update(dt){
  const ld=loadR();if(ld>1&&!p._ow){p._ow=1;msg('ของหนักเกินกระเป๋า! เดินช้าลง วิ่งไม่ได้ และเหนื่อยเร็ว · ไปฝากของที่ลังเก็บของ หรือทิ้งของบางอย่าง','bad')}else if(ld<=1)p._ow=0;
  if(mouse.dn&&wep().auto&&p.cd<=0&&!sel&&!paused&&started){if(mouse.dn===1&&mouseAim())p.f=Math.atan2(mouse.wy-p.y,mouse.wx-p.x);attack()}
  if(p.rl){if(S.weps[S.eq]!==p.rl.w||p.jump){p.rl=null}else{p.rl.t+=dt;if(p.rl.t>=p.rl.d){const w=p.rl.w,d=WEP[w.k],n=Math.min(d.mag-(w.m||0),S.inv[AK(d)]||0);w.m=(w.m||0)+n;S.inv[AK(d)]-=n;p.rl=null;fxt(p.x,p.y-18,'แม็ก '+w.m+'/'+d.mag,'#e6c25a')}}}
- p.mv=0;if((mx||my)&&!(p.jump&&p.jump.vt)){const l=Math.hypot(mx,my),run=(keys.ShiftLeft||keys.ShiftRight||keys.Run)&&p.rest>3&&ld<=1.25&&!p.rl;if(run)p.crouch=false;const v=T*(run?3.2:p.crouch?1:1.7)*(p.rest<=0?.55:1)*(ld>1?Math.max(.5,1-(ld-1)*.9):1)*(p.rl?.8:1)*dt;moveEnt(p,mx/l*v,my/l*v,'h');if(run)p.rest=Math.max(0,p.rest-dt*1.1);if(ld>1.4)p.rest=Math.max(0,p.rest-dt*.5);p._a=null;p.walk+=dt;p.mv=1;p._mf=Math.atan2(my,mx)}
+ p.mv=0;if((mx||my)&&!(p.jump&&p.jump.vt)){const l=Math.hypot(mx,my),run=(keys.ShiftLeft||keys.ShiftRight||keys.Run)&&p.rest>3&&ld<=1.25&&!p.rl;if(run)p.crouch=false;const v=T*(run?3.2:p.crouch?1:1.7)*(p.rest<=0?.55:1)*(ld>1?Math.max(.5,1-(ld-1)*.9):1)*(p.rl?.8:1)*(1+gSum('spd')/100)*dt;moveEnt(p,mx/l*v,my/l*v,'h');if(run)p.rest=Math.max(0,p.rest-dt*1.1);if(ld>1.4)p.rest=Math.max(0,p.rest-dt*.5);p._a=null;p.walk+=dt;p.mv=1;p._mf=Math.atan2(my,mx)}
  /* การหัน: ตัวหันตามทิศที่เดิน ส่วนหัวกับลำตัวท่อนบนหันมองตามเมาส์ได้ไม่เกิน ~70 องศา
     ถือปืนอยู่: ทั้งตัวหันเล็งตามเมาส์ · ยืนนิ่งแล้วเมาส์อยู่ข้างหลัง: ค่อยๆ หมุนตัวตาม */
  {const ma=mouseAim(),ta=ma?Math.atan2(mouse.wy-p.y,mouse.wx-p.x):0,gun=wep().gun,dA=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
@@ -1584,7 +1690,7 @@ function renderUI(force){
  setH($('clock'),`วันที่ ${S.day} · ${String(hh).padStart(2,'0')}:${String(mi).padStart(2,'0')}<small>${isNight()?'กลางคืน':S.hour<7||S.hour>=18?'พลบค่ำ':'กลางวัน'} · ${S.rain?'ฝนตก':'ฟ้าโปร่ง'} · ซอมบี้ ${S.zs.length}</small>`,'clk');
  let a='';if(started&&!S.over){if(paused)a='<b>หยุดเกมอยู่</b> กด P เพื่อเล่นต่อ';else if(sel)a=sel==='del'?'<b>โหมดรื้อ</b> คลิกสิ่งก่อสร้าง · Esc ออก':`<b>วาง${BN[sel].n}</b> คลิกบนพื้น · คลิกขวา/Esc ออก`;else if(p._a)a=p._a.l+'…';else if(p.dead)a='';else{const g=getInteract(),vt=vaultTarget(),em=wep().gun&&!p.rl&&!(S.weps[S.eq].m>0);a=(g?(g.no?g.l:'<b>E</b> '+g.l):'')+(vt?(g?' · ':'')+'<b>Space</b> กระโดดข้าม':'')+(em?(a||g||vt?' · ':'')+(S.inv[AK(wep())]>0?'<b>R</b> รีโหลด':'กระสุนหมด'):'')}}
  setH($('hint'),a,'hint');
-  const order=['bMil','bFrame','bArmy','bHike','bDuffel','bSchool','wood','nail','scrap','tent','flashlight','torch','water','coffee','energy','ammo','shell','smg','bandage','pain','anti','mango','tomato','carrot','corn','cabbage','chips','noodles','fish','can','rice','sTomato','sCarrot','sCabbage','sCorn'];
+  const order=[...GK,'bMil','bFrame','bArmy','bHike','bDuffel','bSchool','wood','nail','scrap','tent','flashlight','torch','water','coffee','energy','ammo','shell','smg','bandage','pain','anti','mango','tomato','carrot','corn','cabbage','chips','noodles','fish','can','rice','sTomato','sCarrot','sCabbage','sCorn'];
   {const cw=carryW(),cp=capW(),r=cw/cp,bw=$('bWt');bw.firstElementChild.style.width=cl(r*100,0,100)+'%';bw.firstElementChild.style.background=r>1?'#c0392b':r>.85?'#c9962e':'#7d8a5a';const tx='น้ำหนัก '+cw.toFixed(1)+'/'+cp+' กก.'+(r>1?' หนักเกิน!':'');if(bw.lastElementChild.textContent!==tx)bw.lastElementChild.textContent=tx;
    $('bOpenSt').hidden=!stashNear();
    const ch=(k,n,a)=>`<button class="chip${BAGS[k]?' bag':''}" data-k="${k}" ${a||''}>${icon(k)}${NAMES[k]}<b>${n}</b></button>`;
@@ -1602,8 +1708,9 @@ function renderUI(force){
     setH($('inv'),all.join('')+'<span class="tl e"></span>'.repeat(pad),'inv');
     let dt='';const sl=invSel;
     if(sl&&sl[0]==='W'){const i=+sl.slice(1),w=S.weps[i],d=WEP[w.k];dt=`${icon(w.k)}<h4>${d.n}${S.eq===i?' <small>ถืออยู่</small>':''}</h4><p>${DESC[w.k]||''}</p><p class="m">พลัง ${d.d} · ระยะ ${d.r} ช่อง · ความทน ${w.d}/${d.dur}${d.gun?' · แม็ก '+(w.m||0)+'/'+d.mag:''} · ${WW[w.k]||1} กก.</p><div class="bt"><button data-a="eq">${S.eq===i?'เก็บอาวุธ (มือเปล่า)':'ถืออาวุธนี้'}</button>${d.gun?'<button data-a="rl">รีโหลด (R)</button>':''}<button data-a="dw" class="dr">ทิ้ง</button></div>`}
-    else if(sl){const k=sl,n=S.inv[k];dt=`${icon(k)}<h4>${NAMES[k]} <small>×${n}</small></h4><p>${DESC[k]||''}</p><p class="m">ชิ้นละ ${WT[k]??.2} กก. · รวม ${((WT[k]??.2)*n).toFixed(1)} กก.${FOOD[k]?' · อิ่ม +'+FOOD[k]:''}</p><div class="bt">${USABLE(k)?`<button data-a="use">${BAGS[k]?'สะพายใบนี้':FOOD[k]?'กิน':k==='water'||k==='coffee'||k==='energy'?'ดื่ม':k==='flashlight'?(S.light==='flashlight'?'ปิดไฟฉาย':'เปิดไฟฉาย'):k==='torch'?(S.light==='torch'?'ดับคบเพลิง':'จุดคบเพลิง'):'ใช้'}</button>`:''}${/^s[A-Z]/.test(k)?'<button data-a="seed">ปลูกเมล็ดนี้ก่อน</button>':''}<button data-a="d1" class="dr">ทิ้ง 1</button>${n>2?`<button data-a="dh" class="dr">ทิ้งครึ่ง (${Math.ceil(n/2)})</button>`:''}${n>1?`<button data-a="da" class="dr">ทิ้งทั้งหมด</button>`:''}</div>`}
+    else if(sl){const k=sl,n=S.inv[k];dt=`${icon(k)}<h4>${NAMES[k]} <small>×${n}</small></h4><p>${DESC[k]||''}</p><p class="m">ชิ้นละ ${WT[k]??.2} กก. · รวม ${((WT[k]??.2)*n).toFixed(1)} กก.${FOOD[k]?' · อิ่ม +'+FOOD[k]:''}</p><div class="bt">${USABLE(k)?`<button data-a="use">${GEAR[k]?'สวม':BAGS[k]?'สะพายใบนี้':FOOD[k]?'กิน':k==='water'||k==='coffee'||k==='energy'?'ดื่ม':k==='flashlight'?(S.light==='flashlight'?'ปิดไฟฉาย':'เปิดไฟฉาย'):k==='torch'?(S.light==='torch'?'ดับคบเพลิง':'จุดคบเพลิง'):'ใช้'}</button>`:''}${/^s[A-Z]/.test(k)?'<button data-a="seed">ปลูกเมล็ดนี้ก่อน</button>':''}<button data-a="d1" class="dr">ทิ้ง 1</button>${n>2?`<button data-a="dh" class="dr">ทิ้งครึ่ง (${Math.ceil(n/2)})</button>`:''}${n>1?`<button data-a="da" class="dr">ทิ้งทั้งหมด</button>`:''}</div>`}
     setH($('invAct'),dt,'ia')}
+   if(panel==='gear')gearUI();
    if(panel==='stash'){const wc=(w,i,a)=>`<button class="chip w" data-w="${i}">${icon(w.k)}${WEP[w.k].n}${WEP[w.k].gun?' '+(w.m||0)+'/'+WEP[w.k].mag:''}${a&&S.eq===i?' (ถืออยู่)':''}</button>`;
     setH($('stWt'),'แบกอยู่ '+cw.toFixed(1)+'/'+cp+' กก.','stw');
     setH($('stInv'),(order.filter(k=>S.inv[k]>0).map(k=>ch(k,S.inv[k],stSel&&stSel.s==='i'&&stSel.k===k?'aria-pressed="true"':'')).join('')+S.weps.map((w,i)=>wc(w,i,1)).join(''))||'<span class="note">ไม่มีของในตัว</span>','sti');
@@ -1650,7 +1757,7 @@ function hitB(b,d,by,kb=8){if(CO.guest){CO.ghit(b,d,kb);return}
  b.hp-=d;b.hit=.15;if(by&&by!==b){b._ag=by;b._agT=8}noise(b.x,b.y,6);fxt(b.x,b.y,'-'+d,'#ffb0a0');
  if(by&&kb){const a=Math.atan2(b.y-by.y,b.x-by.x);moveEnt(b,Math.cos(a)*kb,Math.sin(a)*kb,'h')}
  if(b.hp<=0){S.bd=S.bd.filter(o=>o!==b);CO.bdead(b.id);
-  const w=WEP[b.wk],it=Object.assign({},b.it);if(w.gun){const ak=AK(w);it[ak]=(it[ak]||0)+b.am+R(2,6)}if(rnd()<.6)it.can=(it.can||0)+1;if(rnd()<.4)it.bandage=(it.bandage||0)+1;if(rnd()<.4)it.water=(it.water||0)+1;
+  const w=WEP[b.wk],it=Object.assign({},b.it);if(w.gun){const ak=AK(w);it[ak]=(it[ak]||0)+b.am+R(2,6)}if(rnd()<.6)it.can=(it.can||0)+1;if(rnd()<.4)it.bandage=(it.bandage||0)+1;if(rnd()<.4)it.water=(it.water||0)+1;if(rnd()<.4){const gk=pick(['gHood','gDenim','gLeather','gMask','gGloveL','gBoot','gCargo','gRig','gCap']);it[gk]=(it[gk]||0)+1}
   bPile(b.x,b.y,it,[{k:b.wk,d:Math.round((w.dur||60)*(.4+rnd()*.4)),...(w.gun?{m:0}:{})}]);
   if(by===S.p)S.bk=(S.bk||0)+1;msg((by===S.p?'คุณจัดการนักปล้นได้แล้ว':'นักปล้นถูกจัดการแล้ว')+' ของที่มันพกอยู่ตกอยู่ที่พื้น','good')}}
 function bHurt(tg,d,b){if(tg.bd)hitB(tg,d,b,6);else if(tg.hp!=null&&S.zs.includes(tg))hitZ(tg,d,b,6);else hurt(tg,d,'raider')}
@@ -1720,7 +1827,7 @@ const CO=(()=>{
   rpa=[...prox.values()];
   if(!host){if(seen.has(hp))hostGone=0;else if((hostGone+=dt)>6)hostLeft()}}
  function plState(){const p=S.p;return{x:Math.round(p.x),y:Math.round(p.y),f:+(p.f||0).toFixed(2),mv:p.mv?1:0,y3:+(p.y3||0).toFixed(2),air:p.air?1:0,jp:p.jump?1:0,cr:p.crouch?1:0,lt:S.light==='flashlight'?1:S.light==='torch'?2:0,an:p.an|0,tw:+(p.tw||.3).toFixed(2),jn:p.jn|0,sw:p.sw>0?1:0,
-  hp:Math.max(0,Math.round(p.hp)),inf:p.inf?1:0,dead:p.dead||S.over?1:0,al:+(p.aimL||0).toFixed(2),a:p._a?(p._a.chop?2:1):0,wk:S.eq>=0&&S.weps[S.eq]?S.weps[S.eq].k:'fists',bg:S.bag||'',lv:p.lv||0,lk:p.look||null,nm:(S.name||'ผู้รอดชีวิต').slice(0,16),ht:p.hit>0?1:0,rl:p.rl?[+p.rl.t.toFixed(2),p.rl.d]:0}}
+  hp:Math.max(0,Math.round(p.hp)),inf:p.inf?1:0,dead:p.dead||S.over?1:0,al:+(p.aimL||0).toFixed(2),a:p._a?(p._a.chop?2:1):0,wk:S.eq>=0&&S.weps[S.eq]?S.weps[S.eq].k:'fists',bg:S.bag||'',lv:p.lv||0,lk:p.look?gearLook(p.look):null,nm:(S.name||'ผู้รอดชีวิต').slice(0,16),ht:p.hit>0?1:0,rl:p.rl?[+p.rl.t.toFixed(2),p.rl.d]:0}}
  function pub(){if(!room)return;
   if(!on){if(pubbed){pubbed=false;room.presence({co:null,pl:null}).catch(()=>{})}return}
   pubbed=true;const co=host?{r:'h',sd:seed,nm:(S.name||'ผู้รอดชีวิต').slice(0,16),t:[+S.hour.toFixed(3),S.day,S.rain|0],dm}:{r:'g',h:hp,q};
@@ -1801,7 +1908,7 @@ const CO=(()=>{
   const l=load();S=l||newGame();resetScene();explore();camT.set(S.p.x/T,0,S.p.y/T);
   if(quiet)return;if(l){started=true;hideOv()}else{started=false;intro(false)}}
  function dead(){overlay(`<h2>คุณล้มลงแล้ว</h2><p>${coEsc(S.name||'คุณ')} ถูกทำร้ายจนหมดแรง แต่โลกนี้ยังเดินต่อ กลับไปเกิดใหม่ที่ฐานได้ ของในตัวจะหายหมด</p><div class="row"><button id="coRe" class="on">เกิดใหม่ที่ฐาน</button><button id="coLv">ออกจากห้อง</button></div>`,{coRe:respawn,coLv:()=>leave()},'dead')}
- function respawn(){const L=S.p.look,lv=S.p.lv;S.p={x:(BASE.x+.5)*T,y:(BASE.y+2.5)*T,hp:100,food:80,drink:80,rest:100,f:0,cd:0,sw:0,walk:0,inf:0,look:L,lv};S.inv={water:2,can:1};S.weps=[];S.eq=-1;S.over=false;hideOv();msg('คุณกลับมาที่ฐานอีกครั้ง','good')}
+ function respawn(){const L=S.p.look,lv=S.p.lv;S.p={x:(BASE.x+.5)*T,y:(BASE.y+2.5)*T,hp:100,food:80,drink:80,rest:100,f:0,cd:0,sw:0,walk:0,inf:0,look:L,lv};S.inv={water:2,can:1};S.gear={};S.p.lv=(S.p.lv||0)+1;S.weps=[];S.eq=-1;S.over=false;hideOv();msg('คุณกลับมาที่ฐานอีกครั้ง','good')}
  /* ---------- หน้าเล่นด้วยกัน ---------- */
  function lobby(){lobbyOpen=true;lobbySig='';lobbyNote='';drawLobby()}
  function closeLobby(){lobbyOpen=false;if(started)hideOv();else intro(!!load())}
@@ -1836,7 +1943,7 @@ let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(started&&!paused&&!creating){if(!S.over)update(dt);else if(CO.host)worldTick(dt)}
  CO.tick(dt);
- render(dt,now/1000);tickCreator(dt);
+ render(dt,now/1000);tickCreator(dt);tickGear(dt);
  toastT-=dt;if(toastT<=0)$('toast').style.opacity=0;
  uiT-=dt;if(uiT<=0){uiT=.25;renderUI()}
  requestAnimationFrame(loop)}

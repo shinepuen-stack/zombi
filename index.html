@@ -130,7 +130,10 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
 #touch button{min-height:0;padding:0;background:rgba(30,44,28,.8);font-size:18px}
 #touch .act{display:grid;grid-template-columns:repeat(3,58px);gap:8px;align-items:center;justify-items:center;pointer-events:auto;touch-action:none}#touch .act button{width:58px;height:58px;border-radius:50%;font-size:15px;touch-action:none}
 #touch .act .big{grid-column:span 2;width:124px;border-radius:29px;font-size:20px;background:rgba(120,40,30,.85)}
-@media (pointer:coarse){#touch{display:flex}}
+.mo{display:none!important}
+@media (pointer:coarse){#touch{display:flex}.pc,#stage #tb kbd,#stage #hot kbd{display:none!important}.mo{display:revert!important}.keys.mo{display:grid!important}}
+#touch .act button.hl{background:#c79a2e;color:#1a1408;font-weight:700;box-shadow:0 0 0 3px rgba(255,220,120,.55)}
+#touch .act button.dim{opacity:.5}
 #hot{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);display:flex;gap:6px;z-index:3;touch-action:none}
 #hot .tl{width:56px;height:56px;flex:none;background:rgba(20,31,19,.9);padding:8px}#hot .on{border:2px solid var(--gold);background:rgba(58,72,36,.95);padding:7px}#hot .e{background:rgba(14,21,13,.7)}#hot .gap{margin-inline-start:10px}#hot .no svg{opacity:.3}
 #hot kbd{position:absolute;left:5px;top:1px;font:600 11px Kanit,sans-serif;color:var(--gold);text-shadow:0 1px 2px #000;z-index:1}#hot small{font:500 12px Kanit,sans-serif;color:var(--mute)}
@@ -143,7 +146,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
  #stage #tb{bottom:auto;top:6px;max-width:calc(100% - 330px);gap:3px}#stage #tb button{min-height:28px;padding:2px 6px;font-size:11.5px}#stage #tb kbd{display:none}
  #stage #toast{top:46px}#stage #hint{bottom:68px;max-width:calc(100% - 420px)}#stage #hot{bottom:10px;gap:5px}#stage #hot .tl{width:50px;height:50px;padding:6px}#stage #hot .gap{margin-inline-start:6px}#stage #hot kbd{display:none}#touch{bottom:10px!important}#stage #hud{width:160px;gap:3px}#stage .bar{height:15px;line-height:15px;font-size:11px}#stage #stat{font-size:11px}
  #stage .win{top:42px;bottom:8px}#stage #mm{width:96px;height:72px;top:60px}}
-@media (pointer:coarse) and (orientation:portrait){#rot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0a0f0a;color:#e8e2cf;font:500 18px Kanit,sans-serif;text-align:center;padding:24px}#rot.off{display:none}
+@media (pointer:coarse) and (orientation:portrait){#stage #hint{bottom:362px}#stage #toast{top:214px}#rot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0a0f0a;color:#e8e2cf;font:500 18px Kanit,sans-serif;text-align:center;padding:24px}#rot.off{display:none}
  #rot .ph{width:38px;height:66px;border:4px solid #e8e2cf;border-radius:9px;animation:rotp 1.8s ease-in-out infinite}}
 @keyframes rotp{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
 #zz,#red{position:absolute;inset:0;pointer-events:none;opacity:0}
@@ -203,7 +206,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
       <div class="grid" id="inv"></div>
       <div class="det" id="invAct"></div>
       <div class="row"><button id="bOpenSt">เปิดลังเก็บของ</button></div>
-      <p class="note">ปุ่มลัด: F กิน · Q ดื่มน้ำ · H พันแผล · G ใช้ยา · V กาแฟ · R รีโหลด · Tab สลับอาวุธ · 1-4 ใช้ช่องลัด · 0 มือเปล่า</p>
+      <p class="note pc">ปุ่มลัด: F กิน · Q ดื่มน้ำ · H พันแผล · G ใช้ยา · V กาแฟ · R รีโหลด · Tab สลับอาวุธ · 1-4 ใช้ช่องลัด · 0 มือเปล่า</p>
     </section>
     <section class="win wide" data-p="gear" hidden>
       <button class="x" aria-label="ปิด">✕</button>
@@ -218,7 +221,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
     <section class="win" data-p="loot" hidden>
       <h2 id="ltT">ของที่เจอ</h2>
       <p class="note" id="ltW"></p>
-      <div class="row"><button id="ltAll" class="on">เก็บทั้งหมด (E)</button><button id="ltX">ทิ้งไว้ ปิด</button></div>
+      <div class="row"><button id="ltAll" class="on">เก็บทั้งหมด<span class="pc"> (E)</span></button><button id="ltX">ทิ้งไว้ ปิด</button></div>
       <div id="ltL"></div>
     </section>
     <section class="win" data-p="stash" hidden>
@@ -236,11 +239,11 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
       <button class="x" aria-label="ปิด">✕</button>
       <h2>คราฟต์ <small id="craftNote"></small></h2>
       <div class="bl" id="craft"></div>
-      <p class="note">สร้างโต๊ะช่างในเมนูสร้าง (B) เพื่อปลดล็อกสูตรที่ซับซ้อนกว่า</p>
+      <p class="note">สร้างโต๊ะช่างในเมนูสร้าง<span class="pc"> (B)</span> เพื่อปลดล็อกสูตรที่ซับซ้อนกว่า</p>
     </section>
     <section class="win" data-p="build" hidden>
       <button class="x" aria-label="ปิด">✕</button>
-      <h2>สร้าง <small>เลือกแล้วคลิกบนพื้นเพื่อวาง</small></h2>
+      <h2>สร้าง <small><span class="pc">เลือกแล้วคลิกบนพื้นเพื่อวาง</span><span class="mo">เลือกแล้วแตะพื้นเพื่อวาง</span></small></h2>
       <div class="bl" id="build"></div>
     </section>
     <section class="win" data-p="team" hidden>
@@ -263,9 +266,9 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
     <section class="win" data-p="menu" hidden>
       <button class="x" aria-label="ปิด">✕</button>
       <h2>Zombi</h2>
-      <div class="row"><button id="bChar">แต่งตัวละคร</button><button id="bPause">หยุดเกม (P)</button><button id="bNew">เกมใหม่</button><button id="bCo">เล่นด้วยกัน</button></div>
+      <div class="row"><button id="bChar">แต่งตัวละคร</button><button id="bPause">หยุดเกม<span class="pc"> (P)</span></button><button id="bNew">เกมใหม่</button><button id="bCo">เล่นด้วยกัน</button></div>
       <h3>ปุ่มควบคุม</h3>
-      <div class="keys"><b>WASD</b><span>เดิน (ตัวละครหันมองตามเมาส์)</span><b>Shift</b><span>วิ่ง</span><b>คลิก</b><span>โจมตี</span><b>Space</b><span>กระโดด (ลอยตัวอยู่ ซอมบี้ตะปบไม่โดน)</span><b>Z</b><span>ย่อง (ซอมบี้เห็นยากขึ้น)</span><b>L</b><span>เปิด/ปิดไฟฉาย หรือจุดคบเพลิง</span><b>K</b><span>หน้าสวมใส่ชุดและเกราะ</span><b>E</b><span>ใช้งาน ค้นของ โค่นต้นไม้ ปลูก นอน ชวนคน</span><b>R</b><span>รีโหลดปืน</span><b>1 · 2</b><span>ถืออาวุธช่องลัด (กดซ้ำเพื่อเก็บ)</span><b>3 · 4</b><span>ใช้อาหารหรือยาช่องลัด</span><b>Tab · 0</b><span>สลับอาวุธ · มือเปล่า</span><b>F · Q · H · G</b><span>กิน · ดื่ม · พันแผล · ใช้ยา</span><b>I · C · B · T · M · J</b><span>กระเป๋า · คราฟต์ · สร้าง · ทีม · สถานที่ · เป้าหมาย</span><b>X</b><span>รื้อสิ่งก่อสร้าง</span><b>ล้อเมาส์</b><span>ซูมกล้อง</span></div>
+      <div class="keys mo"><b>วงกลมซ้าย</b><span>ลากเพื่อเดิน</span><b>ใช้</b><span>สำรวจและทำทุกอย่าง เดินไปชิดตู้ รถ ต้นไม้ หรือคน ปุ่มจะเป็นสีทองและบอกว่าทำอะไรได้ เช่น ค้น เก็บ ตัด ปลูก นอน ชวน</span><b>ตี / ยิง</b><span>โจมตี ปืนยิงรัวให้กดค้าง</span><b>วิ่ง</b><span>กดค้างไว้ขณะเดิน (ใช้แรง)</span><b>โดด</b><span>หลบการตะปบ ชิดรั้วหรือรถแล้วปุ่มจะเปลี่ยนเป็น ข้าม หรือ ขึ้น</span><b>ย่อง</b><span>เดินช้าแต่ซอมบี้เห็นยาก</span><b>ไฟ</b><span>เปิดปิดไฟฉาย หรือจุดคบเพลิง</span><b>รีโหลด · อาวุธ</b><span>ใส่กระสุน · สลับอาวุธ</span><b>4 ช่องล่าง</b><span>แตะเพื่อถืออาวุธ หรือใช้อาหารและยา</span><b>แถบบน</b><span>กระเป๋า สวมใส่ คราฟต์ สร้าง ทีม สถานที่ เป้าหมาย เมนู</span></div><div class="keys pc"><b>WASD</b><span>เดิน (ตัวละครหันมองตามเมาส์)</span><b>Shift</b><span>วิ่ง</span><b>คลิก</b><span>โจมตี</span><b>Space</b><span>กระโดด (ลอยตัวอยู่ ซอมบี้ตะปบไม่โดน)</span><b>Z</b><span>ย่อง (ซอมบี้เห็นยากขึ้น)</span><b>L</b><span>เปิด/ปิดไฟฉาย หรือจุดคบเพลิง</span><b>K</b><span>หน้าสวมใส่ชุดและเกราะ</span><b>E</b><span>ใช้งาน ค้นของ โค่นต้นไม้ ปลูก นอน ชวนคน</span><b>R</b><span>รีโหลดปืน</span><b>1 · 2</b><span>ถืออาวุธช่องลัด (กดซ้ำเพื่อเก็บ)</span><b>3 · 4</b><span>ใช้อาหารหรือยาช่องลัด</span><b>Tab · 0</b><span>สลับอาวุธ · มือเปล่า</span><b>F · Q · H · G</b><span>กิน · ดื่ม · พันแผล · ใช้ยา</span><b>I · C · B · T · M · J</b><span>กระเป๋า · คราฟต์ · สร้าง · ทีม · สถานที่ · เป้าหมาย</span><b>X</b><span>รื้อสิ่งก่อสร้าง</span><b>ล้อเมาส์</b><span>ซูมกล้อง</span></div>
     </section>
     <div id="zz"></div>
     <div id="ovl" hidden></div>
@@ -289,6 +292,7 @@ const $=id=>document.getElementById(id);
 if(!window.THREE){$('clock').textContent='โหลดกราฟิก 3D ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง'}
 else{
 const cv=$('cv'),mm=$('mm'),mctx=mm.getContext('2d');
+const TCH=matchMedia('(pointer:coarse)').matches,KT=(pc,mo)=>TCH?mo:pc;
 const T=32,HOUR=30,BASE={x:26,y:16},SAVE='thanrod-save-v3';
 let _rng=Math.random;const mulb=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},hashS=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h|0};
 const I=(x,y)=>y*W+x,inb=(x,y)=>x>=0&&y>=0&&x<W&&y<H,rnd=()=>_rng(),R=(a,b)=>a+Math.floor(rnd()*(b-a+1)),tl=v=>Math.floor(v/T),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -515,13 +519,13 @@ function tickGear(dt){const open=panel==='gear'&&started;
  c.ch.rotation.y=c.rot;c.pr.render(c.ps,c.pc)}
 const MATS=['wood','nail','scrap','tent','sTomato','sCarrot','sCabbage','sCorn'];
 NAMES.flashlight='ไฟฉาย';NAMES.torch='คบเพลิง';
-Object.assign(DESC,{flashlight:'กด L เปิด/ปิด ส่องทางข้างหน้าตอนกลางคืน ใช้ได้ไม่จำกัด',torch:'กด L จุดไฟ ส่องสว่างรอบตัว ใช้ได้ราว 5 ชั่วโมงในเกม',bFrame:'เป้โครงเหล็ก ใส่ของได้เยอะ ความจุ +42 กก.',bMil:'เป้สนามทหารใบใหญ่ที่สุด ความจุ +55 กก.'});
+Object.assign(DESC,{flashlight:KT('กด L','แตะปุ่ม "ไฟ"')+' เปิด/ปิด ส่องทางข้างหน้าตอนกลางคืน ใช้ได้ไม่จำกัด',torch:KT('กด L','แตะปุ่ม "ไฟ"')+' จุดไฟ ส่องสว่างรอบตัว ใช้ได้ราว 5 ชั่วโมงในเกม',bFrame:'เป้โครงเหล็ก ใส่ของได้เยอะ ความจุ +42 กก.',bMil:'เป้สนามทหารใบใหญ่ที่สุด ความจุ +55 กก.'});
 Object.assign(IC,{
  flashlight:`<g transform="rotate(-35 16 16)"><rect x="5" y="13" width="17" height="6" rx="2" fill="#3a3a3a"/><path d="M22 11h5v10h-5z" fill="#5a5a5a"/><rect x="27" y="12" width="1.6" height="8" fill="#fff2b0"/><rect x="10" y="11.8" width="3.5" height="1.6" fill="#c9962e"/></g>`,
  torch:`<rect x="14.3" y="13" width="3.5" height="16" rx="1.2" fill="#6b4a2b"/><rect x="13.3" y="12" width="5.5" height="3" fill="#4a3a2a"/><path d="M16 2q6 6 2.5 10.5h-5Q10 8 16 2z" fill="#f08a24"/><path d="M16 6q3 3 1.2 6h-2.4Q13.5 9 16 6z" fill="#ffd27a"/>`,
  bFrame:bpk('#6a4e32','#4e3822','<path d="M6.5 5v25M25.5 5v25M6.5 5h19" stroke="#a0a0a0" stroke-width="1.8" fill="none"/>'),
  bMil:bpk('#3c4630','#2a3220','<rect x="3.5" y="13" width="5" height="11" rx="1.5" fill="#2a3220"/><rect x="23.5" y="13" width="5" height="11" rx="1.5" fill="#2a3220"/><rect x="9" y="3" width="14" height="5" rx="2" fill="#2a3220"/>')});
-CRAFT.push({k:'torch',n:'คบเพลิง',cost:{wood:2},give:{torch:1},d:'กด L จุดไฟ ส่องสว่างรอบตัว ใช้ได้ราว 5 ชั่วโมงในเกม'});
+CRAFT.push({k:'torch',n:'คบเพลิง',cost:{wood:2},give:{torch:1},d:KT('กด L','แตะปุ่ม "ไฟ"')+' จุดไฟ ส่องสว่างรอบตัว ใช้ได้ราว 5 ชั่วโมงในเกม'});
 
 /* ---------- สร้างเมือง (สุ่มใหม่ทุกเกม) ----------
    เขต: ฐาน (ตะวันตกเฉียงเหนือ) · ฟาร์ม (ตะวันตก) · ตัวเมือง (ตะวันออกเฉียงเหนือ) · ชานเมือง (ตะวันออกเฉียงใต้)
@@ -957,7 +961,7 @@ function actFor(x,y){
   case 'tree':
    if(o.m&&o.fr)return{l:'เก็บมะม่วง',d:1,f:()=>{if(!o.fr)return;o.fr=0;o.rg=48;const n=R(2,3);add('mango',n);fxt((x+.5)*T,(y+.5)*T,'+'+n+' มะม่วง','#f2b632')}};
    if(o.m)return{l:'ต้นมะม่วง (ผลกำลังออกใหม่)',no:1};
-   if(!hasAxe())return{l:'ต้องมีขวานถึงจะโค่นต้นไม้ได้ · กด C คราฟขวานทำมือ',no:1};
+   if(!hasAxe())return{l:'ต้องมีขวานถึงจะโค่นต้นไม้ได้ · '+KT('กด C คราฟขวานทำมือ','คราฟขวานทำมือในหน้าคราฟต์'),no:1};
    {const good=S.weps.some(w=>w.k==='axe');return{l:'โค่นต้นไม้',chop:1,face:Math.atan2((y+.5)*T-p.y,(x+.5)*T-p.x),d:good?1.6:2.4,f:()=>{if(S.obj[i]!==o)return;S.obj[i]=null;const n=good?4:3;add('wood',n);fxt((x+.5)*T,(y+.5)*T,'+'+n+' ไม้','#e6c25a');S.g.chop=1;p.rest=Math.max(0,p.rest-3)}}}
   case 'box':return o.loot>0?{l:(o.sr?'ดูของที่เหลือใน':'ค้น')+BOXN[o.k],d:o.sr?.15:o.k==='car'?1.8:1.3,f:()=>openLoot(i)}:{l:BOXN[o.k]+' ว่างเปล่า',no:1,far:1};
   case 'plot':
@@ -988,6 +992,14 @@ function getInteract(){
   let d=Math.hypot((x+.5)*T-p.x,(y+.5)*T-p.y);if(d>T*1.6)continue;if(x===mx&&y===my&&mouseAim())d-=40;const ang=Math.abs(((Math.atan2((y+.5)*T-p.y,(x+.5)*T-p.x)-p.f+Math.PI*3)%(Math.PI*2))-Math.PI);d+=ang*6;if(a.no)d+=a.far?60:30;if(d<bd){bd=d;best=a}}
  return best;
 }
+const VERB=[['ค้นหมด','ว่าง'],['ค้น','ค้น'],['ดูของ','ดูของ'],['โค่น','ตัด'],['เก็บเกี่ยว','เก็บ'],['เก็บ','เก็บ'],['ปลูก','ปลูก'],['รดน้ำ','รดน้ำ'],['ตักน้ำ','ตักน้ำ'],['ดื่ม','ดื่ม'],['นอน','นอน'],['งีบ','นอน'],['นั่งพัก','พัก'],['ชวน','ชวน'],['เปิดลัง','เปิด'],['โต๊ะช่าง','คราฟต์'],['ขึ้น','ขึ้น'],['ลง','ลง']];
+function tBtn(id,t,c){const b=$(id);if(b._t!==t){b._t=t;b.textContent=t}if(b._c!==c){b._c=c;b.classList.toggle('hl',c==='hl');b.classList.toggle('dim',c==='dim')}}
+function touchUI(){const p=S.p;if(!started||S.over||p.dead)return;
+ if(sel)tBtn('tE','ยกเลิก','hl');else if(p._a)tBtn('tE','กำลังทำ','dim');
+ else{const g=getInteract(),v=g&&!g.no&&VERB.find(q=>g.l.startsWith(q[0]));tBtn('tE',v?v[1]:'ใช้',g&&!g.no?'hl':'dim')}
+ const vt=p.top?null:vaultTarget();tBtn('tJ',p.top?'ลง':vt?(vt.climb?'ขึ้น':'ข้าม'):'โดด',vt||p.top?'hl':'');
+ const w=wep();tBtn('tHit',w.gun?'ยิง':'ตี','');
+ tBtn('tR','รีโหลด',!w.gun?'dim':!p.rl&&!(S.weps[S.eq].m>0)&&S.inv[AK(w)]>0?'hl':'')}
 function interact(){if(!started||S.over||S.p._a||paused||S.p.dead)return;const a=getInteract();if(!a)return;if(a.no){msg(a.l);return}
  if(a.chop){/* หยิบขวานขึ้นมาถือ (เลือกขวานเหล็กก่อน) */const w=S.weps,cur=S.eq>=0&&w[S.eq]&&WEP[w[S.eq].k].axe;let i=w.findIndex(x=>x.k==='axe');if(i<0)i=w.findIndex(x=>WEP[x.k].axe);if(i>=0&&(!cur||w[S.eq].k!=='axe'))S.eq=i;S.p._ct=0}
  S.p._a={t:0,d:a.d,f:a.f,l:a.l,chop:a.chop,face:a.face}}
@@ -1020,7 +1032,7 @@ const hotBt=(a,b,on)=>`<button data-a="h${a}" class="${on(a)?'on':''}">ช่อ
 function dropIt(k,wi,cnt){const p=S.p;let x=tl(p.x),y=tl(p.y),j=-1;for(const[a,b]of[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const q=I(x+a,y+b);if(inb(x+a,y+b)&&S.tiles[q]!==3&&(!S.obj[q]||S.obj[q].t==='pile')){j=q;break}}
  if(j<0){msg('ไม่มีที่ว่างให้วางของ','bad');return}const o=S.obj[j]&&S.obj[j].t==='pile'?S.obj[j]:{t:'pile',it:{},ws:[]};
  if(wi!=null){const w=S.weps[wi];if(!w)return;S.weps.splice(wi,1);if(S.eq===wi)S.eq=-1;else if(S.eq>wi)S.eq--;p.rl=null;o.ws.push(w);msg('ทิ้ง'+WEP[w.k].n+'ไว้ที่พื้น')}
- else{const h=S.inv[k]||0,n=Math.min(h,cnt||h);if(!n)return;S.inv[k]=h-n;o.it[k]=(o.it[k]||0)+n;msg('ทิ้ง'+NAMES[k]+' '+n+' ไว้ที่พื้น กลับมากด E เก็บได้')}
+ else{const h=S.inv[k]||0,n=Math.min(h,cnt||h);if(!n)return;S.inv[k]=h-n;o.it[k]=(o.it[k]||0)+n;msg('ทิ้ง'+NAMES[k]+' '+n+' ไว้ที่พื้น กลับมา'+KT('กด E เก็บได้','เก็บได้'))}
  S.obj[j]=o;objT=0;renderUI(true)}
 /* ฝาก/หยิบของกับลัง */
 function dep(k,c){const n=Math.min(S.inv[k]||0,c??Infinity);if(n>0){S.inv[k]-=n;S.stash[k]=(S.stash[k]||0)+n}}
@@ -1060,7 +1072,7 @@ function jump(){const p=S.p;if(!started||S.over||paused||p.jump||p.dead||(p.rest
  if(vt){p.jump.vt=Object.assign({sx:p.x,sy:p.y,ph:1},vt);p.f=Math.atan2(vt.dy,vt.dx)}p.jn=(p.jn||0)+1;p.rest=Math.max(0,p.rest-(vt?vt.climb?4.5:3.5:2.5))}
 function attack(){const p=S.p,w=wep();if(p.cd>0||S.over||p.jump||p.dead)return;if(mouseAim())p.f=Math.atan2(mouse.wy-p.y,mouse.wx-p.x);p.cd=w.cd;p.sw=.25;p.rest=Math.max(0,p.rest-(w.auto?.05:.4));
  if(w.gun){const wo=S.weps[S.eq];if(p.rl){p.cd=.1;return}
-  if(!(wo.m>0)){p.cd=.3;mouse.dn=0;if(S.inv[AK(w)]>0)reload();else msg('แม็กกาซีนว่างและไม่มี'+NAMES[AK(w)]+'! กด Tab เปลี่ยนอาวุธ','bad');return}
+  if(!(wo.m>0)){p.cd=.3;mouse.dn=0;if(S.inv[AK(w)]>0)reload();else msg('แม็กกาซีนว่างและไม่มี'+NAMES[AK(w)]+'! '+KT('กด Tab เปลี่ยนอาวุธ','แตะปุ่ม "อาวุธ" เพื่อเปลี่ยน'),'bad');return}
   wo.m--;muzzle=.09;tracer=.09;shakeT=w.pel?.32:w.auto?.06:w.rifle?.26:.15;gunSnd(w.pel?2:w.auto?0:w.rifle);CO.shot();
   if(w.pel){/* ลูกซอง: ยิงทีเดียวกระจายหลายลูก ศัตรูที่อยู่ใกล้โดนหลายลูก */const dm=new Map();let far=null;
    for(let n=0;n<w.pel;n++){const pa=p.f+(Math.random()-.5)*w.spr;let h=null,hd=w.r*T*(.75+Math.random()*.25);
@@ -1106,7 +1118,7 @@ function gunSnd(rifle){try{actx=actx||new(window.AudioContext||window.webkitAudi
 /* ---------- ไฟฉาย / คบเพลิง (L) ---------- */
 function toggleLight(k){const p=S.p;if(!started||S.over||p.dead)return;
  if(S.light&&(!k||k===S.light)){msg(S.light==='torch'?'ดับคบเพลิง (จุดใหม่ได้ ใช้เวลาที่เหลือต่อ)':'ปิดไฟฉาย');S.light=null;renderUI(true);return}
- if(k!=='torch'&&S.inv.flashlight>0){S.light='flashlight';msg('เปิดไฟฉาย · กด L อีกครั้งเพื่อปิด');renderUI(true);return}
+ if(k!=='torch'&&S.inv.flashlight>0){S.light='flashlight';msg(KT('เปิดไฟฉาย · กด L อีกครั้งเพื่อปิด','เปิดไฟฉายแล้ว'));renderUI(true);return}
  if(S.torchT>0||S.inv.torch>0){if(!(S.torchT>0)){S.inv.torch--;S.torchT=5}S.light='torch';msg('จุดคบเพลิง ใช้ได้อีกราว '+Math.ceil(S.torchT)+' ชั่วโมงในเกม');renderUI(true);return}
  msg('ไม่มีไฟฉายหรือคบเพลิง · หาไฟฉายในตู้ ล็อกเกอร์ ชั้นเครื่องมือ ซากรถ หรือคราฟต์คบเพลิง (ไม้ 2) ที่เมนูคราฟต์ C','bad')}
 function lightTick(){if(!S)return;if(S.light==='flashlight'&&!(S.inv.flashlight>0))S.light=null;
@@ -1138,7 +1150,7 @@ function med(k){const p=S.p;if(k==='anti'&&!p.inf){msg('ยังไม่ติ
 function tryBuild(x,y){
  const p=S.p,i=I(x,y);if(!inb(x,y))return;
  if(Math.hypot((x+.5)*T-p.x,(y+.5)*T-p.y)>T*5.5){msg('ไกลเกินไป เดินเข้าไปใกล้กว่านี้');return}
- if(sel==='del'){const o=S.obj[i];if(!o||!BN[o.t]){msg('รื้อได้เฉพาะสิ่งที่คุณสร้าง');return}S.obj[i]=null;_stC=null;if(o.t==='stash'&&!stashes().length){for(const[k,v]of Object.entries(S.stash))if(v>0)add(k,v);S.weps.push(...S.stashW);S.stash={};S.stashW=[];msg('รื้อลังเก็บของ ของในลังย้ายเข้ากระเป๋าแล้ว (ระวังหนักเกิน)','bad')}if(o.t==='tent'){add('tent',1);msg('เก็บเต็นท์แล้ว กด B เลือกเต็นท์เพื่อกางที่ใหม่ (ฐานจะย้ายตาม)','good');return}for(const[k,v]of Object.entries(BN[o.t].cost))add(k,Math.floor(v/2));msg('รื้อ'+BN[o.t].n+' ได้ของคืนครึ่งหนึ่ง');return}
+ if(sel==='del'){const o=S.obj[i];if(!o||!BN[o.t]){msg('รื้อได้เฉพาะสิ่งที่คุณสร้าง');return}S.obj[i]=null;_stC=null;if(o.t==='stash'&&!stashes().length){for(const[k,v]of Object.entries(S.stash))if(v>0)add(k,v);S.weps.push(...S.stashW);S.stash={};S.stashW=[];msg('รื้อลังเก็บของ ของในลังย้ายเข้ากระเป๋าแล้ว (ระวังหนักเกิน)','bad')}if(o.t==='tent'){add('tent',1);msg('เก็บเต็นท์แล้ว '+KT('กด B เลือกเต็นท์','เปิดหน้าสร้างแล้วเลือกเต็นท์')+'เพื่อกางที่ใหม่ (ฐานจะย้ายตาม)','good');return}for(const[k,v]of Object.entries(BN[o.t].cost))add(k,Math.floor(v/2));msg('รื้อ'+BN[o.t].n+' ได้ของคืนครึ่งหนึ่ง');return}
  const b=BN[sel],e=canPlace(b,x,y);if(e){msg(e,'bad');return}
  {const nb=NB();for(const[k,v]of Object.entries(b.cost))use(k,v,nb)}
  S.obj[i]={t:b.k};if(b.hp){S.obj[i].hp=b.hp;S.obj[i].mx=b.hp}if(b.k==='fence'){const fv=t=>['fence','wall','door','hwall'].includes(S.obj[I(x,t)]?.t);S.obj[i].o=(inb(x,y-1)&&fv(y-1))||(inb(x,y+1)&&fv(y+1))?'v':'h'}if(b.k==='tent'){BASE.x=x;BASE.y=y;S.base={x,y};msg('กางเต็นท์แล้ว ฐานย้ายมาที่นี่ ซอมบี้ที่บุกตอนกลางคืนจะมาที่นี่แทน','good')}if(b.k==='plot')Object.assign(S.obj[i],{c:null,g:0,w:0});if(b.k==='barrel')S.obj[i].w=0;
@@ -1677,7 +1689,7 @@ addEventListener('keyup',e=>keys[e.code]=false);
 addEventListener('blur',()=>keys={});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.blur()});
 document.querySelectorAll('#touch [data-k]').forEach(b=>{const k=b.dataset.k,on=v=>e=>{e.preventDefault();keys[k]=v};b.addEventListener('pointerdown',on(true));b.addEventListener('pointerup',on(false));b.addEventListener('pointerleave',on(false));b.addEventListener('pointercancel',on(false))});
-$('tE').addEventListener('pointerdown',e=>{e.preventDefault();interact()});
+$('tE').addEventListener('pointerdown',e=>{e.preventDefault();if(sel){sel=null;renderUI(true);return}interact()});
 $('hot').addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-n]');if(!b)return;e.preventDefault();e.stopPropagation();hotUse(+b.dataset.n)});
 $('tL').addEventListener('pointerdown',e=>{e.preventDefault();toggleLight()});
 $('rotX').addEventListener('click',()=>$('rot').classList.add('off'));
@@ -1732,7 +1744,7 @@ $('tb').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');
 document.querySelectorAll('.win>.x').forEach(b=>b.onclick=()=>setP(null));
 $('craft').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b)craft(b.dataset.c)});
 $('team').addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(!b)return;const s=S.sv.find(v=>v.id==b.dataset.s);if(!s||s.out)return;s.job=b.dataset.j;s._t=s._n=s._z=null;s.pt=0;renderUI(true)});
-function togglePause(){if(!started||S.over)return;if(CO.on){msg('โหมดเล่นด้วยกันหยุดเกมไม่ได้','bad');return}paused=!paused;$('bPause').textContent=paused?'เล่นต่อ (P)':'หยุดเกม (P)';$('bPause').classList.toggle('on',paused)}
+function togglePause(){if(!started||S.over)return;if(CO.on){msg('โหมดเล่นด้วยกันหยุดเกมไม่ได้','bad');return}paused=!paused;$('bPause').textContent=(paused?'เล่นต่อ':'หยุดเกม')+KT(' (P)','');$('bPause').classList.toggle('on',paused)}
 
 /* ---------- overlay ---------- */
 function overlay(html,acts,cls=''){if(creating&&!html.includes('id="pv"'))closeCreator();const o=$('ovl');o.classList.toggle('ti',cls==='title');o.innerHTML='<div class="box '+cls+'">'+html+'</div>';o.hidden=false;for(const[k,f]of Object.entries(acts))$(k).onclick=f}
@@ -1744,7 +1756,7 @@ function intro(cont){const sv=cont?load():null,day=sv&&sv.day?sv.day:0,nm=sv&&sv
  Object.assign(cont?{oGo:go,oFresh:()=>{fresh();creator(go)}}:{oGo:()=>creator(go)},{oCo:()=>CO.lobby(),oHow:()=>howTo(cont)}),'title')}
 function howTo(cont){overlay(`<h2>วิธีเล่น</h2><p>เมืองนี้เต็มไปด้วยซอมบี้ คุณมีเต็นท์หนึ่งหลังข้างบ่อน้ำ ไม้ไม่กี่ท่อนและเมล็ดผักนิดหน่อย</p>
 <p>เมืองอยู่ทางตะวันออก ฟาร์มอยู่ทางใต้ ออกสำรวจซูเปอร์มาร์เก็ต ร้านกาแฟ โรงเรียน คลินิก ป้อมตำรวจ ร้านวัสดุ อู่ซ่อมรถ โกดัง อพาร์ตเมนต์ และบ้านร้าง เพื่อหาอาวุธ อาหาร ยา และวัสดุ สร้างฐาน ปลูกผัก แล้วชวนผู้รอดชีวิต (เครื่องหมาย <b style="color:#e6c25a">!</b>) มาช่วยกัน ทุกคืนเวลาสามทุ่มซอมบี้จะบุกฐาน ระวังถูกกัดแล้วติดเชื้อ</p>
-<div class="keys"><b>WASD / ลูกศร</b><span>เดิน</span><b>คลิก</b><span>โจมตี (หันตามเมาส์)</span><b>Space</b><span>กระโดด หลบการตะปบ · ชิดรั้วแล้วกดเพื่อข้าม · ชิดรถหรือลังแล้วกดเพื่อขึ้นไปยืน กดพร้อมเดินเพื่อลงหรือโดดไปอีกคัน</span><b>V</b><span>ดื่มกาแฟ/เครื่องดื่มชูกำลัง เพิ่มแรง</span><b>Z</b><span>ย่อง เดินช้าแต่ซอมบี้เห็นยาก</span><b>E</b><span>ค้นของ ตัดไม้ เก็บผลไม้ ปลูก รดน้ำ นอน ชวนคน</span><b>Shift</b><span>วิ่ง (ใช้แรง)</span><b>R</b><span>รีโหลดปืน</span><b>1 · 2 · 3 · 4</b><span>ช่องลัด: อาวุธ 2 อาหาร/ยา 2</span><b>Tab · 0</b><span>สลับอาวุธ · มือเปล่า</span><b>I · C · B · T · M · J</b><span>กระเป๋า · คราฟต์ · สร้าง · ทีม · สถานที่ · เป้าหมาย</span><b>Esc</b><span>เมนูเกม</span><b>X</b><span>รื้อสิ่งก่อสร้าง</span><b>F · Q · H · G</b><span>กิน · ดื่ม · พันแผล · ใช้ยา</span><b>ล้อเมาส์</b><span>ซูมกล้อง</span><b>P</b><span>หยุดเกม</span></div>
+<div class="keys mo"><b>วงกลมซ้าย</b><span>ลากเพื่อเดิน</span><b>ใช้</b><span>สำรวจและทำทุกอย่าง เดินไปชิดตู้ รถ ต้นไม้ หรือคน ปุ่มจะเป็นสีทองและบอกว่าทำอะไรได้ เช่น ค้น เก็บ ตัด ปลูก นอน ชวน</span><b>ตี / ยิง</b><span>โจมตี ปืนยิงรัวให้กดค้าง</span><b>วิ่ง</b><span>กดค้างไว้ขณะเดิน (ใช้แรง)</span><b>โดด</b><span>หลบการตะปบ ชิดรั้วหรือรถแล้วปุ่มจะเปลี่ยนเป็น ข้าม หรือ ขึ้น</span><b>ย่อง</b><span>เดินช้าแต่ซอมบี้เห็นยาก</span><b>ไฟ</b><span>เปิดปิดไฟฉาย หรือจุดคบเพลิง</span><b>รีโหลด · อาวุธ</b><span>ใส่กระสุน · สลับอาวุธ</span><b>4 ช่องล่าง</b><span>แตะเพื่อถืออาวุธ หรือใช้อาหารและยา</span><b>แถบบน</b><span>กระเป๋า สวมใส่ คราฟต์ สร้าง ทีม สถานที่ เป้าหมาย เมนู</span></div><div class="keys pc"><b>WASD / ลูกศร</b><span>เดิน</span><b>คลิก</b><span>โจมตี (หันตามเมาส์)</span><b>Space</b><span>กระโดด หลบการตะปบ · ชิดรั้วแล้วกดเพื่อข้าม · ชิดรถหรือลังแล้วกดเพื่อขึ้นไปยืน กดพร้อมเดินเพื่อลงหรือโดดไปอีกคัน</span><b>V</b><span>ดื่มกาแฟ/เครื่องดื่มชูกำลัง เพิ่มแรง</span><b>Z</b><span>ย่อง เดินช้าแต่ซอมบี้เห็นยาก</span><b>E</b><span>ค้นของ ตัดไม้ เก็บผลไม้ ปลูก รดน้ำ นอน ชวนคน</span><b>Shift</b><span>วิ่ง (ใช้แรง)</span><b>R</b><span>รีโหลดปืน</span><b>1 · 2 · 3 · 4</b><span>ช่องลัด: อาวุธ 2 อาหาร/ยา 2</span><b>Tab · 0</b><span>สลับอาวุธ · มือเปล่า</span><b>I · C · B · T · M · J</b><span>กระเป๋า · คราฟต์ · สร้าง · ทีม · สถานที่ · เป้าหมาย</span><b>Esc</b><span>เมนูเกม</span><b>X</b><span>รื้อสิ่งก่อสร้าง</span><b>F · Q · H · G</b><span>กิน · ดื่ม · พันแผล · ใช้ยา</span><b>ล้อเมาส์</b><span>ซูมกล้อง</span><b>P</b><span>หยุดเกม</span></div>
 <div class="row"><button id="oBack" class="on">กลับหน้าหลัก</button></div>`,{oBack:()=>intro(cont)})}
 function go(){started=true;hideOv();landscape()}
 function fresh(){S=newGame();resetScene()}
@@ -1877,8 +1889,8 @@ function renderUI(force){
  setH($('stat'),`<span>${(S.name||'คุณ').replace(/[&<>"]/g,'')}</span><span>${wep().n}${wep().gun?' · '+(S.weps[S.eq].m||0)+'/'+wep().mag+' · สำรอง '+(S.inv[AK(wep())]||0):''}</span>${p.rl?'<span>กำลังรีโหลด '+Math.round(p.rl.t/p.rl.d*100)+'%</span>':''}${p.inf?'<span class="inf">ติดเชื้อ</span>':''}${p.crouch?'<span>ย่องอยู่</span>':''}${S.light?'<span>'+(S.light==='torch'?'คบเพลิง ~'+Math.ceil(S.torchT||0)+' ชม.':'ไฟฉายเปิด')+'</span>':''}${!p.mv&&!p._a&&!p.dead&&p.rest<70?'<span>พักหายใจ ฟื้นแรง</span>':''}${loadPct>=0?'<span>กำลังโหลดตัวละคร 3D '+loadPct+'%</span>':''}`,'stat');
  const hh=Math.floor(S.hour),mi=Math.floor((S.hour%1)*6)*10;
  setH($('clock'),`วันที่ ${S.day} · ${String(hh).padStart(2,'0')}:${String(mi).padStart(2,'0')}<small>${isNight()?'กลางคืน':S.hour<7||S.hour>=18?'พลบค่ำ':'กลางวัน'} · ${S.rain?'ฝนตก':'ฟ้าโปร่ง'} · ซอมบี้ ${S.zs.length}</small>`,'clk');
- let a='';if(started&&!S.over){if(paused)a='<b>หยุดเกมอยู่</b> กด P เพื่อเล่นต่อ';else if(sel)a=sel==='del'?'<b>โหมดรื้อ</b> คลิกสิ่งก่อสร้าง · Esc ออก':`<b>วาง${BN[sel].n}</b> คลิกบนพื้น · คลิกขวา/Esc ออก`;else if(p._a)a=p._a.l+'…';else if(p.dead)a='';else{const g=getInteract(),vt=vaultTarget(),em=wep().gun&&!p.rl&&!(S.weps[S.eq].m>0);a=(g?(g.no?g.l:'<b>E</b> '+g.l):'')+(vt||p.top?(g?' · ':'')+'<b>Space</b> '+(p.top?'กระโดดลง (เดินไปทางที่จะลงด้วย)':vt.climb?'ปีนขึ้นไปยืน':'กระโดดข้าม'):'')+(em?(a||g||vt?' · ':'')+(S.inv[AK(wep())]>0?'<b>R</b> รีโหลด':'กระสุนหมด'):'')}}
- setH($('hint'),a,'hint');
+ let a='';if(started&&!S.over){if(paused)a='<b>หยุดเกมอยู่</b> '+KT('กด P เพื่อเล่นต่อ','เปิดเมนูแล้วแตะเล่นต่อ');else if(sel)a=sel==='del'?'<b>โหมดรื้อ</b> '+KT('คลิกสิ่งก่อสร้าง · Esc ออก','แตะสิ่งก่อสร้างที่จะรื้อ'):`<b>วาง${BN[sel].n}</b> ${KT('คลิกบนพื้น · คลิกขวา/Esc ออก','แตะพื้นตรงที่จะวาง')}`;else if(p._a)a=p._a.l+'…';else if(p.dead)a='';else{const g=getInteract(),vt=vaultTarget(),em=wep().gun&&!p.rl&&!(S.weps[S.eq].m>0);a=(g?(g.no?g.l:KT('<b>E</b> ','')+g.l):'')+(vt||p.top?(g?' · ':'')+KT('<b>Space</b> ','')+(p.top?'กระโดดลง (เดินไปทางที่จะลงด้วย)':vt.climb?'ปีนขึ้นไปยืน':'กระโดดข้าม'):'')+(em?(a||g||vt?' · ':'')+(S.inv[AK(wep())]>0?KT('<b>R</b> รีโหลด','ต้องรีโหลด'):'กระสุนหมด'):'')}}
+ setH($('hint'),a,'hint');if(TCH)touchUI();
   const order=[...GK,'bMil','bFrame','bArmy','bHike','bDuffel','bSchool','wood','nail','scrap','tent','flashlight','torch','water','coffee','energy','ammo','shell','smg','bandage','pain','anti','mango','tomato','carrot','corn','cabbage','chips','noodles','fish','can','rice','sTomato','sCarrot','sCabbage','sCorn'];
   {const cw=carryW(),cp=capW(),r=cw/cp,bw=$('bWt');bw.firstElementChild.style.width=cl(r*100,0,100)+'%';bw.firstElementChild.style.background=r>1?'#c0392b':r>.85?'#c9962e':'#7d8a5a';const tx='น้ำหนัก '+cw.toFixed(1)+'/'+cp+' กก.'+(r>1?' หนักเกิน!':'');if(bw.lastElementChild.textContent!==tx)bw.lastElementChild.textContent=tx;
    $('bOpenSt').hidden=!stashNear();
@@ -1896,7 +1908,7 @@ function renderUI(force){
     const all=[...ws,...items],pad=Math.max(0,16-all.length);
     setH($('inv'),all.join('')+'<span class="tl e"></span>'.repeat(pad),'inv');
     let dt='';const sl=invSel;
-    if(sl&&sl[0]==='W'){const i=+sl.slice(1),w=S.weps[i],d=WEP[w.k];dt=`${icon(w.k)}<h4>${d.n}${S.eq===i?' <small>ถืออยู่</small>':''}</h4><p>${DESC[w.k]||''}</p><p class="m">พลัง ${d.d} · ระยะ ${d.r} ช่อง · ความทน ${w.d}/${d.dur}${d.gun?' · แม็ก '+(w.m||0)+'/'+d.mag:''} · ${WW[w.k]||1} กก.</p><div class="bt"><button data-a="eq">${S.eq===i?'เก็บอาวุธ (มือเปล่า)':'ถืออาวุธนี้'}</button>${d.gun?'<button data-a="rl">รีโหลด (R)</button>':''}${hotBt(0,1,n=>w.h===n)}<button data-a="dw" class="dr">ทิ้ง</button></div>`}
+    if(sl&&sl[0]==='W'){const i=+sl.slice(1),w=S.weps[i],d=WEP[w.k];dt=`${icon(w.k)}<h4>${d.n}${S.eq===i?' <small>ถืออยู่</small>':''}</h4><p>${DESC[w.k]||''}</p><p class="m">พลัง ${d.d} · ระยะ ${d.r} ช่อง · ความทน ${w.d}/${d.dur}${d.gun?' · แม็ก '+(w.m||0)+'/'+d.mag:''} · ${WW[w.k]||1} กก.</p><div class="bt"><button data-a="eq">${S.eq===i?'เก็บอาวุธ (มือเปล่า)':'ถืออาวุธนี้'}</button>${d.gun?'<button data-a="rl">รีโหลด'+KT(' (R)','')+'</button>':''}${hotBt(0,1,n=>w.h===n)}<button data-a="dw" class="dr">ทิ้ง</button></div>`}
     else if(sl){const k=sl,n=S.inv[k];dt=`${icon(k)}<h4>${NAMES[k]} <small>×${n}</small></h4><p>${DESC[k]||''}</p><p class="m">ชิ้นละ ${WT[k]??.2} กก. · รวม ${((WT[k]??.2)*n).toFixed(1)} กก.${FOOD[k]?' · อิ่ม +'+FOOD[k]:''}</p><div class="bt">${USABLE(k)?`<button data-a="use">${GEAR[k]?'สวม':BAGS[k]?'สะพายใบนี้':FOOD[k]?'กิน':k==='water'||k==='coffee'||k==='energy'?'ดื่ม':k==='flashlight'?(S.light==='flashlight'?'ปิดไฟฉาย':'เปิดไฟฉาย'):k==='torch'?(S.light==='torch'?'ดับคบเพลิง':'จุดคบเพลิง'):'ใช้'}</button>`:''}${HOTOK(k)?hotBt(2,3,n=>!!S.hot&&S.hot[n-2]===k):''}${/^s[A-Z]/.test(k)?'<button data-a="seed">ปลูกเมล็ดนี้ก่อน</button>':''}<button data-a="d1" class="dr">ทิ้ง 1</button>${n>2?`<button data-a="dh" class="dr">ทิ้งครึ่ง (${Math.ceil(n/2)})</button>`:''}${n>1?`<button data-a="da" class="dr">ทิ้งทั้งหมด</button>`:''}</div>`}
     setH($('invAct'),dt,'ia')}
    if(panel==='gear')gearUI();if(panel==='loot')ltUI(cw,cp);
@@ -1910,13 +1922,13 @@ function renderUI(force){
  const left=b=>{let n=0;for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++){const o=S.obj[I(x,y)];if(o&&o.t==='box'&&o.loot>0)n++}const u=b.u!=null&&(S.up||[])[b.u];if(u)for(let y=u.y;y<u.y+u.h;y++)for(let x=u.x;x<u.x+u.w;x++){const o=S.obj[I(x,y)];if(o&&o.t==='box'&&o.loot>0)n++}return n};
  const kinds=[...new Set(S.blds.map(b=>b.t))];
  setH($('places'),kinds.map(t=>{const bs=S.blds.filter(b=>b.t===t),f=bs.filter(b=>b.f);if(!f.length)return`<li class="u">${BT[t].n}${bs.length>1?' ×'+bs.length:''}<span>ยังไม่พบ</span></li>`;const l=f.reduce((s,b)=>s+left(b),0);return`<li>${BT[t].n} ${f.length}/${bs.length}<span>${l?'เหลือจุดให้ค้น '+l:'ค้นหมดแล้ว'}</span></li>`}).join(''),'places');
- setH($('build'),BUILD.map((b,i)=>`<button data-k="${b.k}" class="${sel===b.k?'on':''}" ${afford(b.cost)||sel===b.k?'':'disabled'}>${i+1}. ${b.n}<span>${costTxt(b.cost)}</span></button>`).join('')+`<button data-k="del" class="${sel==='del'?'on':''}">รื้อ (X)<span>ได้ของคืนครึ่งหนึ่ง</span></button>`,'build');
+ setH($('build'),BUILD.map((b,i)=>`<button data-k="${b.k}" class="${sel===b.k?'on':''}" ${afford(b.cost)||sel===b.k?'':'disabled'}>${i+1}. ${b.n}<span>${costTxt(b.cost)}</span></button>`).join('')+`<button data-k="del" class="${sel==='del'?'on':''}">รื้อ${KT(' (X)','')}<span>ได้ของคืนครึ่งหนึ่ง</span></button>`,'build');
  const beds=countObj('bed');setH($('beds'),`เตียง ${beds} · สมาชิก ${team}`,'beds');
  const tm=recruits(),wait=S.sv.filter(s=>!s.rec).length;
  setH($('team'),tm.map(s=>`<div class="sv"><div class="t">${s.n}<span>${TRAIT[s.tr]}</span></div><div class="hp"><i data-hp="${s.id}"></i></div><div class="note" data-st="${s.id}"></div><div class="jobs">${Object.entries(JOBS).map(([k,n])=>`<button data-j="${k}" data-s="${s.id}" class="${s.job===k?'on':''}" ${s.out?'disabled':''}>${n}</button>`).join('')}</div></div>`).join('')
   +`<p class="note">${tm.length?'':'ยังไม่มีใครในทีม สร้างเตียงแล้วไปชวนคนที่ติดอยู่ในอาคารต่างๆ '}${wait?`มีผู้รอดชีวิตรอความช่วยเหลืออีก ${wait} คน (จุดสีเหลืองบนแผนที่เล็ก)`:''}</p>`,'team');
  for(const s of tm){const h=labelsEl.ownerDocument.querySelector(`[data-hp="${s.id}"]`);if(h)h.style.width=cl(s.hp,0,100)+'%';const st=document.querySelector(`[data-st="${s.id}"]`);if(st)st.textContent=s.out?`ออกไปหาของ กลับในอีก ${s.out} ชม.`:(s._a?'กำลัง':'')+(s._st||'เดินไปที่ฐาน')}
- const G2=[['คราฟขวานทำมือ (C) แล้วโค่นต้นไม้',S.g.chop],['สร้างโต๊ะช่าง แล้วคราฟของที่โต๊ะ',S.g.craft&&countObj('bench')>0],['ค้นของในอาคารหรือซากรถ',S.g.loot],['หาอาวุธที่ดีกว่ามือเปล่า',S.weps.length>0],['สร้างแปลงผักแล้วปลูกเมล็ด',S.g.plant],['สร้างเตียงในฐาน',beds>0],['ชวนผู้รอดชีวิตเข้าทีม',tm.length>0],['สำรวจให้พบ 6 สถานที่',fb.length>=6],...(S.up?[['ขึ้นไปสำรวจชั้น 2 ของอาคาร',S.g.up]]:[]),['เก็บเกี่ยวผักครั้งแรก',S.g.harvest],['สร้างกำแพงไม้ 12 ชิ้นรอบฐาน',countObj('wall')>=12],['มีสมาชิกในทีม 3 คน',team>=3],['สำรวจให้พบ 20 สถานที่',fb.length>=20],['รอดชีวิตถึงวันที่ 7',S.day>=7]];
+ const G2=[['คราฟขวานทำมือ'+KT(' (C)','')+' แล้วโค่นต้นไม้',S.g.chop],['สร้างโต๊ะช่าง แล้วคราฟของที่โต๊ะ',S.g.craft&&countObj('bench')>0],['ค้นของในอาคารหรือซากรถ',S.g.loot],['หาอาวุธที่ดีกว่ามือเปล่า',S.weps.length>0],['สร้างแปลงผักแล้วปลูกเมล็ด',S.g.plant],['สร้างเตียงในฐาน',beds>0],['ชวนผู้รอดชีวิตเข้าทีม',tm.length>0],['สำรวจให้พบ 6 สถานที่',fb.length>=6],...(S.up?[['ขึ้นไปสำรวจชั้น 2 ของอาคาร',S.g.up]]:[]),['เก็บเกี่ยวผักครั้งแรก',S.g.harvest],['สร้างกำแพงไม้ 12 ชิ้นรอบฐาน',countObj('wall')>=12],['มีสมาชิกในทีม 3 คน',team>=3],['สำรวจให้พบ 20 สถานที่',fb.length>=20],['รอดชีวิตถึงวันที่ 7',S.day>=7]];
  setH($('goals'),G2.map(([t,d])=>`<li class="${d?'d':''}">${t}</li>`).join(''),'goals');
  {const g1=G2.find(x=>!x[1]);setH($('goal1'),g1&&started?'เป้าหมาย: '+g1[0]:'','g1')}
  setH($('craft'),CRAFT.map(c=>{const ok=afford(c.cost)&&(!c.bench||nearBench());return`<button data-c="${c.k}" ${ok?'':'disabled'}>${c.n}<span>${costTxt(c.cost)}${c.bench?' · ใช้โต๊ะช่าง':''}</span><span>${c.d}</span></button>`}).join(''),'craft');

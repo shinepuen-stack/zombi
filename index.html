@@ -146,7 +146,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
  #stage #tb{bottom:auto;top:6px;max-width:calc(100% - 330px);gap:3px}#stage #tb button{min-height:28px;padding:2px 6px;font-size:11.5px}#stage #tb kbd{display:none}
  #stage #toast{top:46px}#stage #hint{bottom:68px;max-width:calc(100% - 420px)}#stage #hot{bottom:10px;gap:5px}#stage #hot .tl{width:50px;height:50px;padding:6px}#stage #hot .gap{margin-inline-start:6px}#stage #hot kbd{display:none}#touch{bottom:10px!important}#stage #hud{width:160px;gap:3px}#stage .bar{height:15px;line-height:15px;font-size:11px}#stage #stat{font-size:11px}
  #stage .win{top:42px;bottom:8px}#stage #mm{width:96px;height:72px;top:60px}}
-@media (pointer:coarse) and (orientation:portrait){#stage #hint{bottom:362px}#stage #toast{top:214px}#rot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0a0f0a;color:#e8e2cf;font:500 18px Kanit,sans-serif;text-align:center;padding:24px}#rot.off{display:none}
+@media (pointer:coarse) and (orientation:portrait){#stage #hint{bottom:362px}#stage #toast{top:214px}#rot{position:fixed;inset:0;z-index:9999;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0a0f0a;color:#e8e2cf;font:500 18px Kanit,sans-serif;text-align:center;padding:24px}#rot small{font-size:14px;opacity:.75;max-width:280px}
  #rot .ph{width:38px;height:66px;border:4px solid #e8e2cf;border-radius:9px;animation:rotp 1.8s ease-in-out infinite}}
 @keyframes rotp{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
 #zz,#red{position:absolute;inset:0;pointer-events:none;opacity:0}
@@ -272,7 +272,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
     </section>
     <div id="zz"></div>
     <div id="ovl" hidden></div>
-<div id="rot" role="alert"><span class="ph"></span><p>หมุนโทรศัพท์เป็นแนวนอนเพื่อเล่น</p><button id="rotX">เล่นแนวตั้งต่อ</button></div>
+<div id="rot" role="alert"><span class="ph"></span><p>หมุนเครื่องเป็นแนวนอนเพื่อเล่น</p><small>ถ้าหมุนแล้วจอไม่เปลี่ยน ให้ปิดล็อกการหมุนหน้าจอในเครื่องก่อน</small></div>
   </section>
 </main>
 <script src="p2p.js"></script><script src="three.min.js"></script>
@@ -1692,7 +1692,8 @@ document.querySelectorAll('#touch [data-k]').forEach(b=>{const k=b.dataset.k,on=
 $('tE').addEventListener('pointerdown',e=>{e.preventDefault();if(sel){sel=null;renderUI(true);return}interact()});
 $('hot').addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-n]');if(!b)return;e.preventDefault();e.stopPropagation();hotUse(+b.dataset.n)});
 $('tL').addEventListener('pointerdown',e=>{e.preventDefault();toggleLight()});
-$('rotX').addEventListener('click',()=>$('rot').classList.add('off'));
+/* แนวตั้งบนมือถือ: เล่นไม่ได้ เกมหยุดรอ (ยกเว้นห้องเล่นด้วยกันที่หยุดไม่ได้) */
+const PORT=matchMedia('(pointer:coarse) and (orientation:portrait)');PORT.addEventListener('change',()=>{keys={};mouse.dn=0});
 /* จอยสติ๊กทิศทาง (มือถือ): ลากจากกลางวง เดินได้ 8 ทิศ */
 {const jy=$('joy'),kn=jy.firstElementChild;let id=null;
  const set=(dx,dy)=>{const r=jy.clientWidth/2,l=Math.hypot(dx,dy),m=Math.min(l,r*.6),a=Math.atan2(dy,dx),c=Math.cos(a),s=Math.sin(a),on=l>r*.2;kn.style.transform=`translate(${c*m}px,${s*m}px)`;keys.KeyD=on&&c>.38;keys.KeyA=on&&c<-.38;keys.KeyS=on&&s>.38;keys.KeyW=on&&s<-.38};
@@ -2156,7 +2157,7 @@ $('bCo').onclick=()=>{setP(null);CO.lobby()};
 /* ---------- loop ---------- */
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
- if(started&&!paused&&!creating){if(!S.over)update(dt);else if(CO.host)worldTick(dt)}
+ if(started&&!paused&&!creating&&(!PORT.matches||CO.on)){if(!S.over)update(dt);else if(CO.host)worldTick(dt)}
  CO.tick(dt);
  render(dt,now/1000);tickCreator(dt);tickGear(dt);
  toastT-=dt;if(toastT<=0)$('toast').style.opacity=0;

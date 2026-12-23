@@ -154,6 +154,14 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
 #stage #hint{bottom:120px}
 @media(max-width:640px){#hot{bottom:92px}#touch{bottom:158px!important}#stage #hint{bottom:156px}}
 #rot{display:none}
+.box.sv{max-width:640px}.box.sv h3{margin:12px 0 6px;font-size:16px}.svr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;margin-bottom:6px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.03)}
+.svr.cur{border-color:var(--gold)}.svr>div:first-child{min-width:0}.svr b{display:block;font:600 15px Kanit,sans-serif}.svr small{display:block;font-size:13px;opacity:.75}.svr .sb{display:flex;gap:6px;flex:none}.svr button{padding:5px 10px;min-height:36px}
+#chat{position:absolute;left:12px;bottom:182px;width:min(300px,42%);z-index:3;pointer-events:none;font:400 14px Sarabun,sans-serif}#stage.titling #chat{display:none}
+#chL{max-height:150px;overflow:hidden}#chL p{margin:2px 0;padding:2px 9px;width:fit-content;max-width:100%;border-radius:8px;background:rgba(8,12,8,.78);overflow-wrap:anywhere;transition:opacity .6s}#chL p.old{opacity:0}#chL b{color:#8ff0a8;font-weight:600}#chL b.me{color:var(--gold)}
+#chat.open{pointer-events:auto;z-index:5}#chat.open #chL{overflow:auto}#chat.open #chL p.old{opacity:1}#chat:not(.open) #chL p.old{height:0;margin:0;padding:0;overflow:hidden}
+#chF{margin-top:6px}#chF[hidden]{display:none}#chQ{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px}#chQ button{padding:3px 9px;min-height:32px;font-size:13px;background:rgba(24,35,23,.94)}.cr2{display:flex;gap:5px}#chI{flex:1;min-width:0;font:400 16px Sarabun,sans-serif;color:#eee;background:rgba(16,22,16,.96);border:1px solid #55684e;border-radius:8px;padding:6px 10px}.cr2 button{padding:5px 11px}
+.sayb{display:block;white-space:normal;width:max-content;max-width:190px;color:#fff;font:400 13px Sarabun,sans-serif}
+@media (pointer:coarse) and (orientation:landscape){#chat{left:172px;bottom:98px;width:220px;font-size:12.5px}#chL{max-height:80px}#chat.open{left:50%;bottom:auto;transform:translateX(-50%);top:4px;width:min(440px,70%);padding:8px;border-radius:12px;background:rgba(12,18,12,.97);border:1px solid var(--line)}#chat.open #chL{max-height:64px}.svr button{min-height:34px;padding:4px 9px}.box.sv{padding:14px 16px}}
 #fsg{position:fixed;inset:0;z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(8,12,8,.985);color:#e8e2cf;font:500 17px Kanit,sans-serif;text-align:center;padding:16px 24px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #fsg[hidden]{display:none}#fsg .logo{font-size:52px;line-height:1}#fsg b{font-size:21px;font-weight:700;padding:11px 28px;border-radius:10px;background:#d9a441;color:#1b1509}#fsg p{margin:0;max-width:520px;line-height:1.5}#fsg small{font-size:14px;opacity:.75;max-width:520px}
 /* มือถือแนวนอน: จอยซ้าย ปุ่มทำงานขวา เมนูย้ายขึ้นบน */
@@ -208,13 +216,14 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
     <canvas id="mm" width="160" height="120"></canvas>
     <div id="toast"></div>
     <div id="hint"></div>
+    <div id="chat"><div id="chL" aria-live="polite"></div><div id="chF" hidden><div id="chQ"></div><div class="cr2"><input id="chI" maxlength="80" placeholder="พิมพ์ถึงเพื่อนในห้อง" aria-label="ข้อความแชท" autocomplete="off" enterkeyhint="send"><button id="chS" type="button" class="on">ส่ง</button><button id="chX" type="button" aria-label="ปิดแชท">✕</button></div></div></div>
     <div id="touch">
       <div class="joy" id="joy" role="application" aria-label="ปุ่มบังคับทิศทาง ลากเพื่อเดิน"><i></i></div>
       <div class="act"><button id="tL">ไฟ</button><button id="tW">อาวุธ</button><button id="tR">รีโหลด</button><button id="tC">ย่อง</button><button id="tE">ใช้</button><button data-k="Run">วิ่ง</button><button id="tJ">โดด</button><button id="tHit" class="big">ตี</button></div>
     </div>
     <div id="hot" role="group" aria-label="แถบลัด"></div>
     <nav id="tb" aria-label="เมนูเกม">
-      <button data-p="inv">กระเป๋า<kbd>I</kbd></button><button data-p="gear">สวมใส่<kbd>K</kbd></button><button data-p="craft">คราฟต์<kbd>C</kbd></button><button data-p="build">สร้าง<kbd>B</kbd></button><button data-p="team">ทีม<kbd>T</kbd></button><button data-p="map">สถานที่<kbd>M</kbd></button><button data-p="goals">เป้าหมาย<kbd>J</kbd></button><button data-p="menu">เมนู<kbd>Esc</kbd></button>
+      <button data-p="inv">กระเป๋า<kbd>I</kbd></button><button data-p="gear">สวมใส่<kbd>K</kbd></button><button data-p="craft">คราฟต์<kbd>C</kbd></button><button data-p="build">สร้าง<kbd>B</kbd></button><button data-p="team">ทีม<kbd>T</kbd></button><button data-p="map">สถานที่<kbd>M</kbd></button><button data-p="goals">เป้าหมาย<kbd>J</kbd></button><button data-p="menu">เมนู<kbd>Esc</kbd></button><button id="bChat" hidden>แชท<kbd>Enter</kbd></button>
     </nav>
     <section class="win wide" data-p="inv" hidden>
       <button class="x" aria-label="ปิด">✕</button>
@@ -315,7 +324,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
     <section class="win" data-p="menu" hidden>
       <button class="x" aria-label="ปิด">✕</button>
       <h2>Zombi</h2>
-      <div class="row"><button id="bChar">แต่งตัวละคร</button><button id="bPause">หยุดเกม<span class="pc"> (P)</span></button><button id="bNew">เกมใหม่</button><button id="bCo">เล่นด้วยกัน</button></div>
+      <div class="row"><button id="bChar">แต่งตัวละคร</button><button id="bPause">หยุดเกม<span class="pc"> (P)</span></button><button id="bNew">เซฟ · เกมใหม่</button><button id="bCo">เล่นด้วยกัน</button></div>
       <h3>เสียง</h3>
       <div class="vol"><label for="vS">เสียงในเกม</label><input type="range" id="vS" min="0" max="100" step="5"><span id="vSt"></span><label for="vM">เพลงและบรรยากาศ</label><input type="range" id="vM" min="0" max="100" step="5"><span id="vMt"></span></div>
       <div class="row"><button id="bMute">ปิดเสียงทั้งหมด</button></div>
@@ -2391,9 +2400,10 @@ async function loadMixamo(){
 /* ---------- character creator ---------- */
 let creating=null;
 function creator(done,edit){
- const L=Object.assign(randLook('p'),S.p.look||{});
- overlay(`<h2>${edit?'แต่งตัวละคร':'สร้างตัวละคร'}</h2><div class="cr"><div><canvas id="pv" width="240" height="300"></canvas><p class="note">ลากที่ภาพเพื่อหมุนตัวละคร</p></div><div><label class="nm">ชื่อ <input id="cName" maxlength="16" autocomplete="off"></label><div id="cOpts"></div></div></div><div class="row"><button id="cRand">สุ่มหน้าตา</button><button id="cGo" class="on">${edit?'บันทึก':'เริ่มเอาชีวิตรอด'}</button></div>`,{cRand:()=>{const b=L.body;Object.assign(L,randLook('p',L.sex));L.body=b;rebuild();opts()},cGo:()=>{S.p.look=L;S.name=$('cName').value.trim().slice(0,16)||'ผู้รอดชีวิต';S.p.lv=(S.p.lv||0)+1;closeCreator();save();done&&done()}},'wide');
- $('cName').value=S.name||'';
+ let me0=null;if(!S.p.look)try{me0=JSON.parse(lsGet('zombi-me'),svClean)}catch(e){}
+ const L=Object.assign(randLook('p'),S.p.look||(me0&&me0.look)||{});
+ overlay(`<h2>${edit?'แต่งตัวละคร':'สร้างตัวละคร'}</h2><div class="cr"><div><canvas id="pv" width="240" height="300"></canvas><p class="note">ลากที่ภาพเพื่อหมุนตัวละคร</p></div><div><label class="nm">ชื่อ <input id="cName" maxlength="16" autocomplete="off"></label><div id="cOpts"></div></div></div><div class="row"><button id="cBk">กลับ</button><button id="cRand">สุ่มหน้าตา</button><button id="cGo" class="on">${edit?'บันทึก':'เริ่มเอาชีวิตรอด'}</button></div>`,{cRand:()=>{const b=L.body;Object.assign(L,randLook('p',L.sex));L.body=b;rebuild();opts()},cGo:()=>{S.p.look=L;S.name=$('cName').value.trim().slice(0,16)||'ผู้รอดชีวิต';S.p.lv=(S.p.lv||0)+1;closeCreator();try{localStorage.setItem('zombi-me',JSON.stringify({name:S.name,look:L}))}catch(e){}if(edit||done===go)save();done&&done()},cBk:()=>{closeCreator();if(edit)return;if(window.P2P&&!CO.on)P2P.close();toTitle()}},'wide');
+ $('cName').value=S.name||(me0&&me0.name)||'';
  const pv=$('pv'),c=creating={L,rot:-Math.PI/2+.5,ch:null,tpl:false,pr:new THREE.WebGLRenderer({canvas:pv,antialias:true,alpha:true}),ps:new THREE.Scene(),pc:new THREE.PerspectiveCamera(34,240/300,.1,20)};
  c.pr.setPixelRatio(Math.min(2,devicePixelRatio||1));c.pr.setSize(240,300,false);
  c.ps.add(new THREE.HemisphereLight(0xffffff,0x445533,.95));const dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(2,3,3);c.ps.add(dl);
@@ -2447,6 +2457,7 @@ addEventListener('keydown',e=>{
  if(PK[c]){togP(PK[c]);if(c==='KeyB')sel=null}else if(c==='KeyE'){if(panel==='loot')ltAll();else interact()}else if(c==='Escape'){if(sel)sel=null;else if(panel)setP(null);else setP('menu')}else if(c==='KeyX')sel=sel==='del'?null:'del';else if(c==='Space')jump();else if(c==='KeyZ')crouch();else if(c==='KeyL')toggleLight();
  else if(c==='KeyV')boost();else if(c==='KeyF')eat();else if(c==='KeyQ')drink();else if(c==='KeyH')heal();else if(c==='KeyG')med();
  else if(c==='KeyR'){if(sel)rotSel();else if(gDrag||(panel==='inv'&&invSel))gTurn();else reload()}
+ else if(c==='Enter'&&CO.on){e.preventDefault();chatOpen(true)}
  else if(c==='KeyN'){if(panel==='give')setP(null);else gvOpen()}
  else if(c==='Tab'){if(S.weps.length)swapWep()}
  else if((sel||panel==='build')&&/^Digit[1-9]$/.test(c)&&BUILD[+c.slice(5)-1]){sel=BUILD[+c.slice(5)-1].k;setP(null)}
@@ -2515,7 +2526,7 @@ $('bDepFood').onclick=()=>{if(!stashNear())return;EAT.forEach(k=>dep(k));renderU
 $('bPause').onclick=togglePause;
 for(const[id,k]of[['vS','s'],['vM','m']]){$(id).addEventListener('input',e=>{SN.vol[k]=+e.target.value/100;SN.vol.off=0;sndSave()});$(id).addEventListener('change',e=>{e.target.blur();if(k==='s')snd('hit',{v:.55})})}
 $('bMute').onclick=()=>{SN.vol.off=SN.vol.off?0:1;sndSave()};sndUI();
-$('bNew').onclick=()=>CO.on?msg('ออกจากห้องเล่นด้วยกันก่อน แล้วค่อยเริ่มเกมใหม่','bad'):overlay(`<h2>เริ่มเกมใหม่?</h2><p>ความคืบหน้าทั้งหมด ฐาน ผัก อาวุธ และทีม จะหายไป</p><div class="row"><button id="oYes" class="on">เริ่มใหม่</button><button id="oNo">ยกเลิก</button></div>`,{oYes:()=>{fresh();started=false;creator(go)},oNo:hideOv});
+$('bNew').onclick=()=>{if(CO.on){msg('ออกจากห้องเล่นด้วยกันก่อน แล้วค่อยเปิดช่องเซฟ','bad');return}setP(null);saves()};
 $('bChar').onclick=()=>{if(started&&!S.over&&!creating)creator(null,true)};
 $('build').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=sel===b.dataset.k?null:b.dataset.k;if(sel)setP(null);renderUI(true)});
 /* ---------- หน้าต่างเมนูในจอเกม (เปิดทีละหน้า) ---------- */
@@ -2530,13 +2541,13 @@ $('team').addEventListener('click',e=>{const gb=e.target.closest('button[data-g]
 function togglePause(){if(!started||S.over)return;if(CO.on){msg('โหมดเล่นด้วยกันหยุดเกมไม่ได้','bad');return}paused=!paused;$('bPause').textContent=(paused?'เล่นต่อ':'หยุดเกม')+KT(' (P)','');$('bPause').classList.toggle('on',paused)}
 
 /* ---------- overlay ---------- */
-function overlay(html,acts,cls=''){if(creating&&!html.includes('id="pv"'))closeCreator();const o=$('ovl');o.classList.toggle('ti',cls==='title');o.innerHTML='<div class="box '+cls+'">'+html+'</div>';o.hidden=false;for(const[k,f]of Object.entries(acts))$(k).onclick=f}
-function hideOv(){$('ovl').hidden=true}
+function overlay(html,acts,cls=''){svOpen=cls==='sv';if(creating&&!html.includes('id="pv"'))closeCreator();const o=$('ovl');o.classList.toggle('ti',cls==='title');o.innerHTML='<div class="box '+cls+'">'+html+'</div>';o.hidden=false;for(const[k,f]of Object.entries(acts))$(k).onclick=f}
+function hideOv(){svOpen=false;$('ovl').hidden=true}
 function intro(cont){const sv=cont?load():null,day=sv&&sv.day?sv.day:0,nm=sv&&sv.name?coEsc(String(sv.name).slice(0,16)):'';
  overlay(`<div class="logo">ZOMBI</div><div class="tag">เมืองนี้ตายไปแล้ว แต่คุณยังไม่ตาย<br>สำรวจ · สร้างฐาน · ปลูกผัก · รวมผู้รอดชีวิต</div>
-<div class="tmenu">${cont?`<button id="oGo" class="on">เล่นต่อ<small>${nm?nm+' · ':''}วันที่ ${day}</small></button><button id="oFresh">เกมใหม่<small>สร้างตัวละคร</small></button>`:'<button id="oGo" class="on">เริ่มเกม<small>สร้างตัวละคร</small></button>'}<button id="oCo">เล่นด้วยกัน<small>${window.P2P?'ใช้รหัสห้อง':'กับเพื่อน'}</small></button><button id="oHow">วิธีเล่น<small>ปุ่มและเป้าหมาย</small></button><button id="oSnd">เสียง<small>${SN.vol.off?'ปิดอยู่':'เปิดอยู่'}</small></button></div>
+<div class="tmenu">${cont?`<button id="oGo" class="on">เล่นต่อ<small>${nm?nm+' · ':''}วันที่ ${day}</small></button>`:'<button id="oGo" class="on">เริ่มเกม<small>สร้างตัวละคร</small></button>'}<button id="oSv">เซฟ · เกมใหม่<small>3 ช่อง</small></button><button id="oCo">เล่นด้วยกัน<small>${window.P2P?'ใช้รหัสห้อง':'กับเพื่อน'}</small></button><button id="oHow">วิธีเล่น<small>ปุ่มและเป้าหมาย</small></button><button id="oSnd">เสียง<small>${SN.vol.off?'ปิดอยู่':'เปิดอยู่'}</small></button></div>
 <div class="tfoot">Zombi · ท่าทางตัวละครจาก Mixamo · เซฟอัตโนมัติทุก 20 วินาที</div>`,
- Object.assign(cont?{oGo:go,oFresh:()=>{fresh();creator(go)}}:{oGo:()=>creator(go)},{oCo:()=>CO.lobby(),oHow:()=>howTo(cont),oSnd:()=>{SN.vol.off=SN.vol.off?0:1;sndSave()}}),'title')}
+ Object.assign(cont?{oGo:go}:{oGo:()=>creator(go)},{oSv:saves,oCo:()=>CO.lobby(),oHow:()=>howTo(cont),oSnd:()=>{SN.vol.off=SN.vol.off?0:1;sndSave()}}),'title')}
 function howTo(cont){overlay(`<h2>วิธีเล่น</h2><p>เมืองนี้เต็มไปด้วยซอมบี้ คุณมีเต็นท์หนึ่งหลังข้างบ่อน้ำ ไม้ไม่กี่ท่อนและเมล็ดผักนิดหน่อย</p>
 <p>เมืองอยู่ทางตะวันออก ฟาร์มอยู่ทางใต้ ออกสำรวจซูเปอร์มาร์เก็ต ร้านกาแฟ โรงเรียน คลินิก ป้อมตำรวจ ร้านวัสดุ อู่ซ่อมรถ โกดัง อพาร์ตเมนต์ และบ้านร้าง เพื่อหาอาวุธ อาหาร ยา และวัสดุ สร้างฐาน ปลูกผัก แล้วชวนผู้รอดชีวิต (เครื่องหมาย <b style="color:#e6c25a">!</b>) มาช่วยกัน ทุกคืนเวลาสามทุ่มซอมบี้จะบุกฐาน ระวังถูกกัดแล้วติดเชื้อ</p>
 <p>น้ำจากบ่อและถังรองฝนเป็นน้ำดิบ ต้องต้มที่กองไฟก่อนดื่ม ผักผลไม้และอาหารที่ทำแล้วเน่าได้ กินของเน่าหรือดื่มน้ำดิบจะท้องเสีย สร้างเครื่องปั่นไฟเพื่อใช้เสาไฟและตู้เย็นในฐาน</p>
@@ -2545,17 +2556,93 @@ function howTo(cont){overlay(`<h2>วิธีเล่น</h2><p>เมือ�
 function go(){started=true;hideOv();landscape()}
 function fresh(){S=newGame();resetScene()}
 function resetScene(){_stC=null;setSize(S.w||128,S.h||96,S.wy||96);setVO();buildUp(-1);camT.set(S.p.x/T+vo(S.p.x,S.p.y).x,0,S.p.y/T+vo(S.p.x,S.p.y).z);miniT=0;objT=0;if(S.base){BASE.x=S.base.x;BASE.y=S.base.y}addGates();clearObjs();clearChars();buildStatics();syncObjs();sig={}}
-function gameOver(){if(S.over)return;S.over=true;S.p.dead=S.p.dead||{t:9};sel=null;setP(null);save();if(CO.on){CO.dead();return}
+function gameOver(){if(S.over)return;S.over=true;S.p.dead=S.p.dead||{t:9};sel=null;setP(null);if(CO.on){CO.dead();save();return}save();
  const why={zombie:'ถูกซอมบี้รุมทำร้ายจนเสียชีวิต',raider:'ถูกนักปล้นทำร้ายจนเสียชีวิต',hunger:'ขาดอาหารและน้ำจนร่างกายทนไม่ไหว',inf:'เชื้อซอมบี้ลุกลามจนหมดลมหายใจ'}[S.p.cause]||'ไม่รอดจากเมืองนี้',nm=(S.name||'คุณ').replace(/[&<>"]/g,'');
  overlay(`<h2>คุณไม่รอด...</h2><p>${nm} ${why}</p><div class="stats"><b>${S.day}</b><span>วันที่รอด</span><b>${S.kills}</b><span>ซอมบี้ที่กำจัด</span><b>${S.blds.filter(b=>b.f).length}</b><span>สถานที่ที่สำรวจ</span><b>${recruits().length}</b><span>เพื่อนร่วมทีม</span></div><div class="row"><button id="oSame" class="on">เริ่มใหม่ด้วยตัวละครเดิม</button><button id="oAgain">สร้างตัวละครใหม่</button></div>`,
   {oSame:()=>{const L=S.p.look,n=S.name;fresh();if(L)S.p.look=L;if(n)S.name=n;go()},oAgain:()=>{fresh();started=false;creator(go)}},'dead')}
 
-/* ---------- save ---------- */
+/* ---------- save ----------
+   เล่นคนเดียว 3 ช่อง (s1-s3) · ห้องเล่นด้วยกัน 3 ช่อง (r1-r3 อยู่เครื่องหัวหน้าห้อง) · ตัวละครของเพื่อนในห้อง (g-รหัสประจำห้อง อยู่เครื่องเพื่อน)
+   เซฟถูกย่อก่อนเก็บ (pk:1) เซฟแบบเก่า (SAVE) ถูกคัดลอกมาช่อง 1 ครั้งเดียว และตัวเดิมไม่ถูกลบ */
 const rep=(k,v)=>k[0]==='_'?undefined:v;
-const snap=()=>JSON.parse(JSON.stringify(S,rep));
-function save(){if(CO.on)return;try{localStorage.setItem(SAVE,JSON.stringify(S,rep))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem(SAVE));if(d&&d.v===3&&!d.over)return d}catch(e){}return null}
-addEventListener('pagehide',()=>{if(S)save()});
+const snap=()=>JSON.parse(JSON.stringify(S,rep)),hsnap=()=>CO.on?null:snap();
+const SK=k=>'zombi-'+k,SLOTS=['s1','s2','s3'],RSL=['r1','r2','r3'];
+let slot='s1',svOpen=false,svWarn=false,svDel=null,svNote='';
+const rle=a=>{const o=[];for(let i=0;i<a.length;){let n=1;while(i+n<a.length&&a[i+n]===a[i])n++;o.push(a[i],n);i+=n}return o};
+function unrle(o,len){const a=[];if(!Array.isArray(o))return null;for(let i=0;i+1<o.length;i+=2){const n=o[i+1]|0,v=+o[i]||0;if(n<1||a.length+n>len)return null;for(let k=0;k<n;k++)a.push(v)}return a.length===len?a:null}
+function pkObj(ob){const ix=new Map(),k=[],r=[];for(const o of ob){let j=0;if(o){const t=JSON.stringify(o,rep);j=ix.get(t);if(!j){k.push(JSON.parse(t));j=k.length;ix.set(t,j)}}if(r.length&&r[r.length-2]===j)r[r.length-1]++;else r.push(j,1)}return{k,r}}
+function unObj(p,len){const x=p&&unrle(p.r,len);if(!x||!Array.isArray(p.k))return null;const t=p.k.map(o=>JSON.stringify(o));return x.map(j=>j&&t[j-1]?JSON.parse(t[j-1]):null)}
+const packS=(s,at)=>JSON.stringify(Object.assign({},s,{pk:1,sav:at==null?Date.now():at,tiles:rle(s.tiles),seen:rle(s.seen),obj:pkObj(s.obj)}),rep);
+/* อ่านเซฟ: ไฟล์อาจมาจากคนอื่น จึงตัดอักขระ HTML ออกจากทุกข้อความ และตรวจรูปแบบก่อนใช้ */
+const svClean=(k,v)=>k==='__proto__'?undefined:typeof v==='string'?v.replace(/[<>&"'`]/g,''):v;
+function unpackS(t){let d;try{d=JSON.parse(String(t).replace(/^\uFEFF/,''),svClean)}catch(e){return null}
+ if(!d||typeof d!=='object'||d.v!==3)return null;const w=d.w||128,h=d.h||96,n=w*h,A=Array.isArray,O=o=>!!o&&typeof o==='object'&&!A(o);
+ if(!Number.isInteger(w)||!Number.isInteger(h)||w<16||h<16||w>512||h>512)return null;
+ if(d.pk){d.tiles=unrle(d.tiles,n);d.seen=unrle(d.seen,n);d.obj=unObj(d.obj,n);delete d.pk}
+ if(!A(d.tiles)||d.tiles.length!==n||!A(d.obj)||d.obj.length!==n||!A(d.blds)||!A(d.zs)||!A(d.sv)||!A(d.weps)||!A(d.log)||!O(d.p)||!O(d.inv))return null;
+ if(!A(d.seen)||d.seen.length!==n)d.seen=Array(n).fill(0);
+ for(const k of['x','y','hp','food','drink','rest'])if(!Number.isFinite(d.p[k]))return null;
+ if(!Number.isFinite(d.hour)||!Number.isFinite(d.day))return null;
+ if(d.room&&(!O(d.room)||!/^[a-z0-9]{6,24}$/.test(d.room.id)||!Number.isInteger(d.room.seed)))delete d.room;
+ return d}
+function lsSet(k,t){try{localStorage.setItem(k,t);return true}catch(e){if(!svWarn){svWarn=true;msg('เซฟไม่ได้! ที่เก็บของเบราว์เซอร์เต็มหรือถูกปิดอยู่ ลองลบเซฟที่ไม่ใช้','bad')}return false}}
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const readK=k=>{const t=lsGet(SK(k));return t?unpackS(t):null};
+const useK=(k,d)=>!!d&&!(k[0]==='s'&&d.over);
+function setSlot(k){slot=k;try{localStorage.setItem('zombi-slot',k)}catch(e){}}
+function save(){if(!S)return;if(CO.on){CO.save();return}lsSet(SK(slot),packS(S))}
+function load(){const d=readK(slot);return useK(slot,d)?d:null}
+/* เลือกช่องตอนเปิดเกม: ช่องที่เล่นล่าสุด ถ้าว่างใช้ช่องที่มีเซฟใหม่สุด */
+function pickSlot(){const q=lsGet('zombi-slot');if(SLOTS.includes(q))slot=q;
+ if(!lsGet('zombi-mig')){const t=lsGet(SAVE),d=t&&unpackS(t);if(!d||lsGet(SK('s1'))||lsSet(SK('s1'),packS(d,0)))try{localStorage.setItem('zombi-mig','1')}catch(e){}}
+ const l=load();if(l)return l;let b=null;for(const k of SLOTS){const d=readK(k);if(useK(k,d)&&(!b||(d.sav||0)>(b.d.sav||0)))b={k,d}}if(b){setSlot(b.k);return b.d}return null}
+function useS(d){S=d;if(!S.bd)S.bd=[];BID=S.bd.reduce((m,b)=>Math.max(m,b.id|0),0);ZID=S.zs.reduce((m,z)=>Math.max(m,z.id|0),0);if(!S.stash)S.stash={};if(!S.stashW)S.stashW=[];if(S.bag===undefined)S.bag='bSchool';
+ sel=null;setP(null);if(paused)unPause();resetScene();explore()}
+function unPause(){paused=false;$('bPause').textContent='หยุดเกม'+KT(' (P)','');$('bPause').classList.remove('on')}
+function toTitle(){started=false;const l=pickSlot();if(l)useS(l);else fresh();intro(!!l)}
+addEventListener('pagehide',()=>{if(S&&started)save()});
+/* หน้าช่องเซฟ */
+const svWhen=t=>t?new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+function svRow(k,i){const d=readK(k),r=k[0]==='r',cur=started&&!r&&k===slot;
+ if(!useK(k,d))return`<div class="svr"><div><b>${r?'ห้อง':'ช่อง'} ${i+1} · ว่าง</b></div><div class="sb">${r?'':`<button data-a="new" data-k="${k}">เกมใหม่</button>`}</div></div>`;
+ const nm=coEsc(String(d.name||'ผู้รอดชีวิต').slice(0,16)),tm=d.sv.filter(s=>s&&s.rec).length,h=Math.floor(d.hour);
+ return`<div class="svr${cur?' cur':''}"><div><b>${r?'ห้องของ '+nm:(i+1)+' · '+nm}</b><small>วันที่ ${d.day|0} · ${String(h).padStart(2,'0')}:00 · ทีม ${tm} คน${cur?' · กำลังเล่น':d.sav?' · เซฟเมื่อ '+svWhen(d.sav):''}</small></div><div class="sb">${svDel===k?`<button data-a="del2" data-k="${k}" class="on">ลบถาวร</button><button data-a="no">ไม่ลบ</button>`:`<button data-a="play" data-k="${k}" class="${cur?'':'on'}">${r?'เปิดห้อง':'เล่น'}</button><button data-a="exp" data-k="${k}">สำรอง</button><button data-a="del" data-k="${k}">ลบ</button>`}</div></div>`}
+function saves(){if(started&&!svOpen&&!S.over)save();svDraw()}
+function svDraw(){overlay(`<h2>ช่องเซฟ</h2><div id="svL"><h3>เล่นคนเดียว</h3>${SLOTS.map(svRow).join('')}<h3>ห้องเล่นด้วยกัน (คุณเป็นหัวหน้าห้อง)</h3>${RSL.map(svRow).join('')}</div>
+<p class="note" id="svN" aria-live="polite">${coEsc(svNote||'เซฟอยู่ในเบราว์เซอร์ของเครื่องนี้ กด "สำรอง" เพื่อเก็บเป็นไฟล์ แล้วเปิดไฟล์นั้นในเครื่องอื่นได้')}</p>
+<div class="row"><button id="svO">เปิดไฟล์เซฟ</button><button id="svB" class="on">กลับ</button></div><input type="file" id="svF" accept=".txt,.json,text/plain,application/json" hidden>`,
+ {svL:svClick,svO:()=>$('svF').click(),svB:()=>{svDel=null;svNote='';if(started)hideOv();else intro(!!load())}},'sv');
+ $('svF').onchange=e=>{const f=e.target.files[0];if(f)svImport(f)}}
+function svSay(t){svNote=t;const n=$('svN');if(n)n.textContent=t}
+function svClick(e){const b=e.target.closest('button[data-a]');if(!b)return;const k=b.dataset.k,a=b.dataset.a;svNote='';
+ if(a==='del'){svDel=k;svDraw()}else if(a==='no'){svDel=null;svDraw()}
+ else if(a==='del2'){svDel=null;try{localStorage.removeItem(SK(k))}catch(_){}svNote='ลบแล้ว';if(k===slot){started=false;const l=pickSlot();if(l)useS(l);else fresh()}svDraw()}
+ else if(a==='exp')svExport(k);
+ else if(a==='new'){setSlot(k);started=false;fresh();creator(go)}
+ else if(a==='play'){if(k[0]==='r'){CO.reopen(k);return}if(started&&k===slot){hideOv();return}const d=readK(k);if(!useK(k,d))return;setSlot(k);useS(d);go()}}
+async function svExport(k){const t=lsGet(SK(k)),d=t&&unpackS(t);if(!d)return;const fn='zombi-'+(k[0]==='r'?'ห้อง-':'')+String(d.name||'save').replace(/[^\p{L}\p{M}\p{N}_-]/gu,'').slice(0,16)+'-วัน'+(d.day|0)+'.txt';
+ let dl=null;try{dl=!window.P2P&&window.claude&&claude.use?await claude.use('downloads'):null}catch(e){}
+ if(dl){try{await dl.save({filename:fn,data:t});svSay('สำรองเซฟเป็นไฟล์แล้ว')}catch(e){const c=e&&e.code;svSay(c==='declined'?'ยังไม่ได้สำรองเซฟ':c==='rate_limited'?'กดถี่เกินไป รอสักครู่แล้วลองใหม่':'หน้านี้บันทึกไฟล์ไม่ได้ ลองเปิดเกมในเบราว์เซอร์')}return}
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),f=new File([t],fn,{type:'text/plain'});
+ if(ios&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});svSay('สำรองเซฟแล้ว');return}catch(e){if(e&&e.name==='AbortError'){svSay('ยังไม่ได้สำรองเซฟ');return}}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);svSay('บันทึกไฟล์ '+fn+' แล้ว ดูในโฟลเดอร์ดาวน์โหลด')}
+async function svImport(f){if(f.size>12e6){svSay('ไฟล์ใหญ่เกินไป ไม่ใช่ไฟล์เซฟของเกมนี้');return}
+ let d=null;try{d=unpackS(await f.text())}catch(e){}
+ if(!d){svSay('เปิดไม่ได้ ไฟล์นี้ไม่ใช่เซฟของ Zombi หรือไฟล์เสีย');return}
+ const L=d.room?RSL:SLOTS;if(!d.room&&d.over){svSay('ตัวละครในไฟล์นี้ตายแล้ว เล่นต่อไม่ได้');return}
+ const i=L.findIndex(k=>!useK(k,readK(k)));if(i<0){svSay('ช่อง'+(d.room?'ห้อง':'เล่นคนเดียว')+'เต็มแล้ว ลบเซฟเก่าก่อน 1 ช่อง แล้วเปิดไฟล์ใหม่');return}
+ if(!lsSet(SK(L[i]),packS(d,d.sav||0))){svSay('ที่เก็บของเบราว์เซอร์เต็ม ลบเซฟที่ไม่ใช้ก่อน');return}
+ svNote='เปิดไฟล์แล้ว อยู่ที่'+(d.room?'ห้อง ':'ช่อง ')+(i+1);svDraw()}
+/* ---------- แชทในห้องเล่นด้วยกัน ---------- */
+const CHQ=['มานี่หน่อย','ช่วยด้วย!','ซอมบี้มา!','รอเดี๋ยว','โอเค'];
+function chatAdd(nm,t,me){const l=$('chL'),d=document.createElement('p'),b=document.createElement('b');b.textContent=nm+': ';if(me)b.className='me';d.append(b,t);l.appendChild(d);while(l.children.length>40)l.firstChild.remove();
+ setTimeout(()=>d.classList.add('old'),12000);l.scrollTop=1e6;if(!me)snd('ui',{v:.4})}
+function chatOpen(v){v=v&&CO.on;keys={};mouse.dn=0;$('chat').classList.toggle('open',v);$('chF').hidden=!v;if(v){setP(null);$('chL').scrollTop=1e6;$('chI').focus()}else $('chI').blur()}
+function chatSend(t){t=String(t).replace(/\s+/g,' ').trim().slice(0,80);if(!t)return;if(CO.chat(t))chatAdd(S.name||'คุณ',t,1);else{msg('ส่งถี่เกินไป รอสักครู่');return}$('chI').value='';chatOpen(false)}
+$('chQ').innerHTML=CHQ.map(q=>'<button type="button">'+q+'</button>').join('');
+$('chQ').onclick=e=>{const b=e.target.closest('button');if(b)chatSend(b.textContent)};
+$('chS').onclick=()=>chatSend($('chI').value);$('chX').onclick=()=>chatOpen(false);$('bChat').onclick=()=>chatOpen($('chF').hidden);
+$('chI').addEventListener('keydown',e=>{e.stopPropagation();if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();$('chI').value.trim()?chatSend($('chI').value):chatOpen(false)}else if(e.key==='Escape')chatOpen(false)});
 
 /* ---------- update ---------- */
 function update(dt){
@@ -2645,7 +2732,7 @@ let titleA=0;function render(dt,tm){
  for(const s of S.sv){if(s.out)continue;const dd=Math.hypot(s.x-p.x,s.y-p.y)/T;
   if(!s.rec){if(dd<30)lab(s.x/T,s.y/T,1.75+Math.sin(tm*4)*.05,'!','bang');if(dd<5)lab(s.x/T,s.y/T,2.25,s.n+' ต้องการความช่วยเหลือ','')}
   else if(dd<8){lab(s.x/T,s.y/T,1.6,s.n+' · '+JOBS[s.job],'');if(s._a)lab(s.x/T,s.y/T,1.95,`<i style="width:${Math.round(s._a.t/s._a.d*100)}%"></i>`,'pb')}}
- for(const r of CO.rp())if(Math.hypot(r.x-p.x,r.y-p.y)<T*25)lab(r.x/T,r.y/T,2.05,'<b style="color:'+(CO.pvp?'#ffb27a':'#8ff0a8')+'">'+coEsc(r.nm)+(r.dead?' (ล้ม)':CO.pvp?' · '+Math.round(r.hp):'')+'</b>','');
+ for(const r of CO.rp())if(Math.hypot(r.x-p.x,r.y-p.y)<T*25)lab(r.x/T,r.y/T,2.05,'<b style="color:'+(CO.pvp?'#ffb27a':'#8ff0a8')+'">'+coEsc(r.nm)+(r.dead?' (ล้ม)':CO.pvp?' · '+Math.round(r.hp):'')+'</b>'+(r.say&&r.say[1]>performance.now()?'<span class="sayb">'+coEsc(r.say[0])+'</span>':''),'');
  for(const b of S.bd||[])if(Math.hypot(b.x-p.x,b.y-p.y)<T*14)lab(b.x/T,b.y/T,2.05,'<b style="color:#ff7a66">'+(b.sid!=null?coEsc(b.n)+' (นักปล้น)':'นักปล้น')+'</b>','');
  if(started&&!p.dead)for(const u of S.up||[])if(vf.u<0&&Math.hypot(u.sx+.5-px,u.sy+.5-pz)<6)lab(u.sx+.5,u.sy+.5,1.75,'บันไดขึ้นชั้น 2','');
  if(p._a)lab(p.x/T,p.y/T,1.75,`<i style="width:${Math.round(p._a.t/p._a.d*100)}%"></i>`,'pb');
@@ -2804,16 +2891,16 @@ const CO=(()=>{
    if(r.lv!==pl.lv||!r.look){r.lv=pl.lv;r.look=Object.assign(randLook('p'),pl.lk&&typeof pl.lk==='object'?pl.lk:{})}
    r.tx=+pl.x||0;r.ty=+pl.y||0;r.f=+pl.f||0;r.mv=pl.mv?1:0;r.y3=+pl.y3||0;r.air=!!pl.air;r.jump=pl.jp?{t:0}:null;r.crouch=!!pl.cr;r.lt=pl.lt|0;r.an=pl.an|0;{const g=pl.gs|0,k=WEP[pl.wk]&&WEP[pl.wk].gun?pl.wk:'pistol';if(r.gs!=null&&g>r.gs)for(let n=0;n<Math.min(4,g-r.gs);n++)snd(k,{v:GV[k]||.6,x:r.tx,y:r.ty,r:32,dl:n*.1});r.gs=g}r.tw=+pl.tw||.3;r.jn=pl.jn|0;r.sw=pl.sw?.2:0;
    r.bf=pl.bf&&typeof pl.bf==='object'?pl.bf:null;r.hp=+pl.hp||0;r.inf=pl.inf?1:0;r.pr=!!pl.pr;{const nd=!!pl.dead;if(nd&&r.dead===false){const k=Array.isArray(pl.kb)?pl.kb:null,n=String(pl.nm||'ผู้เล่น').slice(0,16);if(k&&k[1]===me){S.pk=(S.pk||0)+1;msg('คุณล้ม '+n+' ได้แล้ว! (ล้มผู้เล่นไป '+S.pk+' ครั้ง)','good')}else msg(k?String(k[0]).slice(0,16)+' ล้ม '+n+' ได้แล้ว':n+' ล้มลงแล้ว','bad')}}r.dead=!!pl.dead;r.aimL=+pl.al||0;r._a=pl.a?{t:0,d:1,chop:pl.a===2}:null;r.wk=WEP[pl.wk]?pl.wk:'fists';r.bag=BAGS[pl.bg]?pl.bg:'';
-   r.nm=String(pl.nm||'ผู้เล่น').slice(0,16);r.rl=Array.isArray(pl.rl)?{t:+pl.rl[0]||0,d:+pl.rl[1]||1}:null;if(pl.ht)r.hit=.15;r.t=now()}
+   r.nm=String(pl.nm||'ผู้เล่น').slice(0,16);r.rl=Array.isArray(pl.rl)?{t:+pl.rl[0]||0,d:+pl.rl[1]||1}:null;if(pl.ht)r.hit=.15;if(Array.isArray(pl.ct))for(const e of pl.ct.slice(0,3))if(Array.isArray(e)&&Number.isFinite(e[0])&&e[0]>(r.cn||0)&&typeof e[1]==='string'){r.cn=e[0];const t=e[1].slice(0,80);r.say=[t,performance.now()+6000];chatAdd(r.nm,t)}r.t=now()}
   for(const[k,r]of prox){if(!seen.has(k)){prox.delete(k);if(host||k!==hp)msg(r.nm+' ออกจากเกมแล้ว')}}
   for(const r of prox.values()){const dx=r.tx-r.x,dy=r.ty-r.y;if(Math.hypot(dx,dy)>T*4){r.x=r.tx;r.y=r.ty}else{const k=Math.min(1,dt*12);r.x+=dx*k;r.y+=dy*k}if(r.mv)r.walk+=dt;r.hit=Math.max(0,(r.hit||0)-dt)}
   rpa=[...prox.values()];
   if(!host){if(seen.has(hp))hostGone=0;else if((hostGone+=dt)>6)hostLeft()}}
- function plState(){const p=S.p;return{x:Math.round(p.x),y:Math.round(p.y),f:+(p.f||0).toFixed(2),mv:p.mv?1:0,y3:+(p.y3||0).toFixed(2),air:p.air?1:0,jp:p.jump?1:0,cr:p.crouch?1:0,lt:S.light==='flashlight'?1:S.light==='torch'?2:0,an:p.an|0,gs:p.gs|0,tw:+(p.tw||.3).toFixed(2),jn:p.jn|0,sw:p.sw>0?1:0,
+ function plState(){const p=S.p;myCh=myCh.filter(e=>now()-e[2]<6);return{ct:myCh.length?myCh.map(e=>[e[0],e[1]]):0,x:Math.round(p.x),y:Math.round(p.y),f:+(p.f||0).toFixed(2),mv:p.mv?1:0,y3:+(p.y3||0).toFixed(2),air:p.air?1:0,jp:p.jump?1:0,cr:p.crouch?1:0,lt:S.light==='flashlight'?1:S.light==='torch'?2:0,an:p.an|0,gs:p.gs|0,tw:+(p.tw||.3).toFixed(2),jn:p.jn|0,sw:p.sw>0?1:0,
   hp:Math.max(0,Math.round(p.hp)),inf:p.inf?1:0,dead:p.dead||S.over?1:0,kb:p.dead&&p.cause==='player'&&p.kby?p.kby:0,pr:prot>now()?1:0,al:+(p.aimL||0).toFixed(2),a:p._a?(p._a.chop?2:1):0,wk:S.eq>=0&&S.weps[S.eq]?S.weps[S.eq].k:'fists',bg:S.bag||'',lv:p.lv||0,lk:p.look?gearLook(p.look):null,nm:(S.name||'ผู้รอดชีวิต').slice(0,16),ht:p.hit>0?1:0,bf:on&&!host?bfOut():0,rl:p.rl?[+p.rl.t.toFixed(2),p.rl.d]:0}}
  function pub(){if(!room)return;
   if(!on){if(pubbed){pubbed=false;room.presence({co:null,pl:null}).catch(()=>{})}return}
-  pubbed=true;const co=host?{r:'h',mv:MAPV,pv:pvp?1:0,sd:seed,nm:(S.name||'ผู้รอดชีวิต').slice(0,16),t:[+S.hour.toFixed(3),S.day,S.rain|0],bs:[BASE.x,BASE.y,S.base&&S.base.b!=null?S.base.b:-1],dm,fr:bFr()}:{r:'g',h:hp,q,so};
+  pubbed=true;const co=host?{r:'h',id:S.room?S.room.id:'',mv:MAPV,pv:pvp?1:0,sd:seed,nm:(S.name||'ผู้รอดชีวิต').slice(0,16),t:[+S.hour.toFixed(3),S.day,S.rain|0],bs:[BASE.x,BASE.y,S.base&&S.base.b!=null?S.base.b:-1],dm,fr:bFr()}:{r:'g',h:hp,q,so};
   room.presence({co,pl:plState()}).catch(()=>{})}
 /* ---------- ลังร่วมทั้งห้อง ----------
     หัวหน้าห้องถือลังจริง ส่งภาพรวมให้ทุกคน เพื่อนแก้ลังในเครื่องตัวเองได้ทันที แล้วส่งเฉพาะส่วนต่างทีละก้อน (so)
@@ -2884,7 +2971,7 @@ const CO=(()=>{
   tS-=dt;if(tS<=0){tS=.25;room.emit('sv',{s:S.sv.slice(0,40).map(s=>[s.id,Math.round(s.x),Math.round(s.y),Math.round((s.f||0)*100),Math.max(0,Math.round(s.hp)),(s.mv?1:0)|(s.rec?2:0)|(s.out?4:0)|(s._a?8:0)|(s.sw>0?16:0)|(s.hit>0?32:0),s.an|0,String(s.job||''),...(s.wk||s.lv?[s.wk||'',Object.values(s.gr||{}).join(),s.lv|0]:[])]),b:(S.bd||[]).slice(0,18).map(b=>[b.id,Math.round(b.x),Math.round(b.y),Math.round((b.f||0)*100),Math.max(0,Math.round(b.hp)),(b.mv?1:0)|(b.sw>0?2:0)|(b.hit>0?4:0)|(b._a?8:0),b.an|0,b.wk,b.sid??-1,b.lsd|0]),x:(deadB=deadB.filter(d=>now()-d[1]<1.2)).map(d=>d[0])}).catch(()=>{})}
   tW-=dt;if(tW<=0){tW=.2;let c=[],len=0;const add=i=>{const e=[i,key(S.obj[i])],l=JSON.stringify(e).length+1;if(len+l>3300)return false;c.push(e);len+=l;return true};
    for(const i of pend){if(!add(i))break;pend.delete(i)}
-   tR-=.2;if(tR<=0&&CH.size){tR=.5;if(ri>=rot.length){rot=[...CH];ri=0}for(let n=0;n<25&&ri<rot.length;n++){if(!add(rot[ri]))break;ri++}}
+   tR-=.2;if(tR<=0&&CH.size){tR=window.P2P?.2:.5;if(ri>=rot.length){const d=i=>Math.hypot(i%W-BASE.x,(i/W|0)-BASE.y);rot=[...CH].sort((a,b)=>d(a)-d(b));ri=0}for(let n=0;n<25&&ri<rot.length;n++){if(!add(rot[ri]))break;ri++}}
    if(c.length)room.emit('w',{c}).catch(()=>{})}}
  /* ---------- ผู้ร่วมเล่น ---------- */
  function qpush(o){o.n=++qn;q.push(o);while(q.length>16||(q.length>1&&JSON.stringify(q).length>2000))q.shift()}
@@ -2929,23 +3016,44 @@ const CO=(()=>{
    if(Array.isArray(co.dm))for(const e of co.dm){if(!Array.isArray(e)||!(e[0]>lastDm))continue;lastDm=e[0];if(e[1]!==me)continue;if(e[3]===3){gvRecv(e[4],e[5],e[6],String(e[7]||'').slice(0,20));continue}if(e[2]<0)S.kills++;else if(e[3]===2)pHurt(e[2],e[4],e[5],e[6],e[7]);else if(!S.p.dead&&!S.over)hurt(S.p,cl(e[2]|0,0,60),e[3]?'raider':undefined)}}
   tScan-=dt;if(tScan<=0){tScan=.25;scan(12)}
   for(const l of[S.zs,S.sv,S.bd||[]])for(const e of l){if(e.tx==null)continue;const dx=e.tx-e.x,dy=e.ty-e.y;if(Math.hypot(dx,dy)>T*3){e.x=e.tx;e.y=e.ty}else{const k=Math.min(1,dt*10);e.x+=dx*k;e.y+=dy*k}if(e.ty3!=null)e.y3=e.ty3<.05&&(e.y3||0)<.08?0:(e.y3||0)+(e.ty3-(e.y3||0))*Math.min(1,dt*14);if(e.mv)e.walk=(e.walk||0)+dt;e.hit=Math.max(0,(e.hit||0)-dt)}}
- function hostLeft(){if(!on)return;const keep=S.p.look;leave(true);overlay('<h2>หัวหน้าห้องออกจากเกมแล้ว</h2><p>ห้องนี้ปิดไปแล้ว กลับไปเล่นคนเดียวต่อได้ หรือเข้าห้องอื่นในเมนูเล่นด้วยกัน</p><div class="row"><button id="coOk" class="on">ตกลง</button></div>',{coOk:()=>{if(started)hideOv();else intro(!!load())}})}
+ function hostLeft(){if(!on)return;const keep=S.p.look;leave(true);overlay('<h2>หัวหน้าห้องออกจากเกมแล้ว</h2><p>ตัวละครและของของคุณในห้องนี้ถูกเก็บไว้ในเครื่องนี้แล้ว ถ้าหัวหน้าห้องเปิดห้องเดิมอีก เข้าไปเล่นต่อได้เลย</p><div class="row"><button id="coOk" class="on">ตกลง</button></div>',{coOk:()=>{if(started)hideOv();else intro(!!load())}})}
  /* ---------- เริ่ม/ออกจากห้อง ---------- */
  function initShadow(){stReset();NS=S.obj.map(o=>key(o));CH=new Set();pend=new Set();rot=[];ri=0;lock=new Map();prox.clear();zmap.clear();smap.clear();bmap.clear();lastN.clear();rpa=[];q=[];qn=Date.now();dm=[];dn=0;deadZ=[];hostGone=0}
+  /* แชท: ส่งไปกับสถานะผู้เล่น 6 วินาที คนรับดูเลขกันซ้ำ */
+  let myCh=[],chN=Date.now(),chT=0;
+  function chat(t){if(!on||now()-chT<.7)return false;chT=now();myCh.push([++chN,t,now()]);if(myCh.length>3)myCh.shift();pub();return true}
+  /* เซฟห้อง: หัวหน้าห้องเก็บทั้งโลก · เพื่อนเก็บตัวละครกับของของตัวเองไว้ในเครื่องตัวเอง แยกตามห้อง */
+  let rk=null,gid='';
+  const GX=new Set(['tiles','obj','blds','up','zs','sv','bd','stash','stashW','base','w','h','wy','v','hour','lh','day','rain','pi','gd','seen','room','log','sav']),GID=i=>/^[a-z0-9]{6,24}$/.test(i);
+  function saveCo(){if(!on||!S)return;
+   if(host){if(!rk||!S.room)return;if(window.P2P&&P2P.code)S.room.code=P2P.code;lsSet(SK(rk),packS(S));return}
+   if(!GID(gid))return;const o={};for(const k in S)if(!GX.has(k))o[k]=S[k];
+   if(!lsGet(SK('g-'+gid)))try{const L=Object.keys(localStorage).filter(k=>k.startsWith(SK('g-'))).map(k=>[k,+(String(localStorage[k]).match(/^\{"at":(\d+)/)||[])[1]||0]).sort((a,b)=>b[1]-a[1]);for(const e of L.slice(7))localStorage.removeItem(e[0])}catch(e){}
+   lsSet(SK('g-'+gid),JSON.stringify({at:Date.now(),s:o,seen:rle(S.seen),bf:S.blds.map(b=>b.f?1:0),uf:(S.up||[]).map(b=>b.f?1:0)},rep))}
+  function gRec(id){if(!GID(id))return null;const t=lsGet(SK('g-'+id));if(!t)return null;try{const d=JSON.parse(t,svClean),p=d.s&&d.s.p;return p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&Number.isFinite(p.hp)&&Array.isArray(d.s.weps)&&d.s.inv?d:null}catch(e){return null}}
+  function gApply(d){for(const k in d.s)if(!GX.has(k))S[k]=d.s[k];const n=unrle(d.seen,W*H);if(n)S.seen=n;(d.bf||[]).forEach((f,i)=>{if(f&&S.blds[i])S.blds[i].f=1});(d.uf||[]).forEach((f,i)=>{if(f&&S.up&&S.up[i])S.up[i].f=1});S.p.lv=(S.p.lv||0)+1}
+  function reopen(k){const d=readK(k);if(!d||!d.room)return;if(!room){lobby();return}startHost(k)}
  function enter(sd){const L=S.p.look,n=S.name,lv=S.p.lv||0;S=newGame(sd);S.p.look=L;S.name=n;S.p.lv=lv+1;paused=false;lobbyOpen=false}
- async function startHost(){if(!room)return;
-  if(window.P2P){lobbyOpen=true;lobbyNote='กำลังสร้างรหัสห้อง...';lobbySig='';drawLobby();try{await P2P.host()}catch(e){lobbyNote=e&&e.message||'สร้างห้องไม่ได้';lobbySig='';drawLobby();return}lobbyOpen=false}
+ async function startHost(k){if(!room)return;const sv=typeof k==='string'?readK(k):null;k=sv&&sv.room?k:RSL.find(q=>!readK(q));if(!k){lobbyOpen=true;lobbyNote='ช่องเซฟห้องเต็มทั้ง 3 ช่อง เปิดห้องเดิมต่อ หรือลบห้องที่ไม่เล่นแล้วในหน้าช่องเซฟก่อน';lobbySig='';drawLobby();return}
+   if(started)save();
+  if(window.P2P){lobbyOpen=true;lobbyNote='กำลังสร้างรหัสห้อง...';lobbySig='';drawLobby();try{await P2P.host(sv?sv.room.code:'')}catch(e){lobbyNote=e&&e.message||'สร้างห้องไม่ได้';lobbySig='';drawLobby();return}lobbyOpen=false}
   try{await room.emit('w',{c:[]})}catch(e){if(e&&e.code==='not_permitted'){lobbyNote='บัญชีนี้เปิดห้องในเกมนี้ไม่ได้ ให้เจ้าของเกมเปิดห้อง แล้วกดเข้าร่วมแทน';lobbySig='';drawLobby();return}}
-  seed=(Math.random()*2147483647)|0;on=true;host=true;hp=null;enter(seed);resetScene();explore();void 0;initShadow();
+  seed=sv?sv.room.seed:(Math.random()*2147483647)|0;on=true;host=true;hp=null;rk=k;enter(seed);if(sv)S.log=sv.log;resetScene();initShadow();
+   if(sv){/* โลกเริ่มต้นจากเลขเดิมต้องตรงกับในเซฟ เพื่อนจึงจะเห็นแผนที่เดียวกัน */
+    if(S.tiles.join()!==sv.tiles.join()||S.blds.map(b=>[b.x,b.y,b.t]).join()!==sv.blds.map(b=>[b.x,b.y,b.t]).join()){on=false;host=false;rk=null;if(window.P2P)P2P.close();toTitle();lobbyOpen=true;lobbyNote='ห้องนี้สร้างจากแผนที่เวอร์ชันเก่า เปิดเล่นกับเพื่อนต่อไม่ได้แล้ว';lobbySig='';drawLobby();return}
+    useS(sv);S.p.lv=(S.p.lv||0)+1;for(let i=0;i<W*H;i++)mark(i);if(S.over){S.over=false;respawn()}}
+   else{explore();S.room={id:(Date.now().toString(36)+Math.random().toString(36).slice(2,8)),seed,code:''}}save();
   started=true;if(window.P2P&&P2P.code){msg('เปิดห้องแล้ว รหัสห้อง: '+P2P.code+' ส่งรหัสนี้ให้เพื่อน (ดูรหัสได้อีกในเมนู เล่นด้วยกัน)','good');lobbyOpen=true;lobbySig='';drawLobby()}else{hideOv();msg('เปิดห้องเล่นด้วยกันแล้ว เพื่อนที่เปิดเกมนี้อยู่จะเห็นห้องของคุณในเมนู "เล่นด้วยกัน"','good')}pub()}
  function join(peer){const p=peers.find(x=>x.peer===peer),co=p&&p.presence&&p.presence.co;if(!co||co.r!=='h'){lobbyNote='ห้องนี้ปิดไปแล้ว';lobbySig='';drawLobby();return}
   if((co.mv|0)!==MAPV){lobbyNote='เกมของคุณกับหัวหน้าห้องคนละเวอร์ชัน ให้ทั้งสองคนรีเฟรชหน้าเกมแล้วลองใหม่';lobbyOpen=true;lobbySig='';drawLobby();return}
-  seed=co.sd|0;pvp=!!co.pv;on=true;host=false;hp=peer;enter(seed);S.zs=[];S.sv=[];S.bd=[];S.stash={};S.stashW=[];
+   if(started)save();const rec=gRec(String(co.id||''));gid=GID(String(co.id||''))?String(co.id):'';
+   seed=co.sd|0;pvp=!!co.pv;on=true;host=false;hp=peer;enter(seed);S.zs=[];S.sv=[];S.bd=[];S.stash={};S.stashW=[];
   for(const[dx,dy]of[[1,2],[-1,2],[2,1],[-2,1],[0,3],[0,2]]){const x=BASE.x+dx,y=BASE.y+dy;if(!solid(x,y,'h')){S.p.x=(x+.5)*T;S.p.y=(y+.5)*T;break}}
-  resetScene();explore();void 0;initShadow();lastDm=Array.isArray(co.dm)?Math.max(0,...co.dm.map(e=>Array.isArray(e)?e[0]|0:0)):0;
-  started=true;hideOv();msg('เข้าร่วมเกมของ '+String(co.nm||'ผู้เล่น').slice(0,16)+' แล้ว','good');pub()}
- function leave(quiet){if(!on)return;on=false;host=false;hp=null;initShadow();pub();if(window.P2P)setTimeout(()=>P2P.close(),300);
-  const l=load();S=l||newGame();resetScene();explore();void 0;
+   if(rec){const q={x:S.p.x,y:S.p.y};gApply(rec);if(!inb(tl(S.p.x),tl(S.p.y))||solid(tl(S.p.x),tl(S.p.y),'h')){S.p.x=q.x;S.p.y=q.y;S.p.top=null}}
+   resetScene();explore();void 0;initShadow();lastDm=Array.isArray(co.dm)?Math.max(0,...co.dm.map(e=>Array.isArray(e)?e[0]|0:0)):0;
+  started=true;hideOv();msg('เข้าร่วมเกมของ '+String(co.nm||'ผู้เล่น').slice(0,16)+' แล้ว'+(rec?' ตัวละครและของเดิมยังอยู่ครบ':''),'good');prot=now()+5;if(S.over){S.over=false;respawn()}save();pub()}
+ function leave(quiet){if(!on)return;save();on=false;rk=null;gid='';chatOpen(false);$('chL').textContent='';host=false;hp=null;initShadow();pub();if(window.P2P)setTimeout(()=>P2P.close(),300);
+  const l=load();if(l)useS(l);else fresh();
   if(quiet)return;if(l){started=true;hideOv()}else{started=false;intro(false)}}
  function dead(){const p=S.p,it={};for(const[k,v]of Object.entries(S.inv))if(v>0)it[k]=v;for(const k of Object.values(S.gear||{}))if(k)it[k]=(it[k]||0)+1;
   if(Object.keys(it).length||S.weps.length)bPile(p.x,p.y,it,S.weps.map(w=>Object.assign({k:w.k,d:w.d},w.m!=null?{m:w.m}:{})));S.inv={};S.gear={};S.weps=[];S.eq=-1;p.lv=(p.lv||0)+1;
@@ -2955,7 +3063,8 @@ const CO=(()=>{
  /* ---------- หน้าเล่นด้วยกัน ---------- */
  function lobby(){lobbyOpen=true;lobbySig='';lobbyNote='';drawLobby()}
  function closeLobby(){lobbyOpen=false;if(started)hideOv();else intro(!!load())}
- function want(f){lobbyOpen=false;if(!S.p.look)creator(f);else f()}
+ function want(f,rec){lobbyOpen=false;if(!S.p.look&&!rec)creator(f);else f()}
+  const recOf=h=>{const p=peers.find(x=>x.peer===h),co=p&&p.presence&&p.presence.co;return gRec(String(co&&co.id||''))};
  function drawLobby(){if(!lobbyOpen)return;
   const hosts=peers.filter(p=>!p.sameTab&&p.kind==='viewer'&&p.presence&&p.presence.co&&p.presence.co.r==='h');
   const sig=[on,host,pvp,rs,rpa.length,lobbyNote,...hosts.map(p=>p.peer+(p.presence.co.nm||''))].join('|');if(sig===lobbySig)return;lobbySig=sig;
@@ -2963,19 +3072,20 @@ const CO=(()=>{
   if(on){const hn=host?'':(peers.find(p=>p.peer===hp)?.presence?.co?.nm||'ผู้เล่น');
    overlay(`<h2>เล่นด้วยกัน</h2><p>${host?(window.P2P?'คุณเป็นหัวหน้าห้อง':'คุณเป็นหัวหน้าห้อง เพื่อนที่เปิดเกมนี้อยู่กดเข้าร่วมได้จากเมนู "เล่นด้วยกัน"'):'คุณอยู่ในห้องของ '+coEsc(hn)}</p>${window.P2P&&P2P.code?'<p style="font-size:15px">รหัสห้อง <b style="font-size:30px;letter-spacing:5px;color:#e6c25a;user-select:all">'+P2P.code+'</b></p><p class="note">'+(host?'ส่งรหัสนี้ให้เพื่อน เพื่อนเปิดเกมแล้วกด เล่นด้วยกัน → พิมพ์รหัส':'')+'</p>':''}<p>ผู้เล่นคนอื่นในห้องตอนนี้: ${rpa.length} คน</p><p>ผู้เล่นตีกันเอง: <b>${pvp?'เปิดอยู่':'ปิดอยู่'}</b>${host?' <button id="coPv">'+(pvp?'ปิด':'เปิด')+'</button>':' (หัวหน้าห้องเป็นคนเปิดปิด)'}</p><div class="row"><button id="coBack" class="on">กลับไปเล่น</button><button id="coLv">ออกจากห้อง</button></div>`,Object.assign({coBack:closeLobby,coLv:()=>{lobbyOpen=false;leave()}},host?{coPv:()=>{setPvp(!pvp,true);pub();lobbySig='';drawLobby()}}:{}));return}
   if(rs!=='ok'){overlay(`<h2>เล่นด้วยกัน</h2><p>${rs==='wait'?'กำลังเชื่อมต่อ...':(window.P2P?'ตอนนี้เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่':'ตอนนี้เชื่อมต่อผู้เล่นคนอื่นไม่ได้ เปิดเกมจากลิงก์ claude.ai และล็อกอินไว้ก่อน')}</p><div class="row"><button id="coBack">กลับ</button></div>`,{coBack:closeLobby});return}
-  overlay(`<h2>เล่นด้วยกัน</h2><p>ห้องที่เปิดอยู่ตอนนี้</p><div id="coList" class="row" style="flex-direction:column">${hosts.length?hosts.map(p=>`<button data-h="${coEsc(p.peer)}">เข้าร่วมเกมของ ${coEsc(String(p.presence.co.nm||'ผู้เล่น').slice(0,16))} · วันที่ ${Array.isArray(p.presence.co.t)?p.presence.co.t[1]|0:1}</button>`).join(''):'<p class="note">'+(window.P2P?'เปิดห้องใหม่ หรือพิมพ์รหัสห้องที่เพื่อนส่งมา':'ยังไม่มีใครเปิดห้อง')+'</p>'}</div>${window.P2P?'<div class="row"><input id="coCode" maxlength="5" placeholder="รหัสห้อง 5 ตัว" autocomplete="off" style="font:inherit;font-size:18px;letter-spacing:3px;text-transform:uppercase;width:150px;padding:8px 10px;border-radius:8px;border:1px solid #555;background:#1b1d1c;color:#eee;text-align:center"><button id="coJoin">เข้าร่วมด้วยรหัส</button></div>':''}${nt}
+  overlay(`<h2>เล่นด้วยกัน</h2><p>ห้องที่เปิดอยู่ตอนนี้</p><div id="coList" class="row" style="flex-direction:column">${hosts.length?hosts.map(p=>`<button data-h="${coEsc(p.peer)}">เข้าร่วมเกมของ ${coEsc(String(p.presence.co.nm||'ผู้เล่น').slice(0,16))} · วันที่ ${Array.isArray(p.presence.co.t)?p.presence.co.t[1]|0:1}</button>`).join(''):'<p class="note">'+(window.P2P?'เปิดห้องใหม่ หรือพิมพ์รหัสห้องที่เพื่อนส่งมา':'ยังไม่มีใครเปิดห้อง')+'</p>'}</div>${window.P2P?'<div class="row"><input id="coCode" maxlength="5" placeholder="รหัสห้อง 5 ตัว" autocomplete="off" style="font:inherit;font-size:18px;letter-spacing:3px;text-transform:uppercase;width:150px;padding:8px 10px;border-radius:8px;border:1px solid #555;background:#1b1d1c;color:#eee;text-align:center"><button id="coJoin">เข้าร่วมด้วยรหัส</button></div>':''}${nt}${(q=>q?'<h3>ห้องของคุณที่เซฟไว้</h3><div id="coRs" class="row" style="flex-direction:column">'+q+'</div>':'')(RSL.map(k=>{const d=readK(k);return d&&d.room?`<button data-r="${k}">เปิดห้องเดิมต่อ · วันที่ ${d.day|0}${d.sav?' · เซฟเมื่อ '+svWhen(d.sav):''}</button>`:''}).join(''))}
 <div class="row"><button id="coHost" class="on">เปิดห้องใหม่ (เป็นหัวหน้าห้อง)</button><button id="coBack">กลับ</button></div>
-<p class="note">ห้องเล่นด้วยกันเป็นโลกใหม่ ไม่ทับเซฟเล่นคนเดียว · หัวหน้าห้องต้องเปิดเกมค้างไว้ ถ้าหัวหน้าห้องออก ห้องจะปิด · ลังเก็บของใช้ร่วมกันทุกคนในห้อง · คนที่ชวนเข้าทีมเป็นของหัวหน้าห้อง</p>`,Object.assign({coHost:()=>want(startHost),coBack:closeLobby},window.P2P?{coJoin:joinCode}:{}));
-  const ci=$('coCode');if(ci)ci.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')joinCode()};
-  const cl=$('coList');if(cl)cl.onclick=e=>{const b=e.target.closest('button[data-h]');if(b){const h=b.dataset.h;want(()=>join(h))}}}
+<p class="note">ห้องเล่นด้วยกันแยกจากเซฟเล่นคนเดียว · หัวหน้าห้องต้องเปิดเกมค้างไว้ ถ้าหัวหน้าห้องออก ห้องจะปิด แต่เซฟไว้ให้เปิดต่อวันหลังได้ · ลังเก็บของใช้ร่วมกันทุกคนในห้อง · คนที่ชวนเข้าทีมเป็นของหัวหน้าห้อง</p>`,Object.assign({coHost:()=>want(()=>startHost()),coBack:closeLobby},window.P2P?{coJoin:joinCode}:{}));
+  const rl=$('coRs');if(rl)rl.onclick=e=>{const b=e.target.closest('button[data-r]');if(b){lobbyOpen=false;startHost(b.dataset.r)}};
+   const ci=$('coCode');if(ci)ci.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')joinCode()};
+  const cl=$('coList');if(cl)cl.onclick=e=>{const b=e.target.closest('button[data-h]');if(b){const h=b.dataset.h;want(()=>join(h),recOf(h))}}}
  async function joinCode(){const c=(($('coCode')||{}).value||'').trim();if(!c)return;lobbyNote='กำลังเชื่อมต่อห้อง '+c.toUpperCase()+'...';lobbySig='';drawLobby();
   try{await P2P.join(c)}catch(e){lobbyNote=e&&e.message||'เชื่อมต่อไม่ได้';lobbySig='';drawLobby();return}
-  for(let i=0;i<40;i++){const h=peers.find(p=>!p.sameTab&&p.presence&&p.presence.co&&p.presence.co.r==='h');if(h){lobbyNote='';want(()=>join(h.peer));return}await new Promise(r=>setTimeout(r,250))}
+  for(let i=0;i<40;i++){const h=peers.find(p=>!p.sameTab&&p.presence&&p.presence.co&&p.presence.co.r==='h');if(h){lobbyNote='';want(()=>join(h.peer),recOf(h.peer));return}await new Promise(r=>setTimeout(r,250))}
   P2P.close();lobbyNote='ต่อห้องได้ แต่หัวหน้าห้องยังไม่ได้เริ่มเกม ลองใหม่อีกครั้ง';lobbySig='';drawLobby()}
- function tick(dt){if(!room)return;if(on){updRemote(dt);if(host)hostTick(dt);else guestTick(dt)}
+  function tick(dt){if($('bChat').hidden===on)$('bChat').hidden=!on;if(!room)return;if(on){updRemote(dt);if(host)hostTick(dt);else guestTick(dt)}
   tP-=dt;if(tP<=0){tP=on?(host?.1:.066):1;pub()}
   if(lobbyOpen&&on)drawLobby()}
- return{init,tick,giveP,giveS,lobby,shot,ghit,hitR,foes:foesR,get pvp(){return on&&pvp},hurtR,zdead,bdead,dead,
+ return{init,tick,chat,save:saveCo,reopen,giveP,giveS,lobby,shot,ghit,hitR,foes:foesR,get pvp(){return on&&pvp},hurtR,zdead,bdead,dead,
   get on(){return on},get host(){return on&&host},get guest(){return on&&!host},
   rp:()=>on?rpa:[],targets};
 })();
@@ -2984,22 +3094,22 @@ $('bCo').onclick=()=>{setP(null);CO.lobby()};
 /* ---------- loop ---------- */
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
- if(started&&!paused&&!creating&&((!PORT.matches&&$('fsg').hidden)||CO.on)){if(!S.over)update(dt);else if(CO.host)worldTick(dt)}
+ if(started&&!paused&&!creating&&!svOpen&&((!PORT.matches&&$('fsg').hidden)||CO.on)){if(!S.over)update(dt);else if(CO.host)worldTick(dt)}
  CO.tick(dt);
  render(dt,now/1000);sndTick(dt);tickCreator(dt);tickGear(dt);
  toastT-=dt;if(toastT<=0)$('toast').style.opacity=0;
  uiT-=dt;if(uiT<=0){uiT=.25;renderUI()}
  requestAnimationFrame(loop)}
-setInterval(()=>{if(started&&!S.over)save()},20000);
+setInterval(()=>{if(started&&(!S.over||CO.on))save()},20000);
 
 function start(d){
  if(d&&d.v===3&&d.tiles){S=d;started=true;hideOv()}
- else{const l=load();S=l||newGame();intro(!!l)}
- if(!S.bd)S.bd=[];BID=S.bd.reduce((m,b)=>Math.max(m,b.id|0),0);if(!S.stash)S.stash={};if(!S.stashW)S.stashW=[];if(S.bag===undefined)S.bag='bSchool';
+ else{const l=pickSlot();S=l||newGame();intro(!!l)}
+ if(!S.bd)S.bd=[];BID=S.bd.reduce((m,b)=>Math.max(m,b.id|0),0);ZID=S.zs.reduce((m,z)=>Math.max(m,z.id|0),0);if(!S.stash)S.stash={};if(!S.stashW)S.stashW=[];if(S.bag===undefined)S.bag='bSchool';
  resetScene();explore();
  void 0;
  if(started&&S.over){S.over=false;gameOver()}   /* โหลดหน้าใหม่ตอนตายอยู่: แสดงหน้าสรุปอีกครั้ง */
- window.claude?.hot?.snapshot?.(snap);
+ window.claude?.hot?.snapshot?.(hsnap);
  loadMixamo().finally(loadSnd);CO.init();
  requestAnimationFrame(loop);setTimeout(icoRun,400);
 }

@@ -57,12 +57,12 @@
  const newPeer=id=>new Promise((ok,no)=>{const o={debug:0,config:ICE};const p=id?new Peer(id,o):new Peer(o);let done=0;
   p.on('open',x=>{done=1;ok(p)});p.on('error',e=>{if(!done){done=1;try{p.destroy()}catch(_){}no(e)}});setTimeout(()=>{if(!done){done=1;try{p.destroy()}catch(_){}no(new Error('timeout'))}},12000)});
  const mkCode=()=>Array.from({length:5},()=>AB[Math.floor(Math.random()*AB.length)]).join('');
- async function host(){if(role==='host'&&code)return code;reset();
+ async function host(want){want=/^[A-HJKMNP-Z2-9]{5}$/.test(want||'')?want:'';if(role==='host'&&code)return code;reset();
   let ok=false;try{await load(PJS,'Peer');ok=true}catch(e){}
-  if(ok)for(let i=0;i<4;i++){const c=mkCode();
+  if(ok)for(let i=0;i<4;i++){const c=i===0&&want||mkCode();
    try{peer=await newPeer(PFX+c)}catch(e){peer=null;if(e&&e.type==='unavailable-id')continue;break}
    code=c;me=peer.id;break}
-  if(!code){code=mkCode();me=rid()} // ต่อเซิร์ฟเวอร์ PeerJS ไม่ได้ ใช้ทางสำรองอย่างเดียว
+  if(!code){code=want||mkCode();me=rid()} // ต่อเซิร์ฟเวอร์ PeerJS ไม่ได้ ใช้ทางสำรองอย่างเดียว
   role='host';
   if(peer){peer.on('connection',c=>{c.on('open',()=>{conns.set(c.peer,c);try{c.send({t:'p',peer:me,pres});for(const o of others.values())c.send({t:'p',peer:o.peer,pres:o.presence})}catch(e){}});
     c.on('data',m=>onHostMsg(c.peer,m));const g=()=>gone(c.peer);c.on('close',g);c.on('error',g)});

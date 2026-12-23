@@ -1750,6 +1750,15 @@ function buildChar(kind,L){
 function humanClips(L){const o=Object.assign({},TPL.human.clips,(TPL.sx||{})[L.sex==='f'?'f':'m']);if(TPL.sx)for(const st of'ipwrc')for(const[n,c]of Object.entries(TPL.sx[st]))o[st+'_'+n]=c;return o}
 function mkChar(e,kind){if(CO.on&&kind!=='p'&&!e.look)_rng=mulb(hashS(kind+e.id));if(!e.look)e.look=randLook(kind,kind==='s'?SEX[e.id]:null);if(kind==='z'&&(e.cr||e.scr)&&!e.look.sp)zLook(e);if(!e.look.sex)e.look.sex=kind==='s'&&SEX[e.id]||(kind==='p'?'m':rnd()<.5?'m':'f');_rng=Math.random;if(e.look.sex==='f'&&/beard|mustache/.test(e.look.face))e.look.face='none';const g=buildChar(kind,e===S.p?gearLook(e.look):e.look);g.userData.an=e.an||0;g.userData.jn=e.jn||0;scene.add(g);return g}
 const clipSpd=c=>(c&&TPL.spd&&TPL.spd.get(c))||1.5;
+/* ท่าถือปืนของท่อนบน (ทิศของกระดูกเทียบกับทางที่ตัวหัน วัดจากท่าในแพ็ก) ใช้ทับเมื่อท่าที่เล่นอยู่ไม่ใช่ท่าถือปืน เช่น ย่องถือปืนพก หรือไฟล์ท่าอาวุธโหลดไม่มา */
+const GPB=['Spine2','RightShoulder','RightArm','RightForeArm','RightHand','LeftShoulder','LeftArm','LeftForeArm','LeftHand'],GPOSE={
+ p:[[.074,.483,-.062,.87],[.726,-.143,.214,.638],[.692,.587,-.303,.293],[.52,.743,-.367,.206],[.689,.717,.074,.075],[-.263,-.519,.814,-.01],[-.27,-.206,.82,-.46],[.338,-.023,-.315,.887],[.023,-.175,-.714,.678]],
+ r:[[.213,.331,.023,.919],[.819,-.367,.097,.43],[.951,-.054,-.09,.29],[.478,.865,-.128,-.085],[.585,.806,.031,-.086],[.609,.573,-.529,.143],[-.431,-.256,.848,-.174],[-.055,.813,.499,-.294],[.318,.723,.605,-.097]]};
+for(const k in GPOSE)GPOSE[k]=GPOSE[k].map(q=>new THREE.Quaternion(...q).normalize());
+function gunPose(e,g,dt){const u=g.userData,w=ewp(e),c=u.cur&&u.cur.getClip().name||'',on=w.gun&&!e.dead&&!(e===S.p&&S.over)&&!e._a&&!/^h_[pr]_/.test(c);
+ u.gw=cl((u.gw||0)+(on?dt:-dt)*7,0,1);if(!u.gw||!w.gun)return;
+ if(!u.gb)u.gb=GPB.map(n=>g.getObjectByName('mixamorig'+n));const P=GPOSE[w.rifle?'r':'p'],gq=g.getWorldQuaternion(new THREE.Quaternion()),q=new THREE.Quaternion();
+ u.gb.forEach((b,i)=>{if(!b)return;b.parent.updateWorldMatrix(true,false);b.parent.getWorldQuaternion(q);b.quaternion.slerp(q.invert().multiply(gq).multiply(P[i]),u.gw)})}
 function animChar(e,g,kind,dt,tm){
  const vf=vo(e.x,e.y),u=g.userData,nx=e.x/T+vf.x,nz=e.y/T+vf.z;
  if(u.px!=null&&dt>0){const vv=Math.min(6,Math.hypot(nx-u.px,nz-u.pz)/dt);u.v=(u.v||0)+(vv-(u.v||0))*Math.min(1,dt*12);if(vv>.05){const k=Math.min(1,dt*10);u.vx=(u.vx||0)+((nx-u.px)/dt-(u.vx||0))*k;u.vz=(u.vz||0)+((nz-u.pz)/dt-(u.vz||0))*k}}u.px=nx;u.pz=nz;
@@ -1802,6 +1811,7 @@ function animChar(e,g,kind,dt,tm){
     u.hs=u.hs==null?r:u.hs+Math.atan2(Math.sin(r-u.hs),Math.cos(r-u.hs))*Math.min(1,dt*5);
     const c=(st==='r'?u.hs:0)-r,pq=hb.parent.getWorldQuaternion(new THREE.Quaternion());
     hb.quaternion.premultiply(pq.clone().invert().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),c)).multiply(pq))}}else u.hs=null;
+  if(kind==='p')gunPose(e,g,dt);
   /* หันมอง: กระจายการบิดไปที่กระดูกสันหลัง คอ และหัว แต่ละข้อบิดเล็กน้อยจึงดูเป็นธรรมชาติ */
   if(kind==='p'&&u.lb&&u.lb.length){u.lk=(u.lk||0)+((e.aimL||0)-(u.lk||0))*Math.min(1,dt*10);
    if(Math.abs(u.lk)>.005){g.updateMatrixWorld(true);const W8=[.14,.16,.2,.2,.3],q=new THREE.Quaternion(),ax=[];for(const b of u.lb)ax.push(new THREE.Vector3(0,1,0).applyQuaternion(b.getWorldQuaternion(q).invert()));u.lb.forEach((b,i)=>b.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(ax[i],-u.lk*W8[i])))}}
@@ -1862,7 +1872,9 @@ function gaitSpeed(clip){if(!clip)return 0;const r=THREE.SkeletonUtils.clone(TPL
  return best*TPL.human.s/clip.duration}
 /* ระยะที่สะโพกเคลื่อนไปต่อหนึ่งรอบท่า (หน่วยของโมเดล) วัดจาก root motion ในไฟล์ Mixamo ต้นฉบับ ใช้คำนวณความเร็วท่าให้เท้าไม่ไถล */
 const ROOTD={h_c_walk:237,h_c_back:237,h_c_lstrafe:237,h_c_rstrafe:237,h_r_c_walk:237,h_r_c_back:237,h_r_c_lstrafe:237,h_r_c_rstrafe:237,h_m_walk:199,h_m_run:373,h_m_lstrafe:206,h_m_rstrafe:206,h_f_walk:187,h_f_run:304,h_f_lstrafe:210,h_f_rstrafe:210,z_walk:159,z_run:285,z_crawl:256,z_crawlrun:168,h_i_walk:241,h_i_back:169,h_i_run:181,h_p_walk:247,h_p_back:175,h_p_strafeA:147,h_p_strafeB:175,h_p_run:287,h_w_walk:161,h_w_back:150,h_w_lstrafe:138,h_w_rstrafe:160,h_w_run:215,h_r_walk:223,h_r_back:216,h_r_lstrafe:223,h_r_rstrafe:223,h_r_run:418};
-const loadGL=(url,prog)=>new Promise((ok,no)=>new THREE.GLTFLoader().load(url,ok,prog,no));
+const loadGL1=(url,prog)=>new Promise((ok,no)=>new THREE.GLTFLoader().load(url,ok,prog,no));
+/* เน็ตสะดุด: ลองโหลดใหม่ได้อีก 3 รอบก่อนยอมแพ้ */
+async function loadGL(url,prog){for(let n=0;;n++){try{return await loadGL1(url,prog)}catch(e){if(n>=3)throw e;await new Promise(r=>setTimeout(r,700*(n+1)))}}}
 async function loadMixamo(){
  if(!MIXAMO.file)return;
  const base='ex/';

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zombi</title>
+<title>Zombi</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Zombi"><meta name="theme-color" content="#0a0f0a">
 <meta name="claude:search" content="เกมเอาชีวิตรอดจากซอมบี้กราฟิก 3D มุมกล้องเฉียงจากด้านบนที่เล่นในเบราว์เซอร์ ผู้เล่นสำรวจเมือง ค้นร้านสะดวกซื้อ คลินิก ป้อมตำรวจ ร้านวัสดุ ปั๊มน้ำมัน โรงนาและบ้านร้าง หาอาวุธ อาหาร ยา และวัสดุ สร้างกำแพง เตียง แปลงผัก ถังรองน้ำ กองไฟ ปลูกผัก แล้วชวนผู้รอดชีวิตมาเข้าทีมและมอบหน้าที่ กระโดดหลบซอมบี้ บรรยากาศเมืองร้างโทนหม่น คราฟต์อาวุธและเครื่องมือ เช่น ขวานทำมือสำหรับโค่นต้นไม้ หอก ไม้ตอกตะปู กระสุน ที่โต๊ะช่าง มีระบบสร้างตัวละคร ท่าทาง Mixamo มีวัฏจักรกลางวันกลางคืน ฝนตก และฝูงซอมบี้บุกฐานทุกคืน แนวเดียวกับเกม survival sandbox / base building">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
@@ -154,6 +154,8 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
 #stage #hint{bottom:120px}
 @media(max-width:640px){#hot{bottom:92px}#touch{bottom:158px!important}#stage #hint{bottom:156px}}
 #rot{display:none}
+#fsg{position:fixed;inset:0;z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(8,12,8,.985);color:#e8e2cf;font:500 17px Kanit,sans-serif;text-align:center;padding:16px 24px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#fsg[hidden]{display:none}#fsg .logo{font-size:52px;line-height:1}#fsg b{font-size:21px;font-weight:700;padding:11px 28px;border-radius:10px;background:#d9a441;color:#1b1509}#fsg p{margin:0;max-width:520px;line-height:1.5}#fsg small{font-size:14px;opacity:.75;max-width:520px}
 /* มือถือแนวนอน: จอยซ้าย ปุ่มทำงานขวา เมนูย้ายขึ้นบน */
 @media (pointer:coarse) and (orientation:landscape) and (max-height:520px){.tmenu{display:grid;grid-template-columns:1fr 1fr;max-width:520px}.tmenu button{padding:9px 14px;font-size:17px}.tmenu button:first-child{grid-column:1/-1}#ovl .logo{font-size:64px}#ovl .tag{margin:8px 0 12px}#ovl .tfoot{margin-top:10px}}
 @media (pointer:coarse) and (orientation:landscape){#stage{min-height:0}
@@ -322,7 +324,8 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
     </section>
     <div id="zz"></div>
     <div id="ovl" hidden></div>
-<div id="rot" role="alert"><span class="ph"></span><p>หมุนเครื่องเป็นแนวนอนเพื่อเล่น</p><small>ถ้าหมุนแล้วจอไม่เปลี่ยน ให้ปิดล็อกการหมุนหน้าจอในเครื่องก่อน</small></div>
+<div id="fsg" role="button" tabindex="0" hidden></div>
+<div id="rot" role="alert"><span class="ph"></span><p>หมุนเครื่องเป็นแนวนอนเพื่อเล่น</p><small id="rotS">ถ้าหมุนแล้วจอไม่เปลี่ยน ให้ปิดล็อกการหมุนหน้าจอในเครื่องก่อน</small></div>
   </section>
 </main>
 <script src="p2p.js"></script><script src="three.min.js"></script>
@@ -1575,7 +1578,19 @@ function updLamp(e,g){const u=g.userData,lt=e===S.p?S.light:(e.lt===1?'flashligh
  if(hd){g.updateMatrixWorld(true);const v=hd.getWorldPosition(new THREE.Vector3());g.worldToLocal(v);m.position.copy(v)}else m.position.set(.15,.95,-.25);
  if(m.userData.fl){const s=1+Math.sin(performance.now()/45)*.12;m.userData.fl.scale.set(s,1.6/s,s)}}
 /* มือถือ: เต็มจอและล็อกแนวนอนเมื่อเริ่มเล่น (ถ้าเบราว์เซอร์ยอม) */
-function landscape(){if(!matchMedia('(pointer:coarse)').matches)return;try{const d=document.documentElement,r=d.requestFullscreen&&!document.fullscreenElement?d.requestFullscreen({navigationUI:'hide'}):Promise.resolve();r.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(_){}}
+const FS={no:0,seen:0,co:matchMedia('(pointer:coarse)'),app:navigator.standalone||matchMedia('(display-mode:fullscreen)').matches||matchMedia('(display-mode:standalone)').matches,
+ can:()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled),on:()=>!!(document.fullscreenElement||document.webkitFullscreenElement)};
+function lockLand(){try{const p=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(p&&p.catch)p.catch(()=>{})}catch(_){}}
+function landscape(){if(!FS.co.matches||FS.app)return;if(!FS.can()){FS.seen=1;fsGate();return}if(FS.on()){lockLand();fsGate();return}
+ const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;
+ setTimeout(()=>{if(!FS.on()){FS.no=1;fsGate()}},1200);
+ try{Promise.resolve(f.call(d,{navigationUI:'hide'})).then(()=>{lockLand();fsGate()}).catch(()=>{FS.no=1;fsGate()})}catch(_){FS.no=1;fsGate()}}
+/* หน้าแตะเพื่อเข้าเต็มจอ: เบราว์เซอร์ยอมให้เต็มจอเฉพาะหลังผู้เล่นแตะ ถ้าหลุดจากเต็มจอจะขึ้นใหม่ */
+function fsGate(){const g=$('fsg'),ip=/iPhone|iPod/.test(navigator.userAgent);let h='';
+ if(FS.co.matches&&!FS.app&&!FS.on()){
+  if(FS.can()){if(!FS.no)h='<div class="logo">ZOMBI</div><b>'+(started?'แตะเพื่อเล่นต่อ':'แตะเพื่อเล่น')+'</b><small>เกมจะเปิดเต็มจอแนวนอน</small>'}
+  else if(window.P2P&&!FS.seen)h='<div class="logo">ZOMBI</div>'+(ip?'<p>อยากเล่นเต็มจอบน iPhone: กดปุ่มแชร์ของ Safari เลือก "เพิ่มไปยังหน้าจอโฮม" แล้วเปิดเกมจากไอคอน Zombi</p>':'<p>แอปนี้เปิดเต็มจอไม่ได้ ถ้าอยากเล่นเต็มจอ ให้เปิดลิงก์เกมใน Chrome</p>')+'<b>เล่นแบบนี้ไปก่อน</b>'+(ip?'<small>เกมที่เปิดจากหน้าจอโฮมจะเริ่มเซฟใหม่ แยกจากเซฟใน Safari</small>':'')}
+ g.innerHTML=h;const was=g.hidden;g.hidden=!h;if(h&&was){keys={};mouse.dn=0}}
 function eat(){const p=S.p;if(p.food>92){msg('ยังไม่หิว');return}for(const k of EAT){if(k==='rice')continue;if(S.inv[k]>0){S.inv[k]--;ate(k);return}}msg(S.inv.rice>0?'มีแต่ข้าวสาร ต้องไปหุงที่กองไฟก่อน':'ไม่มีอาหารเหลือเลย','bad')}
 /* ดื่มกาแฟ/เครื่องดื่มชูกำลัง (V): เพิ่มแรงทันที */
 function boost(){const p=S.p;if(!started||S.over||p.dead)return;if(p.rest>=97){msg('ยังมีแรงเต็มอยู่');return}const k=S.inv.coffee>0?'coffee':S.inv.energy>0?'energy':null;
@@ -2447,6 +2462,11 @@ $('hot').addEventListener('pointerdown',e=>{const b=e.target.closest('button[dat
 $('tL').addEventListener('pointerdown',e=>{e.preventDefault();toggleLight()});
 /* แนวตั้งบนมือถือ: เล่นไม่ได้ เกมหยุดรอ (ยกเว้นห้องเล่นด้วยกันที่หยุดไม่ได้) */
 const PORT=matchMedia('(pointer:coarse) and (orientation:portrait)');PORT.addEventListener('change',()=>{keys={};mouse.dn=0});
+$('fsg').addEventListener('click',landscape);$('rot').addEventListener('click',()=>{if(FS.can())landscape()});
+for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>{if(FS.on())lockLand();fsGate()});
+FS.co.addEventListener('change',fsGate);
+if(FS.can())$('rotS').textContent='แตะจอเพื่อให้หมุนเอง ถ้าจอไม่หมุน ให้ปิดล็อกการหมุนหน้าจอในเครื่องก่อน';
+fsGate();
 /* จอยสติ๊กทิศทาง (มือถือ): ลากจากกลางวง เดินได้ 8 ทิศ */
 {const jy=$('joy'),kn=jy.firstElementChild;let id=null;
  const set=(dx,dy)=>{const r=jy.clientWidth/2,l=Math.hypot(dx,dy),m=Math.min(l,r*.6),a=Math.atan2(dy,dx),c=Math.cos(a),s=Math.sin(a),on=l>r*.2;kn.style.transform=`translate(${c*m}px,${s*m}px)`;keys.KeyD=on&&c>.38;keys.KeyA=on&&c<-.38;keys.KeyS=on&&s>.38;keys.KeyW=on&&s<-.38};
@@ -2964,7 +2984,7 @@ $('bCo').onclick=()=>{setP(null);CO.lobby()};
 /* ---------- loop ---------- */
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
- if(started&&!paused&&!creating&&(!PORT.matches||CO.on)){if(!S.over)update(dt);else if(CO.host)worldTick(dt)}
+ if(started&&!paused&&!creating&&((!PORT.matches&&$('fsg').hidden)||CO.on)){if(!S.over)update(dt);else if(CO.host)worldTick(dt)}
  CO.tick(dt);
  render(dt,now/1000);sndTick(dt);tickCreator(dt);tickGear(dt);
  toastT-=dt;if(toastT<=0)$('toast').style.opacity=0;

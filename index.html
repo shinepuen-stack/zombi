@@ -335,7 +335,7 @@ const D4=[[1,0],[-1,0],[0,1],[0,-1]];
 /* ขนาดแผนที่: โลกจริงสูง WY ช่อง ใต้ลงไป (y>=WY) เป็นห้องชั้น 2 ที่ซ่อนไว้ ห้องละช่อง 18x11
    ห้องชั้น 2 ใช้ตารางเดียวกับโลก (ของ ซอมบี้ เซฟ เล่นด้วยกัน จึงทำงานเหมือนเดิม) แต่ตอนวาดจะย้ายไปอยู่บนอาคารจริง
    เซฟเก่าที่ไม่มีขนาดบันทึกไว้ = แผนที่เดิม 128x96 ไม่มีชั้น 2 */
-const MW=192,MH=194,MWY=144,UCW=18,UCH=11,UCN=10,UMAX=40,UH=1.62,MAPV=7;
+const MW=192,MH=194,MWY=144,UCW=18,UCH=11,UCN=10,UMAX=40,UH=1.62,MAPV=8;
 let W=MW,H=MH,WY=MWY,VOS=[];
 const VO0={x:0,y:0,z:0,u:-1};
 function setSize(w,h,wy){W=w;H=h;WY=wy}
@@ -2402,7 +2402,7 @@ function renderUI(force){
     setH($('invAct'),dt,'ia')}
    if(panel==='gear')gearUI();if(panel==='give')gvUI();if(panel==='map')baseUI();if(panel==='loot')ltUI(cw,cp);if(panel==='fix')fixUI();
    if(panel==='stash'){const wc=(w,i,a)=>`<button class="chip w" data-w="${i}">${icon(w.k)}${WEP[w.k].n}${WEP[w.k].gun?' '+(w.m||0)+'/'+WEP[w.k].mag:''}${a&&S.eq===i?' (ถืออยู่)':''}</button>`;
-    setH($('stWt'),'แบกอยู่ '+cw.toFixed(1)+'/'+cp+' กก.','stw');
+    setH($('stWt'),(CO.on?'ใช้ร่วมกันทั้งห้อง · ':'')+'แบกอยู่ '+cw.toFixed(1)+'/'+cp+' กก.','stw');
     setH($('stInv'),(order.filter(k=>S.inv[k]>0).map(k=>ch(k,S.inv[k],stSel&&stSel.s==='i'&&stSel.k===k?'aria-pressed="true"':'')).join('')+S.weps.map((w,i)=>wc(w,i,1)).join(''))||'<span class="note">ไม่มีของในตัว</span>','sti');
     setH($('stBox'),(order.filter(k=>S.stash[k]>0).map(k=>ch(k,S.stash[k],stSel&&stSel.s==='b'&&stSel.k===k?'aria-pressed="true"':'')).join('')+S.stashW.map((w,i)=>wc(w,i)).join(''))||'<span class="note">ลังว่างเปล่า</span>','stb');stRender()}}
   const fu=EAT.reduce((s,k)=>s+cnt(k,1),0),team=recruits().length;
@@ -2520,9 +2520,45 @@ const CO=(()=>{
   hp:Math.max(0,Math.round(p.hp)),inf:p.inf?1:0,dead:p.dead||S.over?1:0,kb:p.dead&&p.cause==='player'&&p.kby?p.kby:0,pr:prot>now()?1:0,al:+(p.aimL||0).toFixed(2),a:p._a?(p._a.chop?2:1):0,wk:S.eq>=0&&S.weps[S.eq]?S.weps[S.eq].k:'fists',bg:S.bag||'',lv:p.lv||0,lk:p.look?gearLook(p.look):null,nm:(S.name||'ผู้รอดชีวิต').slice(0,16),ht:p.hit>0?1:0,rl:p.rl?[+p.rl.t.toFixed(2),p.rl.d]:0}}
  function pub(){if(!room)return;
   if(!on){if(pubbed){pubbed=false;room.presence({co:null,pl:null}).catch(()=>{})}return}
-  pubbed=true;const co=host?{r:'h',mv:MAPV,pv:pvp?1:0,sd:seed,nm:(S.name||'ผู้รอดชีวิต').slice(0,16),t:[+S.hour.toFixed(3),S.day,S.rain|0],bs:[BASE.x,BASE.y,S.base&&S.base.b!=null?S.base.b:-1],dm}:{r:'g',h:hp,q};
+  pubbed=true;const co=host?{r:'h',mv:MAPV,pv:pvp?1:0,sd:seed,nm:(S.name||'ผู้รอดชีวิต').slice(0,16),t:[+S.hour.toFixed(3),S.day,S.rain|0],bs:[BASE.x,BASE.y,S.base&&S.base.b!=null?S.base.b:-1],dm}:{r:'g',h:hp,q,so};
   room.presence({co,pl:plState()}).catch(()=>{})}
- /* ---------- หัวหน้าห้อง ---------- */
+/* ---------- ลังร่วมทั้งห้อง ----------
+    หัวหน้าห้องถือลังจริง ส่งภาพรวมให้ทุกคน เพื่อนแก้ลังในเครื่องตัวเองได้ทันที แล้วส่งเฉพาะส่วนต่างทีละก้อน (so)
+    จนหัวหน้าห้องตอบรับ ถ้าของหมดไปก่อนเพราะคนอื่นหยิบ หัวหน้าห้องบอกจำนวนที่ขาด แล้วเพื่อนคืนของชิ้นนั้น กันของซ้ำ */
+  let sV={},sVW=new Set(),so=null,sRev=0,sSeen=-1,sAck={},sSig='',tK=0;
+  const sid=()=>(Math.random()*2176782336|0).toString(36)+(Math.random()*1296|0).toString(36);
+  function stReset(){sV={};sVW=new Set();so=null;sRev=0;sSeen=-1;sAck={};sSig='';tK=0}
+  function stDiff(){const d={};for(const k of new Set([...Object.keys(S.stash),...Object.keys(sV)])){const n=(S.stash[k]||0)-(sV[k]||0);if(Math.abs(n)>1e-6)d[k]=+n.toFixed(3)}
+   const cur=new Set();for(const w of S.stashW){if(!w._sid)w._sid=sid();cur.add(w._sid)}
+   return{d,a:S.stashW.filter(w=>!sVW.has(w._sid)),r:[...sVW].filter(i=>!cur.has(i))}}
+  function stSend(){if(so)return;const f=stDiff(),a=f.a.slice(0,6),rm=f.r.slice(0,16);f.d=Object.fromEntries(Object.entries(f.d).slice(0,24));if(!a.length&&!rm.length&&!Object.keys(f.d).length)return;
+   so={n:sid(),d:f.d,a:a.map(w=>[w._sid,gW(w)]),r:rm};
+   for(const k in f.d)sV[k]=(sV[k]||0)+f.d[k];for(const w of a)sVW.add(w._sid);for(const i of rm)sVW.delete(i)}
+  /* หัวหน้าห้อง: ทำตามคำขอ คืนส่วนที่ขาด [ของ, อาวุธ] หรือ 0 */
+  function stApply(o){const sh={},sw=[];let any=false;
+   if(o.d&&typeof o.d==='object')for(const[k,v0]of Object.entries(o.d)){const v=cl(+v0||0,-9999,9999);if(!NAMES[k]||!v)continue;const n=(S.stash[k]||0)+v;if(n<-1e-6){sh[k]=+(-n).toFixed(3);any=true}S.stash[k]=Math.max(0,+n.toFixed(3))}
+   if(Array.isArray(o.r))for(const i of o.r){const j=S.stashW.findIndex(w=>w._sid===i);if(j<0){sw.push(String(i));any=true}else S.stashW.splice(j,1)}
+   if(Array.isArray(o.a))for(const e of o.a.slice(0,12)){const w=Array.isArray(e)&&gW(e[1]);if(w&&!S.stashW.some(q=>q._sid===e[0])){w._sid=String(e[0]).slice(0,16);S.stashW.push(w)}}
+   return any?[sh,sw]:0}
+  function stHost(dt){for(const w of S.stashW)if(!w._sid)w._sid=sid();
+   const s={};for(const k in S.stash)if(S.stash[k]>0)s[k]=S.stash[k];
+   const m={s,w:S.stashW.map(w=>[w._sid,w.k,w.d,w.m|0]),a:sAck},g=JSON.stringify(m);tK-=dt;
+   if(g!==sSig){sSig=g;sRev++;tK=0}
+   if(tK<=0){tK=1;let l=g.length;while(l>3200&&m.w.length)l-=JSON.stringify(m.w.pop()).length+1;room.emit('w',{st:{r:sRev,...m}}).catch(()=>{})}}
+  /* เพื่อน: รับภาพรวมของลัง แล้วทับด้วยส่วนที่ยังไม่ตอบรับและที่ยังไม่ได้ส่ง */
+  function stRecv(t){if(!t||typeof t.s!=='object'||!t.s||!Array.isArray(t.w)||!(t.r>=sSeen))return;sSeen=t.r;
+   const f=stDiff(),ack=t.a&&t.a[me];
+   if(so&&Array.isArray(ack)&&ack[0]===so.n){so=null;if(Array.isArray(ack[1])){const lost=[];
+     for(const[k,n]of Object.entries(ack[1][0]||{})){if(!NAMES[k])continue;const c=Math.min(S.inv[k]||0,+n||0);if(c>0)S.inv[k]-=c;lost.push(NAMES[k])}
+     for(const i of ack[1][1]||[]){const j=S.weps.findIndex(w=>w._sid===i);if(j<0)continue;lost.push(WEP[S.weps[j].k].n);S.weps.splice(j,1);if(S.eq===j){S.eq=-1;S.p.rl=null}else if(S.eq>j)S.eq--}
+     if(lost.length)msg('เพื่อนหยิบไปก่อนแล้ว: '+lost.join(', '),'bad')}}
+   const v={},old=new Map(S.stashW.map(w=>[w._sid,w]));let ws=[];for(const k in t.s)if(NAMES[k]&&+t.s[k]>0)v[k]=+t.s[k];
+   for(const e of t.w){const w=Array.isArray(e)&&gW({k:e[1],d:e[2],m:e[3]});if(w){w._sid=String(e[0]);ws.push(w)}}
+   if(so){for(const k in so.d)v[k]=Math.max(0,(v[k]||0)+so.d[k]);const rm=new Set(so.r);ws=ws.filter(w=>!rm.has(w._sid));for(const[i,w0]of so.a)if(!ws.some(w=>w._sid===i))ws.push(Object.assign(gW(w0),{_sid:i}))}
+   sV={...v};sVW=new Set(ws.map(w=>w._sid));
+   for(const k in f.d)v[k]=Math.max(0,(v[k]||0)+f.d[k]);const rm=new Set(f.r);ws=ws.filter(w=>!rm.has(w._sid));for(const w of f.a)if(!sVW.has(w._sid))ws.push(w);
+   const b=JSON.stringify([S.stash,[...old.keys()]]);S.stash=v;S.stashW=ws;if(panel==='stash'&&b!==JSON.stringify([v,ws.map(w=>w._sid)]))renderUI(true)}
+  /* ---------- หัวหน้าห้อง ---------- */
  const targets=()=>host?rpa.filter(r=>!r.dead&&r.hp>0&&now()-r.t<5):[];
  function hurtR(h,d,src){fxt(h.x,h.y,'-'+d,'#ff5a4a');h.hit=.15;h._htAt=GT;noise(h.x,h.y,7);dm.push([++dn,h.peer,d,src?1:0]);dmT()}
  /* คิวส่งถึงเพื่อน: ตัดดาเมจเก่าก่อน ของที่ให้กันเก็บไว้อย่างน้อย 5 วินาทีเพื่อไม่ให้หาย */
@@ -2535,7 +2571,7 @@ const CO=(()=>{
  function mark(i){const k=key(S.obj[i]);if(k===NS[i])return;NS[i]=k;CH.add(i);pend.add(i)}
  function scan(r){const cx=tl(S.p.x),cy=tl(S.p.y);for(let y=Math.max(0,cy-r);y<=Math.min(H-1,cy+r);y++)for(let x=Math.max(0,cx-r);x<=Math.min(W-1,cx+r);x++){const i=I(x,y);if(host)mark(i);else{const k=key(S.obj[i]);if(k!==NS[i]){NS[i]=k;lock.set(i,now()+4);qpush({k:'o',i,o:k?JSON.parse(k):null})}}}}
  function hostTick(dt){
-  for(const p of peers){if(p.sameTab||p.kind!=='viewer'||!mine(p))continue;const co=p.presence.co,a0=Array.isArray(co.q)?co.q:[];let last=lastN.get(p.peer)||0,mx=last;const by=prox.get(p.peer);
+  for(const p of peers){if(p.sameTab||p.kind!=='viewer'||!mine(p))continue;const co=p.presence.co,a0=Array.isArray(co.q)?co.q:[];if(co.so&&typeof co.so==='object'&&typeof co.so.n==='string'&&(sAck[p.peer]||[])[0]!==co.so.n)sAck[p.peer]=[co.so.n.slice(0,16),stApply(co.so)];let last=lastN.get(p.peer)||0,mx=last;const by=prox.get(p.peer);
    for(const a of a0){if(!a||!(a.n>last))continue;mx=Math.max(mx,a.n);
     if(a.k==='o'&&okI(a.i)){const o=a.o&&typeof a.o==='object'&&typeof a.o.t==='string'?a.o:null;S.obj[a.i]=o;NS[a.i]=key(o);CH.add(a.i);pend.add(a.i);objT=0;_stC=null}
     else if(a.k==='h'&&by){if(a.b!=null){const t=(S.bd||[]).find(o=>o.id===a.b);if(t&&t.hp>0)hitB(t,cl(a.d|0,0,200),by,cl(+a.kb||8,0,20))}else{const z=S.zs.find(z=>z.id===a.z);if(z&&z.hp>0)hitZ(z,cl(a.d|0,0,200),by,cl(+a.kb||8,0,20))}}
@@ -2547,6 +2583,7 @@ const CO=(()=>{
   tScan-=dt;if(tScan<=0){tScan=.25;scan(14)}
   tFull-=dt;if(tFull<=0){tFull=1;for(let i=0;i<W*H;i++)mark(i)}
   if(!rpa.length){pend.clear();return}
+  stHost(dt);
   const t=now();deadZ=deadZ.filter(d=>t-d[1]<1.2);
   tZ-=dt;if(tZ<=0){tZ=.12;const pts=[S.p,...rpa],out=[];
    for(const z of S.zs){if(!pts.some(h=>Math.abs(h.x-z.x)<T*26&&Math.abs(h.y-z.y)<T*20))continue;out.push([z.id,Math.round(z.x),Math.round(z.y),Math.round((z.f||0)*100),Math.max(0,Math.round(z.hp)),(z.mv?1:0)|(z.cr?2:0)|(z.sc>0?4:0)|(z.atk>0?8:0)|(z.hit>0?16:0)|(z.scr?32:0)|(z._pn&&!z._pn.go?64:0),z.an|0,Math.round((z.y3||0)*100)]);if(out.length>=70)break}
@@ -2557,7 +2594,7 @@ const CO=(()=>{
    tR-=.2;if(tR<=0&&CH.size){tR=.5;if(ri>=rot.length){rot=[...CH];ri=0}for(let n=0;n<25&&ri<rot.length;n++){if(!add(rot[ri]))break;ri++}}
    if(c.length)room.emit('w',{c}).catch(()=>{})}}
  /* ---------- ผู้ร่วมเล่น ---------- */
- function qpush(o){o.n=++qn;q.push(o);while(q.length>16||(q.length>1&&JSON.stringify(q).length>2400))q.shift()}
+ function qpush(o){o.n=++qn;q.push(o);while(q.length>16||(q.length>1&&JSON.stringify(q).length>2000))q.shift()}
  function ghit(z,d,kb){snd('hit',{v:.55,x:z.x,y:z.y});fxt(z.x,z.y,'-'+d,'#ffb0a0');z.hit=.15;qpush(z.bd?{k:'h',b:z.id,d,kb}:{k:'h',z:z.id,d,kb})}
  /* ตีกันเอง: คนตีส่งดาเมจผ่านหัวหน้าห้อง แล้วเครื่องของคนโดนตีลดเลือดตัวเอง */
  const foesR=()=>on&&pvp?rpa.filter(r=>!r.dead&&r.hp>0&&!r.pr&&now()-r.t<5):[];
@@ -2569,7 +2606,7 @@ const CO=(()=>{
  function setPvp(v,say){if(v===pvp)return;pvp=v;if(say)msg(v?'เปิดโหมดผู้เล่นตีกันเองแล้ว ระวังหลัง!':'ปิดโหมดผู้เล่นตีกันเองแล้ว',v?'bad':'good')}
  let deadB=[];function bdead(id){if(host)deadB.push([id,now()])}
  function shot(){if(on&&!host)qpush({k:'g',x:Math.round(S.p.x),y:Math.round(S.p.y)})}
- function applyW(d){if(!Array.isArray(d.c))return;const t=now();
+ function applyW(d){if(d.st)stRecv(d.st);if(!Array.isArray(d.c))return;const t=now();
   for(const e of d.c){if(!Array.isArray(e)||!okI(e[0])||typeof e[1]!=='string')continue;const i=e[0],s=e[1];if((lock.get(i)||0)>t||NS[i]===s)continue;
    let o=null;if(s){try{o=JSON.parse(s)}catch(err){continue}if(!o||typeof o!=='object'||typeof o.t!=='string')continue}
    S.obj[i]=o;NS[i]=s;objT=0;_stC=null}}
@@ -2593,6 +2630,7 @@ const CO=(()=>{
    if(Array.isArray(d.x))for(const id of d.x){const b=bmap.get(id);if(b){b.hp=0;bmap.delete(id)}}
    for(const id of bmap.keys())if(!bi.has(id))bmap.delete(id);S.bd=[...bmap.values()]}}
  function guestTick(dt){
+  if(sSeen>=0)stSend();
   const hpr=peers.find(p=>p.peer===hp),co=hpr&&hpr.presence&&hpr.presence.co;
   if(co&&co.r==='h'){setPvp(!!co.pv,true);if(Array.isArray(co.bs)&&inb(co.bs[0]|0,co.bs[1]|0)){const[x,y,b]=co.bs.map(v=>v|0);if(BASE.x!==x||BASE.y!==y||((S.base||{}).b??-1)!==b){BASE.x=x;BASE.y=y;S.base=S.blds[b]?{x,y,b}:{x,y};if(S.blds[b])msg('หัวหน้าห้องย้ายฐานไปที่'+S.blds[b].n+'แล้ว','good')}}if(Array.isArray(co.t)){S.hour=cl(+co.t[0]||0,0,23.999);S.day=Math.max(1,co.t[1]|0);S.rain=co.t[2]|0;S.lh=Math.floor(S.hour)}
    if(Array.isArray(co.dm))for(const e of co.dm){if(!Array.isArray(e)||!(e[0]>lastDm))continue;lastDm=e[0];if(e[1]!==me)continue;if(e[3]===3){gvRecv(e[4],e[5],e[6],String(e[7]||'').slice(0,20));continue}if(e[2]<0)S.kills++;else if(e[3]===2)pHurt(e[2],e[4],e[5],e[6],e[7]);else if(!S.p.dead&&!S.over)hurt(S.p,cl(e[2]|0,0,60),e[3]?'raider':undefined)}}
@@ -2600,7 +2638,7 @@ const CO=(()=>{
   for(const l of[S.zs,S.sv,S.bd||[]])for(const e of l){if(e.tx==null)continue;const dx=e.tx-e.x,dy=e.ty-e.y;if(Math.hypot(dx,dy)>T*3){e.x=e.tx;e.y=e.ty}else{const k=Math.min(1,dt*10);e.x+=dx*k;e.y+=dy*k}if(e.ty3!=null)e.y3=e.ty3<.05&&(e.y3||0)<.08?0:(e.y3||0)+(e.ty3-(e.y3||0))*Math.min(1,dt*14);if(e.mv)e.walk=(e.walk||0)+dt;e.hit=Math.max(0,(e.hit||0)-dt)}}
  function hostLeft(){if(!on)return;const keep=S.p.look;leave(true);overlay('<h2>หัวหน้าห้องออกจากเกมแล้ว</h2><p>ห้องนี้ปิดไปแล้ว กลับไปเล่นคนเดียวต่อได้ หรือเข้าห้องอื่นในเมนูเล่นด้วยกัน</p><div class="row"><button id="coOk" class="on">ตกลง</button></div>',{coOk:()=>{if(started)hideOv();else intro(!!load())}})}
  /* ---------- เริ่ม/ออกจากห้อง ---------- */
- function initShadow(){NS=S.obj.map(o=>key(o));CH=new Set();pend=new Set();rot=[];ri=0;lock=new Map();prox.clear();zmap.clear();smap.clear();bmap.clear();lastN.clear();rpa=[];q=[];qn=0;dm=[];dn=0;deadZ=[];hostGone=0}
+ function initShadow(){stReset();NS=S.obj.map(o=>key(o));CH=new Set();pend=new Set();rot=[];ri=0;lock=new Map();prox.clear();zmap.clear();smap.clear();bmap.clear();lastN.clear();rpa=[];q=[];qn=Date.now();dm=[];dn=0;deadZ=[];hostGone=0}
  function enter(sd){const L=S.p.look,n=S.name,lv=S.p.lv||0;S=newGame(sd);S.p.look=L;S.name=n;S.p.lv=lv+1;paused=false;lobbyOpen=false}
  async function startHost(){if(!room)return;
   if(window.P2P){lobbyOpen=true;lobbyNote='กำลังสร้างรหัสห้อง...';lobbySig='';drawLobby();try{await P2P.host()}catch(e){lobbyNote=e&&e.message||'สร้างห้องไม่ได้';lobbySig='';drawLobby();return}lobbyOpen=false}
@@ -2634,7 +2672,7 @@ const CO=(()=>{
   if(rs!=='ok'){overlay(`<h2>เล่นด้วยกัน</h2><p>${rs==='wait'?'กำลังเชื่อมต่อ...':(window.P2P?'ตอนนี้เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่':'ตอนนี้เชื่อมต่อผู้เล่นคนอื่นไม่ได้ เปิดเกมจากลิงก์ claude.ai และล็อกอินไว้ก่อน')}</p><div class="row"><button id="coBack">กลับ</button></div>`,{coBack:closeLobby});return}
   overlay(`<h2>เล่นด้วยกัน</h2><p>ห้องที่เปิดอยู่ตอนนี้</p><div id="coList" class="row" style="flex-direction:column">${hosts.length?hosts.map(p=>`<button data-h="${coEsc(p.peer)}">เข้าร่วมเกมของ ${coEsc(String(p.presence.co.nm||'ผู้เล่น').slice(0,16))} · วันที่ ${Array.isArray(p.presence.co.t)?p.presence.co.t[1]|0:1}</button>`).join(''):'<p class="note">'+(window.P2P?'เปิดห้องใหม่ หรือพิมพ์รหัสห้องที่เพื่อนส่งมา':'ยังไม่มีใครเปิดห้อง')+'</p>'}</div>${window.P2P?'<div class="row"><input id="coCode" maxlength="5" placeholder="รหัสห้อง 5 ตัว" autocomplete="off" style="font:inherit;font-size:18px;letter-spacing:3px;text-transform:uppercase;width:150px;padding:8px 10px;border-radius:8px;border:1px solid #555;background:#1b1d1c;color:#eee;text-align:center"><button id="coJoin">เข้าร่วมด้วยรหัส</button></div>':''}${nt}
 <div class="row"><button id="coHost" class="on">เปิดห้องใหม่ (เป็นหัวหน้าห้อง)</button><button id="coBack">กลับ</button></div>
-<p class="note">ห้องเล่นด้วยกันเป็นโลกใหม่ ไม่ทับเซฟเล่นคนเดียว · หัวหน้าห้องต้องเปิดเกมค้างไว้ ถ้าหัวหน้าห้องออก ห้องจะปิด · ลังเก็บของและการชวนคนเข้าทีมเป็นของหัวหน้าห้อง</p>`,Object.assign({coHost:()=>want(startHost),coBack:closeLobby},window.P2P?{coJoin:joinCode}:{}));
+<p class="note">ห้องเล่นด้วยกันเป็นโลกใหม่ ไม่ทับเซฟเล่นคนเดียว · หัวหน้าห้องต้องเปิดเกมค้างไว้ ถ้าหัวหน้าห้องออก ห้องจะปิด · ลังเก็บของใช้ร่วมกันทุกคนในห้อง · คนที่ชวนเข้าทีมเป็นของหัวหน้าห้อง</p>`,Object.assign({coHost:()=>want(startHost),coBack:closeLobby},window.P2P?{coJoin:joinCode}:{}));
   const ci=$('coCode');if(ci)ci.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')joinCode()};
   const cl=$('coList');if(cl)cl.onclick=e=>{const b=e.target.closest('button[data-h]');if(b){const h=b.dataset.h;want(()=>join(h))}}}
  async function joinCode(){const c=(($('coCode')||{}).value||'').trim();if(!c)return;lobbyNote='กำลังเชื่อมต่อห้อง '+c.toUpperCase()+'...';lobbySig='';drawLobby();

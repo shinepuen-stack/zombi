@@ -369,7 +369,7 @@ addEventListener('unhandledrejection',e=>{const m=e.reason&&(e.reason.message||e
    ชื่อท่า: idle, walk, attack, hit, work
    ถ้า file เป็น null หรือโหลดไม่ได้ เกมจะใช้หุ่นชั่วคราวที่วาดด้วยโค้ด
    ===================================================================== */
-const MIXAMO={file:'kachujin.glb',zfile:'zanim.glb',lfile:'loco.glb',wfile:'weap.glb',sfile:'stab.glb',jfile:'jump.glb',cfile:'crouch.glb',hfile:'heavy.glb',height:1.5,
+const MIXAMO={file:'kachujin.glb',zfile:'zanim.glb',lfile:'loco.glb',wfile:'weap.glb',sfile:'stab.glb',jfile:'jump.glb',cfile:'crouch.glb',hfile:'heavy.glb',vfile:'vault.glb',height:1.5,
  human:{prefix:'h_'},
  zombie:{prefix:'z_',tint:'#8fb07a'}};
 
@@ -1514,7 +1514,7 @@ function vaultTarget(){const p=S.p;if(!S||p.dead||p.top)return null;const a=p.mv
  if(!inb(lx,ly)||solid(lx,ly,'h'))return null;
  const h=vaultH(S.obj[I(ox,oy)]);return{dx,dy,ex:(lx+.5)*T,ey:(ly+.5)*T,mx:(ox+.5)*T,my:(oy+.5)*T,h,climb:h>=.74}}
 function jump(){const p=S.p;if(!started||S.over||paused||p.jump||p.dead||FIN||(p.rest<3&&!p.top))return;const vt=p.top?(p.mv?topOff():null):vaultTarget();if(p.top&&p.mv&&!vt){msg('ทางนี้ลงไม่ได้ ลองหันไปทางอื่น');return}if(vt&&vt.hop)p.top=null;p._te=0;p._a=null;p.crouch=false;p.jump={t:0};
- if(vt){p.jump.vt=Object.assign({sx:p.x,sy:p.y,ph:1},vt);p.f=Math.atan2(vt.dy,vt.dx)}p.jn=(p.jn||0)+1;p.rest=Math.max(0,p.rest-(vt?vt.climb?4.5:3.5:2.5))}
+ if(vt){p.jump.vt=Object.assign({sx:p.x,sy:p.y,ph:1},vt);p.jump.jk=vt.win?4:vt.hop&&!vt.to?3:2;p.f=Math.atan2(vt.dy,vt.dx)}p.jn=(p.jn||0)+1;p.rest=Math.max(0,p.rest-(vt?vt.climb?4.5:3.5:2.5))}
 /* ---------- ลอบเร้นปลิดชีพ: ย่องเข้าข้างหลังซอมบี้ที่ยังไม่รู้ตัว แล้วฆ่าเงียบในทีเดียว ---------- */
 let FIN=null,finZ=0;const tmN=()=>performance.now()/1000;
 const backOf=(z,h)=>{const a=Math.atan2(h.y-z.y,h.x-z.x)-(z.f||0);return Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>1.75};
@@ -2458,7 +2458,7 @@ function setWeaponMesh(g,k){const hand=g.userData.aR||g.getObjectByName('mixamor
  hand.add(wm);g.userData.wm=wm}
 /* จังหวะในท่าโจมตี [เริ่มเหวี่ยง, อาวุธกระทบ] เป็นสัดส่วนของความยาวท่า วัดจากจุดที่มือเคลื่อนเร็วที่สุด */
 /* ท่ากระโดด [ตัวลอยจากพื้น, เท้าแตะพื้น] เป็นสัดส่วนของท่า วัดจากความสูงสะโพก */
-const JUMPT={h_m_jump:[.38,.64],h_f_jump:[.43,.72],h_w_jump:[.33,.68],h_p_jump:[.33,.7],h_i_jump:[.2,.52],h_m_rjump:[.27,.72],h_i_rjump:[.05,.95]},JPRE=.15,JAIR=.55;
+const JUMPT={h_vault:[.235,.45],h_jdown:[.25,.525],h_m_jump:[.38,.64],h_f_jump:[.43,.72],h_w_jump:[.33,.68],h_p_jump:[.33,.7],h_i_jump:[.2,.52],h_m_rjump:[.27,.72],h_i_rjump:[.05,.95]},JPRE=.15,JAIR=.55;
 /* มุมท่ารีโหลด (เรเดียน): [ต้นแขนขวาเงย, ต้นแขนขวาหุบ, ศอกขวา, ข้อมือขวา, ต้นแขนซ้ายหุบ, ต้นแขนซ้ายเงย, ศอกซ้าย] */
 const HVX=1;
 const RLD={pistol:[-.2,.5,.9,-.5,.7,.2,.8],rifle:[-.1,.25,.5,-.35,.5,.2,.6]};
@@ -2526,8 +2526,9 @@ function animChar(e,g,kind,dt,tm){
    if(sa){const c=sa.getClip(),im=kind==='z'?IMPACT.z:(IMPACT[key]||IMPACT.attack),tw=e.tw||.3;
     if(u.cur&&u.cur!==sa)u.cur.fadeOut(.08);sa.reset();sa.timeScale=cl((im[1]-im[0])*c.duration/tw,.4,4.5);sa.time=im[0]*c.duration;sa.setEffectiveWeight(1);sa.fadeIn(.08).play();u.cur=sa;u.lock=tw+(key==='w_kill'?.5:key==='w_heavy'?.45:.3)}}
   /* กระโดด: เล่นท่าใหม่ทุกครั้งที่กด (e.jn เพิ่มขึ้น) ถ้ากำลังวิ่งใช้ท่ากระโดดตอนวิ่ง ปรับความเร็วให้ช่วงลอยตัวตรงกับเวลาในเกม */
-  if(kind!=='z'&&state!=='death'&&(e.jn||0)!==(u.jn||0)){u.jn=e.jn||0;const ja=((v>2.3||e.jump&&e.jump.vt)&&P('rjump'))||P('jump');
-   if(ja){const c=ja.getClip(),fr=JUMPT[c.name]||[.35,.65];ja.setLoop(THREE.LoopOnce);ja.clampWhenFinished=true;if(u.cur&&u.cur!==ja)u.cur.fadeOut(.1);ja.reset();ja.timeScale=(fr[1]-fr[0])*c.duration/JAIR;ja.time=Math.max(0,fr[0]*c.duration-JPRE*ja.timeScale);ja.setEffectiveWeight(1);ja.fadeIn(.1).play();u.cur=ja;u.lock=JPRE+JAIR+.2;u.jmp=ja}}
+  if(kind!=='z'&&state!=='death'&&(e.jn||0)!==(u.jn||0)){u.jn=e.jn||0;const jk=e.jump&&e.jump.jk,ja=((jk===2||jk===4)&&A.vault)||(jk===3&&A.jdown)||((v>2.3||e.jump&&e.jump.vt)&&P('rjump'))||P('jump');
+   if(ja){const c=ja.getClip(),fr=jk===4&&ja===A.vault?[.3,.45]:JUMPT[c.name]||[.35,.65];ja.setLoop(THREE.LoopOnce);ja.clampWhenFinished=true;if(u.cur&&u.cur!==ja)u.cur.fadeOut(.1);ja.reset();ja.timeScale=(fr[1]-fr[0])*c.duration/JAIR;ja.time=Math.max(0,fr[0]*c.duration-JPRE*ja.timeScale);ja.setEffectiveWeight(1);ja.fadeIn(.1).play();u.cur=ja;u.lock=JPRE+JAIR+(ja===A.vault?.5:ja===A.jdown?.4:.2);u.jmp=ja}}
+  if(!e.jump&&e.mv&&u.lock>0&&u.cur&&u.cur===u.jmp)u.lock=0;   /* ลงถึงพื้นแล้วเดินต่อ: ไม่ต้องรอท่าลุก */
   const jumping=!!(e.jump&&u.cur&&u.cur===u.jmp);
   const swinging=u.lock>0&&u.cur&&u.cur._atk&&state!=='death';
   const trig=(state==='hit'&&e.hit>.12&&!swinging&&!jumping)||(state==='scream'&&u.cur!==A.scream)||(state==='death'&&u.cur!==A.r_death);
@@ -2631,11 +2632,11 @@ async function loadMixamo(){
  if(!MIXAMO.file)return;
  const base='ex/';
  try{loadPct=0;await loadScript(base+'utils/SkeletonUtils.js');await loadScript(base+'loaders/GLTFLoader.js');
-  const wp=MIXAMO.wfile?loadGL(MIXAMO.wfile).catch(()=>null):Promise.resolve(null),zp=MIXAMO.zfile?loadGL(MIXAMO.zfile).catch(()=>null):Promise.resolve(null),lp=MIXAMO.lfile?loadGL(MIXAMO.lfile).catch(()=>null):Promise.resolve(null),sp=MIXAMO.sfile?loadGL(MIXAMO.sfile).catch(()=>null):Promise.resolve(null),jp=MIXAMO.jfile?loadGL(MIXAMO.jfile).catch(()=>null):Promise.resolve(null),cp=MIXAMO.cfile?loadGL(MIXAMO.cfile).catch(()=>null):Promise.resolve(null),hp=MIXAMO.hfile?loadGL(MIXAMO.hfile).catch(()=>null):Promise.resolve(null);
+  const wp=MIXAMO.wfile?loadGL(MIXAMO.wfile).catch(()=>null):Promise.resolve(null),zp=MIXAMO.zfile?loadGL(MIXAMO.zfile).catch(()=>null):Promise.resolve(null),lp=MIXAMO.lfile?loadGL(MIXAMO.lfile).catch(()=>null):Promise.resolve(null),sp=MIXAMO.sfile?loadGL(MIXAMO.sfile).catch(()=>null):Promise.resolve(null),jp=MIXAMO.jfile?loadGL(MIXAMO.jfile).catch(()=>null):Promise.resolve(null),cp=MIXAMO.cfile?loadGL(MIXAMO.cfile).catch(()=>null):Promise.resolve(null),hp=MIXAMO.hfile?loadGL(MIXAMO.hfile).catch(()=>null):Promise.resolve(null),vp=MIXAMO.vfile?loadGL(MIXAMO.vfile).catch(()=>null):Promise.resolve(null);
   const gl=await loadGL(MIXAMO.file,e=>{loadPct=e.total?Math.round(e.loaded/e.total*100):Math.round(e.loaded/1e5)});
   const hgt=new THREE.Box3().setFromObject(gl.scene).getSize(new THREE.Vector3()).y,hc={},zc={};
   const sx={m:{},f:{},i:{},p:{},w:{},r:{},c:{}},all=[],sort=list=>{for(const c of list){all.push(c);const q=c.name.match(/^h_([mfipwrc])_(.+)$/);if(q)sx[q[1]][q[2].replace('strafeA','lstrafe').replace('strafeB','rstrafe')]=c;else if(c.name.startsWith(MIXAMO.human.prefix))hc[c.name.slice(MIXAMO.human.prefix.length)]=c;else if(c.name.startsWith(MIXAMO.zombie.prefix))zc[c.name.slice(MIXAMO.zombie.prefix.length)]=c}};
-  sort(gl.animations);const za=await zp;if(za)sort(za.animations);const la=await lp;if(la)sort(la.animations);const wa=await wp;if(wa)sort(wa.animations);const sa=await sp;if(sa)sort(sa.animations);const ja=await jp;if(ja)sort(ja.animations);const ca=await cp;if(ca)sort(ca.animations);const ha=await hp;if(ha)sort(ha.animations);if(MIXAMO.wfile&&!wa)msg('โหลดท่าอาวุธไม่สำเร็จ ใช้ท่าพื้นฐานแทน','bad');    /* ท่าซอมบี้ชุดใหม่ทับท่าเดิมที่ชื่อซ้ำ */
+  sort(gl.animations);const za=await zp;if(za)sort(za.animations);const la=await lp;if(la)sort(la.animations);const wa=await wp;if(wa)sort(wa.animations);const sa=await sp;if(sa)sort(sa.animations);const ja=await jp;if(ja)sort(ja.animations);const ca=await cp;if(ca)sort(ca.animations);const ha=await hp;if(ha)sort(ha.animations);const va=await vp;if(va)sort(va.animations);if(MIXAMO.wfile&&!wa)msg('โหลดท่าอาวุธไม่สำเร็จ ใช้ท่าพื้นฐานแทน','bad');    /* ท่าซอมบี้ชุดใหม่ทับท่าเดิมที่ชื่อซ้ำ */
   TPL.zclips=zc;TPL.sx=sx;TPL.human={scene:gl.scene,clips:hc,s:MIXAMO.height/hgt,B:bindInfo(gl.scene,hgt/178),J:{},IV:{}};
   gl.scene.traverse(o=>{if(o.isBone){const n=o.name.replace('mixamorig',''),e=o.matrixWorld.elements,u=TPL.human.B.u;TPL.human.J[n]=[e[12]/u,e[13]/u,e[14]/u];TPL.human.IV[n]=o.matrixWorld.clone().invert()}if(o.isMesh&&o.material&&o.material.map)o.material.map.encoding=THREE.LinearEncoding});
   /* แนวกำมือ: ด้ามอาวุธลอดผ่านกำมือจากด้านนิ้วก้อยไปด้านนิ้วชี้ หัวอาวุธอยู่ฝั่งนิ้วโป้ง */
@@ -2938,7 +2939,7 @@ function update(dt){
    if(v.win){/* จัดตัวให้ตรงช่องหน้าต่างก่อน แล้วพุ่งผ่าน */const q=Math.min(1,k*2.6);if(v.dx)p.y=v.sy+(v.ey-v.sy)*q;else p.x=v.sx+(v.ex-v.sx)*q;
     if(!v.br&&k>.18){v.br=1;const o=S.obj[I(v.wx,v.wy)];if(o&&o.w===1){if(v.ins){o.w=3;objT=0}else winSmash(v.wx,v.wy)}}
     p.y3=Math.max(Math.min(1,Math.sin(Math.PI*k)*1.5)*.5,v.h1*e);if(k>=1){p.y3=v.h1;p.top=v.to;p.jump.vt=null}}
-   else if(v.hop){p.y3=v.h0+(v.h1-v.h0)*e+.28*Math.sin(Math.PI*k);if(k>=1){p.y3=v.h1;p.top=v.to;p.jump.vt=null}}   /* ขึ้นไปยืนบนของสูง / กระโดดลง / กระโดดไปอีกคัน */
+   else if(v.hop){p.y3=!v.to?v.h0+(v.h1-v.h0)*(1.55*k*k-.55*k):v.h0>0?v.h0+(v.h1-v.h0)*e+.28*Math.sin(Math.PI*k):v.h1*Math.sin(Math.min(1,k*1.5)*Math.PI/2)+.08*Math.sin(Math.PI*k);if(k>=1){p.y3=v.h1;p.top=v.to;p.jump.vt=null}}   /* ขึ้นไปยืนบนของสูง / กระโดดลง / กระโดดไปอีกคัน */
    else{p.y3=v.h*Math.sin(Math.PI*k);if(k>=1){p.y3=0;p.jump.vt=null}}}   /* ของเตี้ย: ลอยข้ามไปในจังหวะเดียว */
   if(!p.jump.vt&&p.jump.t>JPRE+JAIR+.15){p.jump=null;p.air=false;if(!p.top)p.y3=0}}
  /* ยืนพักหายใจ: แรงฟื้นเองได้ถึง 70 (เกินนั้นต้องนอน นั่งข้างกองไฟ หรือดื่มกาแฟ) */
@@ -3206,14 +3207,14 @@ const CO=(()=>{
    let r=prox.get(p.peer);
    if(!r){r={_rp:1,peer:p.peer,x:+pl.x||0,y:+pl.y||0,tx:0,ty:0,hp:100,walk:0,lv:null};prox.set(p.peer,r);if(host||p.peer!==hp)msg(String(pl.nm||'ผู้เล่น').slice(0,16)+' เข้ามาในเกมแล้ว','good')}
    if(r.lv!==pl.lv||!r.look){r.lv=pl.lv;r.look=Object.assign(randLook('p'),pl.lk&&typeof pl.lk==='object'?pl.lk:{})}
-   r.tx=+pl.x||0;r.ty=+pl.y||0;r.f=+pl.f||0;r.mv=pl.mv?1:0;r.y3=+pl.y3||0;r.air=!!pl.air;r.jump=pl.jp?{t:0}:null;r.crouch=!!pl.cr;r.lt=pl.lt|0;r.an=pl.an|0;{const g=pl.gs|0,k=WEP[pl.wk]&&WEP[pl.wk].gun?pl.wk:'pistol';if(r.gs!=null&&g>r.gs)for(let n=0;n<Math.min(4,g-r.gs);n++)snd(k,{v:GV[k]||.6,x:r.tx,y:r.ty,r:32,dl:n*.1});r.gs=g}r.tw=+pl.tw||.3;r.jn=pl.jn|0;r.sw=pl.sw?.2:0;
+   r.tx=+pl.x||0;r.ty=+pl.y||0;r.f=+pl.f||0;r.mv=pl.mv?1:0;r.y3=+pl.y3||0;r.air=!!pl.air;r.jump=pl.jp?{t:0,jk:pl.jp|0}:null;r.crouch=!!pl.cr;r.lt=pl.lt|0;r.an=pl.an|0;{const g=pl.gs|0,k=WEP[pl.wk]&&WEP[pl.wk].gun?pl.wk:'pistol';if(r.gs!=null&&g>r.gs)for(let n=0;n<Math.min(4,g-r.gs);n++)snd(k,{v:GV[k]||.6,x:r.tx,y:r.ty,r:32,dl:n*.1});r.gs=g}r.tw=+pl.tw||.3;r.jn=pl.jn|0;r.sw=pl.sw?.2:0;
    r.bf=pl.bf&&typeof pl.bf==='object'?pl.bf:null;r.hp=+pl.hp||0;r.inf=pl.inf?1:0;r.pr=!!pl.pr;{const nd=!!pl.dead;if(nd&&r.dead===false){const k=Array.isArray(pl.kb)?pl.kb:null,n=String(pl.nm||'ผู้เล่น').slice(0,16);if(k&&k[1]===me){S.pk=(S.pk||0)+1;msg('คุณล้ม '+n+' ได้แล้ว! (ล้มผู้เล่นไป '+S.pk+' ครั้ง)','good')}else msg(k?String(k[0]).slice(0,16)+' ล้ม '+n+' ได้แล้ว':n+' ล้มลงแล้ว','bad')}}r.dead=!!pl.dead;r.fn=!!pl.fn;r.aimL=+pl.al||0;r._a=pl.a?{t:0,d:1,chop:pl.a===2}:null;r.wk=WEP[pl.wk]?pl.wk:'fists';r.bag=BAGS[pl.bg]?pl.bg:'';
    r.nm=String(pl.nm||'ผู้เล่น').slice(0,16);r.rl=Array.isArray(pl.rl)?{t:+pl.rl[0]||0,d:+pl.rl[1]||1}:null;if(pl.ht)r.hit=.15;r.pn=Array.isArray(pl.pn)&&pl.pn.length===2&&pl.pn.every(Number.isFinite)?pl.pn:null;if(Array.isArray(pl.ct))for(const e of pl.ct.slice(0,3))if(Array.isArray(e)&&Number.isFinite(e[0])&&e[0]>(r.cn||0)&&typeof e[1]==='string'){r.cn=e[0];const t=e[1].slice(0,80);r.say=[t,performance.now()+6000];chatAdd(r.nm,t)}r.t=now()}
   for(const[k,r]of prox){if(!seen.has(k)){prox.delete(k);if(host||k!==hp)msg(r.nm+' ออกจากเกมแล้ว')}}
   for(const r of prox.values()){const dx=r.tx-r.x,dy=r.ty-r.y;if(Math.hypot(dx,dy)>T*4){r.x=r.tx;r.y=r.ty}else{const k=Math.min(1,dt*12);r.x+=dx*k;r.y+=dy*k}if(r.mv)r.walk+=dt;r.hit=Math.max(0,(r.hit||0)-dt)}
   rpa=[...prox.values()];
   if(!host){if(seen.has(hp))hostGone=0;else if((hostGone+=dt)>6)hostLeft()}}
- function plState(){const p=S.p;myCh=myCh.filter(e=>now()-e[2]<6);return{pn:S.pin||0,ct:myCh.length?myCh.map(e=>[e[0],e[1]]):0,x:Math.round(p.x),y:Math.round(p.y),f:+(p.f||0).toFixed(2),mv:p.mv?1:0,y3:+(p.y3||0).toFixed(2),air:p.air?1:0,jp:p.jump?1:0,cr:p.crouch?1:0,lt:S.light==='flashlight'?1:S.light==='torch'?2:0,an:p.an|0,gs:p.gs|0,tw:+(p.tw||.3).toFixed(2),jn:p.jn|0,sw:p.sw>0?1:0,fn:FIN&&FIN.kl?1:0,
+ function plState(){const p=S.p;myCh=myCh.filter(e=>now()-e[2]<6);return{pn:S.pin||0,ct:myCh.length?myCh.map(e=>[e[0],e[1]]):0,x:Math.round(p.x),y:Math.round(p.y),f:+(p.f||0).toFixed(2),mv:p.mv?1:0,y3:+(p.y3||0).toFixed(2),air:p.air?1:0,jp:p.jump?p.jump.jk||1:0,cr:p.crouch?1:0,lt:S.light==='flashlight'?1:S.light==='torch'?2:0,an:p.an|0,gs:p.gs|0,tw:+(p.tw||.3).toFixed(2),jn:p.jn|0,sw:p.sw>0?1:0,fn:FIN&&FIN.kl?1:0,
   hp:Math.max(0,Math.round(p.hp)),inf:p.inf?1:0,dead:p.dead||S.over?1:0,kb:p.dead&&p.cause==='player'&&p.kby?p.kby:0,pr:prot>now()?1:0,al:+(p.aimL||0).toFixed(2),a:p._a?(p._a.chop?2:1):0,wk:S.eq>=0&&S.weps[S.eq]?S.weps[S.eq].k:'fists',bg:S.bag||'',lv:p.lv||0,lk:p.look?gearLook(p.look):null,nm:(S.name||'ผู้รอดชีวิต').slice(0,16),ht:p.hit>0?1:0,bf:on&&!host?bfOut():0,rl:p.rl?[+p.rl.t.toFixed(2),p.rl.d]:0}}
  function pub(){if(!room)return;
   if(!on){if(pubbed){pubbed=false;room.presence({co:null,pl:null}).catch(()=>{})}return}

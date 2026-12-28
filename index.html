@@ -242,7 +242,7 @@ html.rz,html.rz body{position:fixed;inset:0;overflow:hidden}html.rz #stage{posit
       <div class="eq" id="invEq"></div>
       <div class="ft" id="invF"></div>
       <div class="bgw" id="invG"><div><div class="bg" id="inv"></div><div class="bgo" id="invO"></div></div><div class="det" id="invAct"></div></div>
-      <p class="note">ลากของเพื่อย้ายช่อง<span class="pc"> กด R ระหว่างลากเพื่อหมุน</span><span class="mo"> แตะของแล้วกด "หมุน" เพื่อหมุน</span> · ของชนิดเดียวกันลากมาทับกันเพื่อรวมกอง</p>
+      <p class="note">ลากของเพื่อย้ายช่อง<span class="pc"> · หมุนของ: คลิกขวาที่ของ หรือกด R (ระหว่างลากก็ได้)</span><span class="mo"> · หมุนของ: แตะที่ของ 2 ครั้ง หรือใช้อีกนิ้วแตะจอระหว่างลาก</span> · ของชนิดเดียวกันลากมาทับกันเพื่อรวมกอง</p>
       <div class="row"><button id="bOpenSt">เปิดลังเก็บของ</button></div>
       <p class="note pc">ปุ่มลัด: F กิน · Q ดื่มน้ำ · H พันแผล · G ใช้ยา · V กาแฟ · R รีโหลด · N ให้ของคนใกล้ๆ · Tab สลับอาวุธ · 1-4 ใช้ช่องลัด · 0 มือเปล่า</p>
     </section>
@@ -865,7 +865,10 @@ function gTurn(){if(gDrag){gDrag.r^=1;[gDrag.ox,gDrag.oy]=[gDrag.oy,gDrag.ox];gM
  const p=o.p,q=gSz(o.k,p.r);if(q[0]===q[1]){msg('ชิ้นนี้หมุนแล้วเหมือนเดิม');return}const r=p.r?0:1;gSelP=p;
  if(p.x<0){p.r=r;renderUI(true);return}
  for(let d=0;d<Math.max(...q);d++)for(const[a,b]of[[0,-d],[-d,0],[-d,-d],[0,d],[d,0]])if(gFit(o.k,p.x+a,p.y+b,r,p)){p.x+=a;p.y+=b;p.r=r;renderUI(true);return}
- msg('ไม่มีที่พอให้หมุนตรงนี้ ลากไปที่ว่างก่อน','bad')}
+ {let b=null,bd=1e9;for(let y=0;y<gRows();y++)for(let x=0;x<GCOL;x++){const d=Math.hypot(x-p.x,y-p.y);if(d<bd&&gFit(o.k,x,y,r,p)){bd=d;b=[x,y]}}
+  if(b){[p.x,p.y]=b;p.r=r;msg('ตรงเดิมไม่พอ ย้ายไปช่องว่างใกล้สุดให้');renderUI(true);return}}
+ msg('กระเป๋าไม่มีที่พอให้หมุน ย้ายหรือทิ้งของก่อน','bad')}
+const gCanR=k=>{const q=gSz(k,0);return q[0]!==q[1]},gRotBt=k=>gCanR(k)?'<button data-a="rot">หมุน'+KT(' (R)','')+'</button>':'';
 function gHtml(o,idx){const p=o.p,k=o.k,[w,h]=gSz(k,p.r),b=GSZ[k]||[],q=gSz(k,0),sz=o.w?q[0]*(WEP[k].gun?.97:.71):b[3]||Math.min(q[0],q[1])*.92,an=(b[2]||0)-(p.r&&q[0]!==q[1]?90:0),id=o.w?'W'+o.i:k,sel=gSelP?gSelP===p:invSel===id,d=o.w&&WEP[k];
  return`<div class="gp${o.w?' w':''}${o.w&&S.eq===o.i?' on':''}${sel?' sel':''}" data-i="${idx}" data-s="${id}" title="${o.w?d.n:NAMES[k]}" style="${p.x<0?'':`left:calc(var(--c)*${p.x});top:calc(var(--c)*${p.y});`}width:calc(var(--c)*${w});height:calc(var(--c)*${h})">${icon(k).replace('<svg ',`<svg style="width:calc(var(--c)*${sz});height:calc(var(--c)*${sz});transform:translate(-50%,-50%) rotate(${an}deg)" `)}${o.w?(o.w.d<=0?'<em style="color:#ff8a7a">พัง</em>':d.gun?`<em>${o.w.m||0}/${d.mag}</em>`:'')+`<span class="du"><i style="width:${Math.round(o.w.d/d.dur*100)}%"></i></span>`:(p.n>1?`<b>${p.n}</b>`:'')+frBar(k)}</div>`}
 function gDraw(){if(gDrag)return;const A=gAll();if(gSelP&&!A.some(o=>o.p===gSelP))gSelP=null;$('inv').style.setProperty('--r',gRows());
@@ -890,13 +893,19 @@ function gDrop(){const D=gDrag,o=D.o,p=o.p,q=gCell(),t=gAll().some(e=>e.p===p)?g
   else if(t.t===2){const n=Math.min(p.n,gStk(o.k)-t.q.p.n);t.q.p.n+=n;p.n-=n}
   else{const a={x:p.x,y:p.y,r:p.r},b=t.q.p,z={x:b.x,y:b.y,r:b.r};b.x=-1;if(gFit(o.k,q.x,q.y,D.r,p)){p.x=q.x;p.y=q.y;p.r=D.r;if(gFit(t.q.k,a.x,a.y,z.r,b)){b.x=a.x;b.y=a.y}else if(!gPut(t.q.k,b)){Object.assign(b,z);Object.assign(p,a);msg('ไม่มีที่ให้สลับ','bad')}}else Object.assign(b,z)}}
  sig={};renderUI(true)}
-function gInit(){const B=$('invG');
- B.addEventListener('pointerdown',e=>{const el=e.target.closest('.gp');if(!el||gDrag||e.button>0)return;const o=gAll()[+el.dataset.i];if(!o||(o.w?'W'+o.i:o.k)!==el.dataset.s)return;e.preventDefault();
+let gTap={};
+function gInit(){const B=$('invG');B.addEventListener('contextmenu',e=>e.preventDefault());
+ $('invAct').addEventListener('click',e=>{if(e.target.closest('button[data-a="rot"]')){e.stopImmediatePropagation();gTurn()}},true);
+ /* ระหว่างลาก: นิ้วที่สองแตะ คลิกขวา หรือล้อเมาส์ = หมุน */
+ addEventListener('pointerdown',e=>{if(gDrag&&gDrag.mv&&e.pointerId!==gDrag.id){e.preventDefault();e.stopImmediatePropagation();gTurn()}},true);
+ addEventListener('mousedown',e=>{if(gDrag&&gDrag.mv&&e.button===2)gTurn()},true);
+ let wt=0;addEventListener('wheel',e=>{if(!gDrag||!gDrag.mv)return;e.preventDefault();e.stopPropagation();const n=performance.now();if(n-wt>180){wt=n;gTurn()}},{passive:false,capture:true});
+ B.addEventListener('pointerdown',e=>{const el=e.target.closest('.gp');if(!el||gDrag||e.button>0&&e.button!==2)return;const o=gAll()[+el.dataset.i];if(!o||(o.w?'W'+o.i:o.k)!==el.dataset.s)return;e.preventDefault();if(e.button===2){gSelP=o.p;invSel=el.dataset.s;gTurn();renderUI(true);return}
   const b=el.getBoundingClientRect(),c=$('inv').getBoundingClientRect().width/GCOL;gDrag={o,src:el,id:e.pointerId,sx:e.clientX,sy:e.clientY,cx:e.clientX,cy:e.clientY,ox:(e.clientX-b.left)/c,oy:(e.clientY-b.top)/c,r:o.p.r||0,mv:0}});
  addEventListener('pointermove',e=>{const D=gDrag;if(!D||e.pointerId!==D.id)return;D.cx=e.clientX;D.cy=e.clientY;
   if(!D.mv){if(Math.hypot(D.cx-D.sx,D.cy-D.sy)<7)return;D.mv=1;D.el=D.src.cloneNode(true);D.el.classList.add('dr');$('stage').appendChild(D.el);D.gh=document.createElement('div');$('inv').appendChild(D.gh);D.src.style.opacity=.25}
   gMove()});
- addEventListener('pointerup',e=>{const D=gDrag;if(!D||e.pointerId!==D.id)return;if(D.mv)gDrop();else{gDrag=null;const id=D.o.w?'W'+D.o.i:D.o.k;if(gSelP===D.o.p){gSelP=null;invSel=null}else{gSelP=D.o.p;invSel=id}renderUI(true)}});
+ addEventListener('pointerup',e=>{const D=gDrag;if(!D||e.pointerId!==D.id)return;if(D.mv)gDrop();else{gDrag=null;const id=D.o.w?'W'+D.o.i:D.o.k,tn=performance.now();if(gTap.p===D.o.p&&tn-gTap.t<350){gTap={};gSelP=D.o.p;invSel=id;gTurn();renderUI(true);return}gTap={p:D.o.p,t:tn};if(gSelP===D.o.p){gSelP=null;invSel=null}else{gSelP=D.o.p;invSel=id}renderUI(true)}});
  addEventListener('pointercancel',e=>{if(gDrag&&e.pointerId===gDrag.id)gStop()});
  $('invF').addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(!b)return;if(b.dataset.b==='sort')gSort();else return gTurn();renderUI(true)})}
 function gStop(){const D=gDrag;if(!D)return;gDrag=null;if(D.el)D.el.remove();if(D.gh)D.gh.remove();sig={}}
@@ -2404,7 +2413,7 @@ function setBagMesh(g,k){const u=g.userData;if(u.bagM){u.bagM.parent&&u.bagM.par
  {const q=bg.quaternion.clone(),k=bg.scale.x;bg.quaternion.identity();bg.scale.setScalar(1);bake(bg,7,false,5,uu);bg.quaternion.copy(q);bg.scale.setScalar(k)}bn.add(bg);u.bagM=bg}
 function setWeaponMesh(g,k){const hand=g.userData.aR||g.getObjectByName('mixamorigRightHand');if(!hand)return;if(g.userData.wm){g.userData.wm.parent&&g.userData.wm.parent.remove(g.userData.wm);g.userData.wm=null}if(!k||k==='fists')return;
  const wm=wepMesh(k);
- if(g.userData.aR){wm.position.y=-.5;wm.rotation.y=-Math.PI/2}else{const f=1/(TPL.human.s*(g.userData.h||1)*((TPL.human.B.RightHand||{}).s||1));wm.scale.setScalar(f);wm.position.set(0,.08*f,.02*f);if(WEP[k].rifle)wm.rotation.set(3.09,.18,-1.88);else if(k==='pistol'){wm.rotation.set(-2.93,-.02,-1.65);wm.scale.setScalar(f*.72)}else if(TPL.grip){const G2=TPL.grip;wm.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),G2.dir);wm.position.copy(G2.pos).addScaledVector(G2.dir,-.1*f)}else wm.rotation.set(Math.PI/2,0,0)}
+ if(g.userData.aR){wm.position.y=-.5;wm.rotation.y=-Math.PI/2}else{const f=1/(TPL.human.s*(g.userData.h||1)*((TPL.human.B.RightHand||{}).s||1));wm.scale.setScalar(f);wm.position.set(0,.08*f,.02*f);if(WEP[k].rifle)wm.rotation.set(3.09,.18,-1.88);else if(k==='pistol'){wm.rotation.set(-2.93,-.02,-1.65);wm.scale.setScalar(f*.72)}else if(TPL.grip){const G2=TPL.grip;wm.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),G2.dir);wm.position.copy(G2.pos).addScaledVector(G2.dir,-.1*f);wm.rotateZ(-2.8)}else wm.rotation.set(Math.PI/2,0,0)}
  hand.add(wm);g.userData.wm=wm}
 /* จังหวะในท่าโจมตี [เริ่มเหวี่ยง, อาวุธกระทบ] เป็นสัดส่วนของความยาวท่า วัดจากจุดที่มือเคลื่อนเร็วที่สุด */
 /* ท่ากระโดด [ตัวลอยจากพื้น, เท้าแตะพื้น] เป็นสัดส่วนของท่า วัดจากความสูงสะโพก */
@@ -2469,7 +2478,7 @@ function animChar(e,g,kind,dt,tm){
     else{const wk=P('walk'),rn=P('run');if(rn&&wk&&v>clipSpd(wk.getClip())*u.h*(u.cur===rn?1.25:1.45))state='run'}}}
   /* ท่าโจมตี: เล่นใหม่ทุกครั้งที่มีการฟันครั้งใหม่ (e.an เพิ่มขึ้น) และปรับความเร็วให้จังหวะกระทบในท่าตรงกับเวลาที่ดาเมจเกิด */
   if(state!=='death'&&(e.an||0)!==(u.an||0)){u.an=e.an||0;let key='attack';if(kind==='z'){if(Math.random()<.7)snd('zatt',{v:.5,x:e.x,y:e.y,r:12,rate:e.cr?1.25:1})}else if(!(kind==='p'&&ewp(e).gun)){const ow=e===S.p?{}:{x:e.x,y:e.y};snd('whoosh',{v:.3,dl:.04,...ow});if(e._a&&e._a.chop)snd('chop',{v:.5,dl:e.tw||.3,...ow})}
-   if(melee){const o=['w_attack','w_attack2','w_attack3'].filter(k=>A[k]);if(o.length)key=o[Math.floor(Math.random()*o.length)];if(e._a&&e._a.chop&&A.w_attack)key='w_attack';if(kind==='p'&&ewk(e)==='spear'&&A.w_stab)key='w_stab'}   /* หอก: ใช้ท่าแทง */
+   if(melee){const o=['w_attack','w_attack2','w_attack3'].filter(k=>A[k]&&!(k==='w_attack3'&&/^(axe|hatchet|machete|knife|crowbar)$/.test(kind==='p'?ewk(e):e.wk||'')));if(o.length)key=o[Math.floor(Math.random()*o.length)];if(e._a&&e._a.chop&&A.w_attack)key='w_attack';if(kind==='p'&&ewk(e)==='spear'&&A.w_stab)key='w_stab'}   /* หอก: ใช้ท่าแทง */
    const sa=A[key]||A.attack;
    if(sa){const c=sa.getClip(),im=kind==='z'?IMPACT.z:(IMPACT[key]||IMPACT.attack),tw=e.tw||.3;
     if(u.cur&&u.cur!==sa)u.cur.fadeOut(.08);sa.reset();sa.timeScale=cl((im[1]-im[0])*c.duration/tw,.4,4.5);sa.time=im[0]*c.duration;sa.setEffectiveWeight(1);sa.fadeIn(.08).play();u.cur=sa;u.lock=tw+.3}}
@@ -2515,7 +2524,7 @@ function animChar(e,g,kind,dt,tm){
      /* ทิศหอก = ทิศที่ตัวละครหัน (ทิศที่แทงโดนจริง) ส่วนมุมก้มเงยเอาจากแนวมือ */
      const ff=e.f||0,d=new THREE.Vector3(Math.cos(ff),cl(hl.y,-.35,.35),Math.sin(ff)).normalize().applyQuaternion(u.hR.getWorldQuaternion(new THREE.Quaternion()).invert());
      wm.quaternion.setFromUnitVectors(Z,d);wm.position.copy(G2.pos).addScaledVector(d,-.5*f);u.stabPose=1}}
-   else if(u.stabPose){u.stabPose=0;wm.quaternion.setFromUnitVectors(Z,G2.dir);wm.position.copy(G2.pos).addScaledVector(G2.dir,-.1*f)}}
+   else if(u.stabPose){u.stabPose=0;wm.quaternion.setFromUnitVectors(Z,G2.dir);wm.position.copy(G2.pos).addScaledVector(G2.dir,-.1*f);wm.rotateZ(-2.8)}}
   const fl=e.hit>0?.5:0;for(const m of u.mats)m.emissive&&m.emissive.setScalar(fl);return}
  const sp=kind==='z'?7:10,ph=(e.walk||0)*sp,sw=mv?Math.sin(ph)*.7:0;
  u.lL.rotation.z=sw;u.lR.rotation.z=-sw;
@@ -3024,8 +3033,8 @@ function renderUI(force){
      +`<button data-s="${cw2?'W'+S.eq:''}" class="${cw2&&invSel==='W'+S.eq?'on':''}">${icon(cw2?cw2.k:'fists')}<span><span class="eql">ในมือ</span><br>${cd?cd.n:'มือเปล่า'}<small>${cd?(cd.gun?'แม็ก '+(cw2.m||0)+'/'+cd.mag+' · สำรอง '+(S.inv[AK(cd)]||0):'ความทน '+cw2.d+'/'+cd.dur):'พลัง 12 · ระยะ 1.1 ช่อง'}</small></span></button>`,'ieq');
     gDraw();
     let dt='';const sl=invSel;
-    if(sl&&sl[0]==='W'){const i=+sl.slice(1),w=S.weps[i],d=WEP[w.k];dt=`${icon(w.k)}<h4>${d.n}${S.eq===i?' <small>ถืออยู่</small>':''}</h4><p>${DESC[w.k]||''}</p><p class="m">พลัง ${d.d} · ระยะ ${d.r} ช่อง · ความทน ${w.d}/${d.dur}${d.gun?' · แม็ก '+(w.m||0)+'/'+d.mag:''} · ${WW[w.k]||1} กก.</p>${salTxt(w.k,w)}<div class="bt"><button data-a="eq">${S.eq===i?'เก็บอาวุธ (มือเปล่า)':'ถืออาวุธนี้'}</button>${d.gun?'<button data-a="rl">รีโหลด'+'</button>':''}${hotBt(0,1,n=>w.h===n)}${salBt(w.k,w,'data-a="sal"')}<button data-a="dw" class="dr">ทิ้ง</button></div>`}
-    else if(sl){const k=sl,n=S.inv[k];dt=`${icon(k)}<h4>${NAMES[k]} <small>×${n}</small></h4><p>${DESC[k]||''}</p><p class="m">ชิ้นละ ${WT[k]??.2} กก. · รวม ${((WT[k]??.2)*n).toFixed(1)} กก.${FOOD[k]?' · อิ่ม +'+FOOD[k]:''}${frTxt('i',k)}</p>${salTxt(k)}<div class="bt">${USABLE(k)?`<button data-a="use">${GEAR[k]?'สวม':BAGS[k]?'สะพายใบนี้':k==='rice'?'หุงที่กองไฟ':FOOD[k]?'กิน':k==='rot'?'กิน (ท้องเสียแน่)':k==='dirty'?'ดื่ม (เสี่ยงท้องเสีย)':k==='water'||k==='coffee'||k==='energy'?'ดื่ม':k==='flashlight'?(S.light==='flashlight'?'ปิดไฟฉาย':'เปิดไฟฉาย'):k==='torch'?(S.light==='torch'?'ดับคบเพลิง':'จุดคบเพลิง'):'ใช้'}</button>`:''}${HOTOK(k)?hotBt(2,3,n=>!!S.hot&&S.hot[n-2]===k):''}${/^s[A-Z]/.test(k)?'<button data-a="seed">ปลูกเมล็ดนี้ก่อน</button>':''}${salBt(k,null,'data-a="sal"')}<button data-a="d1" class="dr">ทิ้ง 1</button>${n>2?`<button data-a="dh" class="dr">ทิ้งครึ่ง (${Math.ceil(n/2)})</button>`:''}${n>1?`<button data-a="da" class="dr">ทิ้งทั้งหมด</button>`:''}</div>`}
+    if(sl&&sl[0]==='W'){const i=+sl.slice(1),w=S.weps[i],d=WEP[w.k];dt=`${icon(w.k)}<h4>${d.n}${S.eq===i?' <small>ถืออยู่</small>':''}</h4><p>${DESC[w.k]||''}</p><p class="m">พลัง ${d.d} · ระยะ ${d.r} ช่อง · ความทน ${w.d}/${d.dur}${d.gun?' · แม็ก '+(w.m||0)+'/'+d.mag:''} · ${WW[w.k]||1} กก.</p>${salTxt(w.k,w)}<div class="bt"><button data-a="eq">${S.eq===i?'เก็บอาวุธ (มือเปล่า)':'ถืออาวุธนี้'}</button>${d.gun?'<button data-a="rl">รีโหลด'+'</button>':''}${gRotBt(w.k)}${hotBt(0,1,n=>w.h===n)}${salBt(w.k,w,'data-a="sal"')}<button data-a="dw" class="dr">ทิ้ง</button></div>`}
+    else if(sl){const k=sl,n=S.inv[k];dt=`${icon(k)}<h4>${NAMES[k]} <small>×${n}</small></h4><p>${DESC[k]||''}</p><p class="m">ชิ้นละ ${WT[k]??.2} กก. · รวม ${((WT[k]??.2)*n).toFixed(1)} กก.${FOOD[k]?' · อิ่ม +'+FOOD[k]:''}${frTxt('i',k)}</p>${salTxt(k)}<div class="bt">${USABLE(k)?`<button data-a="use">${GEAR[k]?'สวม':BAGS[k]?'สะพายใบนี้':k==='rice'?'หุงที่กองไฟ':FOOD[k]?'กิน':k==='rot'?'กิน (ท้องเสียแน่)':k==='dirty'?'ดื่ม (เสี่ยงท้องเสีย)':k==='water'||k==='coffee'||k==='energy'?'ดื่ม':k==='flashlight'?(S.light==='flashlight'?'ปิดไฟฉาย':'เปิดไฟฉาย'):k==='torch'?(S.light==='torch'?'ดับคบเพลิง':'จุดคบเพลิง'):'ใช้'}</button>`:''}${gRotBt(k)}${HOTOK(k)?hotBt(2,3,n=>!!S.hot&&S.hot[n-2]===k):''}${/^s[A-Z]/.test(k)?'<button data-a="seed">ปลูกเมล็ดนี้ก่อน</button>':''}${salBt(k,null,'data-a="sal"')}<button data-a="d1" class="dr">ทิ้ง 1</button>${n>2?`<button data-a="dh" class="dr">ทิ้งครึ่ง (${Math.ceil(n/2)})</button>`:''}${n>1?`<button data-a="da" class="dr">ทิ้งทั้งหมด</button>`:''}</div>`}
     setH($('invAct'),dt,'ia')}
    if(panel==='gear')gearUI();if(panel==='give')gvUI();if(panel==='map')baseUI();if(panel==='loot')ltUI(cw,cp);if(panel==='fix')fixUI();if(panel==='cook')cookUI();if(panel==='gen')genUI();
    if(panel==='stash'){const wc=(w,i,a)=>`<button class="chip w" data-w="${i}">${icon(w.k)}${WEP[w.k].n}${WEP[w.k].gun?' '+(w.m||0)+'/'+WEP[w.k].mag:''}${a&&S.eq===i?' (ถืออยู่)':''}</button>`;

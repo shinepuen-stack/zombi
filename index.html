@@ -46,6 +46,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
 .gw{display:grid;grid-template-columns:1fr 170px 1fr;gap:8px;align-items:center}.gs{display:grid;gap:6px;align-content:center;min-width:0}
 .gs button{display:flex;gap:7px;align-items:center;text-align:start;padding:5px 6px;line-height:1.2;font-size:13px;min-height:52px;min-width:0}.gs button>span{min-width:0}.gs svg{width:36px;height:36px;flex:none;background:#0e150d;border-radius:7px;padding:3px}.gs .e svg{opacity:.28}.gs .e{color:var(--mute)}.gs .eql{font:500 11px Kanit,sans-serif;color:var(--gold)}.gs .on .eql{color:#fff}
 #gPv{height:280px;background:radial-gradient(ellipse at 50% 85%,#34482f,#0e150d 75%);border-radius:10px;overflow:hidden}#gPv canvas{width:170px;height:280px;display:block;cursor:grab;touch-action:none}
+.gq{grid-template-columns:repeat(4,1fr);margin-bottom:8px}.gq small{display:block;font:400 11px Sarabun,sans-serif;color:var(--mute)}@media (pointer:coarse){.wq .gw,.wq .gst,.wq #gNote{display:none}}.gq button.hd{outline:2px solid var(--gold)}@media (max-width:520px) and (pointer:fine){.gq{grid-template-columns:1fr 1fr}}
 .gst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.gst span{background:#0e150d;border-radius:7px;padding:4px 6px;font-size:12px;color:var(--mute);text-align:center}.gst b{display:block;font:600 16px Kanit,sans-serif;color:var(--gold)}
 @media (max-width:520px) and (pointer:fine){.gw{grid-template-columns:1fr 120px 1fr;gap:5px}#gPv{height:230px}#gPv canvas{width:140px;height:230px;margin-left:-10px}.gs button{flex-direction:column;gap:2px;text-align:center;font-size:12px;padding:4px 2px}.gs svg{width:28px;height:28px}}
 .eq svg{width:42px;height:42px;flex:none;background:#0e150d;border-radius:7px;padding:3px}
@@ -151,7 +152,7 @@ h3{font:500 14px Kanit,sans-serif;margin:10px 0 6px;color:var(--mute)}
 #touch .act button.dim{opacity:.5}
 #hot{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);display:flex;gap:6px;z-index:3;touch-action:none}
 #hot .tl{width:56px;height:56px;flex:none;background:rgba(20,31,19,.9);padding:8px}#hot .on{border:2px solid var(--gold);background:rgba(58,72,36,.95);padding:7px}#hot .e{background:rgba(14,21,13,.7)}#hot .gap{margin-inline-start:10px}#hot .no svg{opacity:.3}
-#hot kbd{position:absolute;left:5px;top:1px;font:600 11px Kanit,sans-serif;color:var(--gold);text-shadow:0 1px 2px #000;z-index:1}#hot small{font:500 12px Kanit,sans-serif;color:var(--mute)}
+#hot kbd{position:absolute;left:5px;top:1px;font:600 11px Kanit,sans-serif;color:var(--gold);text-shadow:0 1px 2px #000;z-index:1}#hot .q2{position:absolute;right:4px;top:1px;font:500 10px Kanit,sans-serif;color:var(--gold);text-shadow:0 1px 2px #000}#hot small{font:500 12px Kanit,sans-serif;color:var(--mute)}
 #stage #hint{bottom:120px}
 @media (max-width:640px) and (pointer:fine){#hot{bottom:92px}#touch{bottom:158px!important}#stage #hint{bottom:156px}}
 #rot{display:none}
@@ -249,10 +250,11 @@ html.rz,html.rz body{position:fixed;inset:0;overflow:hidden}html.rz #stage{posit
     <section class="win wide" data-p="gear" hidden>
       <button class="x" aria-label="ปิด">✕</button>
       <h2>สวมใส่</h2>
+      <div class="gs gq" id="gQ"></div>
       <div class="gw"><div class="gs" id="gL"></div><div id="gPv" aria-label="ภาพตัวละคร ลากเพื่อหมุน"></div><div class="gs" id="gR"></div></div>
       <div class="gst" id="gStat"></div>
       <div class="det" id="gDet"></div>
-      <h3>ชุดในกระเป๋า</h3>
+      <h3 id="gBagT">ชุดในกระเป๋า</h3>
       <div class="grid" id="gBag"></div>
       <p class="note" id="gNote"></p>
     </section>
@@ -346,7 +348,7 @@ html.rz,html.rz body{position:fixed;inset:0;overflow:hidden}html.rz #stage{posit
       <div class="vol"><label for="vS">เสียงในเกม</label><input type="range" id="vS" min="0" max="100" step="5"><span id="vSt"></span><label for="vM">เพลงและบรรยากาศ</label><input type="range" id="vM" min="0" max="100" step="5"><span id="vMt"></span></div>
       <div class="row"><button id="bMute">ปิดเสียงทั้งหมด</button></div>
       <h3>ปุ่มควบคุม</h3>
-      <div class="keys mo"><b>วงกลมซ้าย</b><span>ลากเพื่อเดิน</span><b>ใช้</b><span>สำรวจและทำทุกอย่าง เดินไปชิดตู้ รถ ต้นไม้ หรือคน ปุ่มจะเป็นสีทองและบอกว่าทำอะไรได้ เช่น ค้น เก็บ ตัด ปลูก นอน ชวน</span><b>ตี / ยิง</b><span>โจมตี ปืนยิงรัวให้กดค้าง</span><b>เล็ง</b><span>ถือปืนแล้วแตะเพื่อล็อกเป้า ยิงแม่นและแรงขึ้น แต่เดินช้า แตะอีกครั้งเพื่อเลิก</span><b>วิ่ง</b><span>กดค้างไว้ขณะเดิน (ใช้แรง)</span><b>โดด</b><span>หลบการตะปบ ชิดรั้ว รถ หรือหน้าต่างแล้วปุ่มจะเปลี่ยนเป็น ข้าม ขึ้น หรือ ปีน (ทุบกระจกเสียงดัง ซอมบี้ได้ยิน)</span><b>ย่อง</b><span>เดินช้าแต่ซอมบี้เห็นยาก เข้าข้างหลังตัวที่ยังไม่รู้ตัว ปุ่มจะเปลี่ยนเป็น ลอบฆ่า ฆ่าเงียบในทีเดียว</span><b>ไฟ</b><span>เปิดปิดไฟฉาย หรือจุดคบเพลิง</span><b>รีโหลด · อาวุธ</b><span>ใส่กระสุน · สลับอาวุธ</span><b>4 ช่องล่าง</b><span>แตะเพื่อถืออาวุธ หรือใช้อาหารและยา</span><b>แถบบน</b><span>กระเป๋า สวมใส่ คราฟต์ สร้าง ทีม แผนที่ เป้าหมาย เมนู</span></div><div class="keys pc"><b>WASD</b><span>เดิน (ตัวละครหันมองตามเมาส์)</span><b>Shift</b><span>วิ่ง</span><b>คลิก</b><span>โจมตี</span><b>คลิกขวาค้าง</b><span>เล็งปืน (แม่น แรง และไกลขึ้น แต่เดินช้า)</span><b>Space</b><span>กระโดด (ลอยตัวอยู่ ซอมบี้ตะปบไม่โดน)</span><b>Z</b><span>ย่อง (ซอมบี้เห็นยากขึ้น) เข้าข้างหลังแล้วกด E หรือคลิก เพื่อลอบฆ่า</span><b>L</b><span>เปิด/ปิดไฟฉาย หรือจุดคบเพลิง</span><b>K</b><span>หน้าสวมใส่ชุดและเกราะ</span><b>E</b><span>ใช้งาน ค้นของ โค่นต้นไม้ ปลูก นอน ชวนคน</span><b>R</b><span>รีโหลดปืน · หมุนของตอนกำลังวาง</span><b>1 · 2</b><span>ถืออาวุธช่องลัด (กดซ้ำเพื่อเก็บ)</span><b>3 · 4</b><span>ใช้อาหารหรือยาช่องลัด</span><b>Tab · 0</b><span>สลับอาวุธ · มือเปล่า</span><b>F · Q · H · G</b><span>กิน · ดื่ม · พันแผล · ใช้ยา</span><b>I · C · B · T · M · J</b><span>กระเป๋า · คราฟต์ · สร้าง · ทีม · แผนที่ · เป้าหมาย</span><b>X</b><span>รื้อสิ่งก่อสร้าง</span><b>ล้อเมาส์</b><span>ซูมกล้อง</span></div>
+      <div class="keys mo"><b>วงกลมซ้าย</b><span>ลากเพื่อเดิน</span><b>ใช้</b><span>สำรวจและทำทุกอย่าง เดินไปชิดตู้ รถ ต้นไม้ หรือคน ปุ่มจะเป็นสีทองและบอกว่าทำอะไรได้ เช่น ค้น เก็บ ตัด ปลูก นอน ชวน</span><b>ตี / ยิง</b><span>โจมตี ปืนยิงรัวให้กดค้าง</span><b>เล็ง</b><span>ถือปืนแล้วแตะเพื่อล็อกเป้า ยิงแม่นและแรงขึ้น แต่เดินช้า แตะอีกครั้งเพื่อเลิก</span><b>วิ่ง</b><span>กดค้างไว้ขณะเดิน (ใช้แรง)</span><b>โดด</b><span>หลบการตะปบ ชิดรั้ว รถ หรือหน้าต่างแล้วปุ่มจะเปลี่ยนเป็น ข้าม ขึ้น หรือ ปีน (ทุบกระจกเสียงดัง ซอมบี้ได้ยิน)</span><b>ย่อง</b><span>เดินช้าแต่ซอมบี้เห็นยาก เข้าข้างหลังตัวที่ยังไม่รู้ตัว ปุ่มจะเปลี่ยนเป็น ลอบฆ่า ฆ่าเงียบในทีเดียว</span><b>ไฟ</b><span>เปิดปิดไฟฉาย หรือจุดคบเพลิง</span><b>รีโหลด · อาวุธ</b><span>ใส่กระสุน · สลับอาวุธ</span><b>4 ช่องล่าง</b><span>ปืน มีลี่ (แตะซ้ำเพื่อสลับหลัก/รอง แล้วเก็บ) อาหาร และยา</span><b>แถบบน</b><span>กระเป๋า สวมใส่ คราฟต์ สร้าง ทีม แผนที่ เป้าหมาย เมนู</span></div><div class="keys pc"><b>WASD</b><span>เดิน (ตัวละครหันมองตามเมาส์)</span><b>Shift</b><span>วิ่ง</span><b>คลิก</b><span>โจมตี</span><b>คลิกขวาค้าง</b><span>เล็งปืน (แม่น แรง และไกลขึ้น แต่เดินช้า)</span><b>Space</b><span>กระโดด (ลอยตัวอยู่ ซอมบี้ตะปบไม่โดน)</span><b>Z</b><span>ย่อง (ซอมบี้เห็นยากขึ้น) เข้าข้างหลังแล้วกด E หรือคลิก เพื่อลอบฆ่า</span><b>L</b><span>เปิด/ปิดไฟฉาย หรือจุดคบเพลิง</span><b>K</b><span>หน้าสวมใส่ชุด เกราะ และช่องอาวุธ</span><b>E</b><span>ใช้งาน ค้นของ โค่นต้นไม้ ปลูก นอน ชวนคน</span><b>R</b><span>รีโหลดปืน · หมุนของตอนกำลังวาง</span><b>1 · 2</b><span>1 ปืน 2 มีลี่ (กดซ้ำ: สลับหลัก รอง แล้วเก็บ)</span><b>3 · 4</b><span>ใช้อาหารหรือยาช่องลัด</span><b>Tab · 0</b><span>สลับอาวุธ · มือเปล่า</span><b>F · Q · H · G</b><span>กิน · ดื่ม · พันแผล · ใช้ยา</span><b>I · C · B · T · M · J</b><span>กระเป๋า · คราฟต์ · สร้าง · ทีม · แผนที่ · เป้าหมาย</span><b>X</b><span>รื้อสิ่งก่อสร้าง</span><b>ล้อเมาส์</b><span>ซูมกล้อง</span></div>
     </section>
     <div id="zz"></div>
     <div id="ovl" hidden></div>
@@ -473,7 +475,29 @@ Object.assign(QTY,{bSchool:[1,1],bDuffel:[1,1],bHike:[1,1],bArmy:[1,1],bFrame:[1
 Object.assign(NAMES,{dirty:'น้ำดิบ',rot:'อาหารเน่า',fuel:'แกลลอนน้ำมัน',stom:'ยาแก้ท้องเสีย',dRice:'ข้าวสวย',dCorn:'ข้าวโพดปิ้ง',dNood:'บะหมี่ต้ม',dSoup:'แกงจืดผัก',dFry:'ข้าวผัดปลากระป๋อง',dStew:'สตูว์รวมมิตร'});
 Object.assign(WT,{dirty:.5,rot:.2,fuel:3,stom:.05,dRice:.35,dCorn:.3,dNood:.4,dSoup:.45,dFry:.45,dStew:.45});
 Object.assign(QTY,{fuel:[1,1],stom:[1,2]});
-LT.car.push(['fuel',1]);LT.tools.push(['fuel',.7]);LT.crate.push(['fuel',.5]);LT.med.push(['stom',2.2]);LT.cabinet.push(['stom',.5]);LT.shelf.push(['stom',.4]);
+LT.car.push(['fuel',1]);
+/* ---------- ชนิดรถ: คำนวณจากตำแหน่งและอาคารใกล้ๆ จึงเหมือนกันทุกเครื่องและใช้กับเซฟเดิมได้ ---------- */
+const CARN={sedan:'รถเก๋ง',hatch:'รถเล็ก',suv:'รถเอสยูวี',pickup:'รถกระบะ',van:'รถตู้',truck:'รถบรรทุก',taxi:'แท็กซี่',tuktuk:'ตุ๊กตุ๊ก',police:'รถตำรวจ',ambu:'รถพยาบาล',burnt:'ซากรถไฟไหม้'};
+const CARW=[['sedan',22],['hatch',15],['suv',13],['pickup',17],['van',10],['taxi',8],['tuktuk',7],['truck',4],['burnt',7],['police',1.5],['ambu',1.5]];
+let cvB=null,cvM=new Map();
+function carV(i){const o=S.obj[i];if(o&&o.v&&CARN[o.v])return o.v;if(cvB!==S.blds){cvB=S.blds;cvM=new Map()}let v=cvM.get(i);if(v)return v;
+ const x=i%W,y=(i/W)|0;let h=hash(x+7,y+3);h=Math.imul(h^(h>>>13),0x5bd1e995)>>>0;h=(h^(h>>>15))>>>0;const q=h%1000/10,q2=(h>>>10)%100;let nb='',bd=8;
+ for(const b of S.blds||[]){if(b.y>=WY)continue;const d=Math.max(b.x-x,x-b.x-b.w+1,b.y-y,y-b.y-b.h+1,0);if(d<bd){bd=d;nb=b.t}}
+ if(bd===0)v=['sedan','hatch','pickup','suv'][h%4];
+ else if((nb==='police'||nb==='army')&&q2<55)v='police';
+ else if((nb==='hospital'||nb==='clinic')&&q2<55)v='ambu';
+ else if(/^(warehouse|factory|hardware|mall|super)$/.test(nb)&&q2<45)v=['truck','van','pickup'][h%3];
+ else{let t=CARW.reduce((a,c)=>a+c[1],0)*q/100;v='sedan';for(const[k,w]of CARW)if((t-=w)<0){v=k;break}}
+ cvM.set(i,v);return v}
+const bxN=(o,i)=>o.k==='car'?CARN[carV(i)]:BOXN[o.k];
+Object.assign(LT,{car_pickup:[['wood',3],['nail',2.5],['scrap',2.5],['fuel',1.4],['crowbar',.6],['axe',.35],['sTomato',.6],['sCorn',.6],['bDuffel',.25]],
+ car_van:[['noodles',1.5],['water',2],['chips',1.5],['can',1.2],['bDuffel',.6],['bHike',.3],['scrap',1.5],['fuel',.9],['flashlight',.3]],
+ car_truck:[['can',3],['water',3],['noodles',2.5],['rice',2],['wood',2],['fuel',1.4],['coffee',1],['bFrame',.12]],
+ car_police:[['ammo',3],['shell',1.4],['baton',1.2],['pistol',.5],['shotgun',.22],['smg',.8],['bandage',1],['flashlight',.8]],
+ car_ambu:[['bandage',4],['pain',3],['anti',1.6],['stom',1.8],['water',1]],
+ car_taxi:[['water',2],['coffee',1.5],['energy',1],['chips',1.2],['pain',.5],['scrap',1.5],['fuel',1]],
+ car_tuktuk:[['water',2],['mango',1.5],['chips',1.5],['energy',.9],['scrap',2],['fuel',.8]],
+ car_burnt:[['scrap',6],['nail',2]]});LT.tools.push(['fuel',.7]);LT.crate.push(['fuel',.5]);LT.med.push(['stom',2.2]);LT.cabinet.push(['stom',.5]);LT.shelf.push(['stom',.4]);
 /* อายุของสด (ชั่วโมงในเกม) ของที่ไม่อยู่ในตารางนี้ไม่เน่า */
 const LIFE={mango:72,tomato:72,carrot:120,corn:96,cabbage:120,dRice:36,dCorn:48,dNood:24,dSoup:36,dFry:36,dStew:48};
 /* w = น้ำ (ใช้น้ำดิบก่อน เพราะต้มสุกอยู่แล้ว) */
@@ -603,13 +627,18 @@ let gSel=null,gv=null;   /* gSel: ชื่อช่อง หรือรหั
 function gearUI(){const g=gr();if(gSel&&GEAR[gSel]&&!(S.inv[gSel]>0))gSel=null;
  const sl=([s,n])=>{const k=g[s];return`<button data-s="${s}" class="${gSel===s?'on':''}${k?'':' e'}">${icon(k||{head:'gCap',face:'gMask',torso:'gHood',vest:'gVest',hands:'gGlove',legs:'gJeans',feet:'gSneak'}[s])}<span><span class="eql">${n}</span><br>${k?NAMES[k]:'ว่าง'}</span></button>`};
  setH($('gL'),GSLOT.slice(0,4).map(sl).join(''),'gl');setH($('gR'),GSLOT.slice(4).map(sl).join('')+`<button data-s="bag" class="${S.bag?'':'e'}">${icon(S.bag||'_')}<span><span class="eql">หลัง</span><br>${S.bag?BAGS[S.bag].n:'ว่าง'}</span></button>`,'gr');
- setH($('gStat'),[['ป้องกัน',gSum('def')+'%'],['กันติดเชื้อ',gSum('inf')+'%'],['แบกได้',capW()+' กก.'],['ความเร็ว','+'+gSum('spd')+'%']].map(([a,b])=>`<span>${a}<b>${b}</b></span>`).join(''),'gst');
+  const qa=qSync(),qs=/^q[0-3]$/.test(gSel||'')?+gSel[1]:-1;$('gQ').parentElement.classList.toggle('wq',qs>=0);
+  setH($('gQ'),QN.map((n,q)=>{const i=qa[q],w=S.weps[i],d=w&&WEP[w.k];return`<button data-s="q${q}" class="${qs===q?'on':''}${w?S.eq===i?' hd':'':' e'}">${icon(w?w.k:['rifle','pistol','axe','knife'][q])}<span><span class="eql">${n}</span><br>${d?d.n:'ว่าง'}${w?`<small>${w.d<=0?'พัง':d.gun?'แม็ก '+(w.m||0)+'/'+d.mag:'ความทน '+Math.round(w.d/d.dur*100)+'%'}</small>`:''}</span></button>`}).join(''),'gq');
+  setH($('gStat'),[['ป้องกัน',gSum('def')+'%'],['กันติดเชื้อ',gSum('inf')+'%'],['แบกได้',capW()+' กก.'],['ความเร็ว','+'+gSum('spd')+'%']].map(([a,b])=>`<span>${a}<b>${b}</b></span>`).join(''),'gst');
  let d='';const fs=GSLOT.find(s=>s[0]===gSel);if(salC!==gSel)salC=null;
  if(fs){const k=g[gSel];d=k?`${icon(k)}<h4>${NAMES[k]} <small>สวมอยู่</small></h4><p>${gTxt(GEAR[k])}</p><p class="m">${WT[k]} กก. (ตอนสวมไม่นับน้ำหนัก)</p><div class="bt"><button data-a="off">ถอด</button></div>`:''}
- else if(gSel){const k=gSel,o=g[GEAR[k].s];d=`${icon(k)}<h4>${NAMES[k]} <small>${GSLOT.find(s=>s[0]===GEAR[k].s)[1]}</small></h4><p>${gTxt(GEAR[k])}</p><p class="m">${o?'แทน '+NAMES[o]+' ('+gTxt(GEAR[o])+')':'ช่องนี้ยังว่าง'}</p>${salTxt(k)}<div class="bt"><button data-a="on" class="on">สวม</button>${salBt(k,null,'data-a="sal"')}<button data-a="dr" class="dr">ทิ้ง</button></div>`}
+  else if(qs>=0){const i=qa[qs],w=S.weps[i],c=w&&WEP[w.k];d=w?`${icon(w.k)}<h4>${c.n} <small>${QN[qs]}</small></h4><p class="m">พลัง ${c.d} · ระยะ ${c.r} ช่อง · ความทน ${w.d}/${c.dur}${c.gun?' · แม็ก '+(w.m||0)+'/'+c.mag+' · สำรอง '+(S.inv[AK(c)]||0):''}</p><div class="bt"><button data-a="eq" class="on">${S.eq===i?'เก็บอาวุธ (มือเปล่า)':'ถืออาวุธนี้'}</button>${c.gun?'<button data-a="rl">รีโหลด</button>':''}<button data-a="qx">เอาออกจากช่อง</button></div>`:''}
+  else if(gSel){const k=gSel,o=g[GEAR[k].s];d=`${icon(k)}<h4>${NAMES[k]} <small>${GSLOT.find(s=>s[0]===GEAR[k].s)[1]}</small></h4><p>${gTxt(GEAR[k])}</p><p class="m">${o?'แทน '+NAMES[o]+' ('+gTxt(GEAR[o])+')':'ช่องนี้ยังว่าง'}</p>${salTxt(k)}<div class="bt"><button data-a="on" class="on">สวม</button>${salBt(k,null,'data-a="sal"')}<button data-a="dr" class="dr">ทิ้ง</button></div>`}
  setH($('gDet'),d,'gd');
  const ks=GK.filter(k=>S.inv[k]>0&&(!fs||GEAR[k].s===gSel));
- setH($('gBag'),ks.map(k=>`<button class="tl${gSel===k?' sel':''}" data-s="${k}" title="${NAMES[k]}" aria-label="${NAMES[k]}">${icon(k)}<b>${S.inv[k]}</b></button>`).join('')||`<p class="note" style="grid-column:1/-1">${fs?'ไม่มีชุดสำหรับช่องนี้ในกระเป๋า':'ยังไม่มีชุดในกระเป๋า'} · หาได้จากตู้ในบ้าน ล็อกเกอร์สถานีตำรวจ ชั้นเครื่องมือ ลังไม้ และซากรถ</p>`,'gb');
+  setH($('gBagT'),qs>=0?(qs<2?'ปืนที่มี':'อาวุธมีลี่ที่มี')+' · '+KT('คลิก','แตะ')+'เพื่อใส่ช่อง'+QN[qs]:'ชุดในกระเป๋า','gbt');
+  if(qs>=0)setH($('gBag'),S.weps.map((w,i)=>!!WEP[w.k].gun===qs<2?`<button class="tl${w.q===qs?' sel':''}" data-w="${i}" title="${WEP[w.k].n}" aria-label="${WEP[w.k].n}${w.q>=0?' อยู่ช่อง'+QN[w.q]:''}">${icon(w.k)}<b>${w.d<=0?'พัง':w.q>=0?(w.q%2?'รอง':'หลัก'):''}</b></button>`:'').join('')||`<p class="note" style="grid-column:1/-1">${qs<2?'ยังไม่มีปืน · หาได้จากป้อมตำรวจ ค่ายทหาร ตู้เซฟ และรถตำรวจ':'ยังไม่มีอาวุธมีลี่ · คราฟต์หอกหรือขวานได้ที่เมนูคราฟต์'}</p>`,'gb');
+  else setH($('gBag'),ks.map(k=>`<button class="tl${gSel===k?' sel':''}" data-s="${k}" title="${NAMES[k]}" aria-label="${NAMES[k]}">${icon(k)}<b>${S.inv[k]}</b></button>`).join('')||`<p class="note" style="grid-column:1/-1">${fs?'ไม่มีชุดสำหรับช่องนี้ในกระเป๋า':'ยังไม่มีชุดในกระเป๋า'} · หาได้จากตู้ในบ้าน ล็อกเกอร์สถานีตำรวจ ชั้นเครื่องมือ ลังไม้ และซากรถ</p>`,'gb');
  setH($('gNote'),(S.p.look||{}).body==='kachujin'?'ตัวละครแบบ Kachujin ใส่ชุดแล้วได้ค่าป้องกัน แต่จะไม่เห็นชุดบนตัว ถ้าอยากเห็นชุดให้เลือกแบบ "ปรับแต่งเอง"':'','gn')}
 /* ภาพตัวละครในหน้าสวมใส่: สร้างตอนเปิด ทิ้งตอนปิด */
 function tickGear(dt){const open=panel==='gear'&&started;
@@ -1156,7 +1185,7 @@ function giveLoot(out,x,y,who='คุณ',toB){const parts=[];let i=0;const st=t
 let ltI=-1;
 function openLoot(i){const o=S.obj[i];if(!o)return;if(o.t==='box')snd('cab',{v:.45});
  if(o.t==='box'){if(!(o.loot>0))return;
-  if(!o.sr){o.it=o.it||{};o.ws=o.ws||[];for(let n=o.loot;n-->0;)for(const[k,v]of Object.entries(rollLoot(o.k))){if(WEP[k])for(let q=0;q<v;q++){const w={k,d:WEP[k].dur};if(WEP[k].gun)w.m=R(0,WEP[k].mag);o.ws.push(w)}else o.it[k]=(o.it[k]||0)+v}
+  if(!o.sr){o.it=o.it||{};o.ws=o.ws||[];for(let n=o.loot;n-->0;)for(const[k,v]of Object.entries(rollLoot(o.k==='car'&&LT['car_'+carV(i)]?'car_'+carV(i):o.k))){if(WEP[k])for(let q=0;q<v;q++){const w={k,d:WEP[k].dur};if(WEP[k].gun)w.m=R(0,WEP[k].mag);o.ws.push(w)}else o.it[k]=(o.it[k]||0)+v}
    o.sr=1;o.loot=1;S.g.loot=1}}
  ltI=i;ltDone(o);if(S.obj[i]===o&&(o.t==='pile'||o.loot>0))setP('loot');else msg('ไม่เจออะไรเลย')}
 const ltObj=()=>{const o=ltI>=0?S.obj[ltI]:null;return o&&(o.t==='pile'||(o.t==='box'&&o.sr&&o.loot>0))?o:null};
@@ -1169,7 +1198,7 @@ function ltFr(o,k,n){if(!o.fr||!LIFE[k]||o.fr[k]==null)return;bSync('i');bPut(bB
 function ltAll(){const o=ltObj();if(!o||ltFar()||S.p.dead){setP(null);return}const it=o.it||{},ws=o.ws||[];o.it={};o.ws=[];for(const w of ws){S.weps.push(w);if(S.eq<0)S.eq=S.weps.length-1}
  if(Object.keys(it).length){for(const k in it)ltFr(o,k,it[k]);giveLoot(it,S.p.x,S.p.y)}if(ws.length)msg('เก็บ '+[...Object.keys(it).map(k=>NAMES[k]||k),...ws.map(w=>WEP[w.k].n)].join(', ')+' แล้ว','good');ltEnd(o)}
 function ltUI(cw,cp){const o=ltObj();if(!o||ltFar()){setP(null);return}
- setH($('ltT'),o.t==='pile'?'ของบนพื้น':'ของใน'+BOXN[o.k],'ltT');setH($('ltW'),'แบกอยู่ '+cw.toFixed(1)+' / '+cp+' กก.'+(cw>cp?' · หนักเกิน!':'')+' · ช่องว่าง '+(GCOL*gRows()-gUsed())+(gOv?' (ล้น!)':'')+' · ของที่ไม่เก็บจะอยู่ที่เดิม','ltW');
+ setH($('ltT'),o.t==='pile'?'ของบนพื้น':'ของใน'+bxN(o,ltI),'ltT');setH($('ltW'),'แบกอยู่ '+cw.toFixed(1)+' / '+cp+' กก.'+(cw>cp?' · หนักเกิน!':'')+' · ช่องว่าง '+(GCOL*gRows()-gUsed())+(gOv?' (ล้น!)':'')+' · ของที่ไม่เก็บจะอยู่ที่เดิม','ltW');
  setH($('ltL'),(o.ws||[]).map((w,j)=>{const d=WEP[w.k];return`<div class="lr">${icon(w.k)}<span>${d.n}<small>พลัง ${d.d} · ความทน ${w.d}/${d.dur}${d.gun?' · แม็ก '+(w.m||0)+'/'+d.mag:''} · ${WW[w.k]||1} กก.</small></span><button data-w="${j}">เก็บ</button></div>`}).join('')
   +Object.entries(o.it||{}).filter(e=>e[1]>0).map(([k,v])=>`<div class="lr">${icon(k)}<span>${NAMES[k]||k} ×${v}<small>รวม ${((WT[k]??.2)*v).toFixed(1)} กก.</small></span>${v>1?`<button data-k="${k}" data-n="1">เก็บ 1</button>`:''}<button data-k="${k}" data-n="${v}">${v>1?'เก็บหมด':'เก็บ'}</button></div>`).join(''),'ltL')}
 
@@ -1394,7 +1423,7 @@ function actFor(x,y){
    if(o.m)return{l:'ต้นมะม่วง (ผลกำลังออกใหม่)',no:1};
    if(!hasAxe())return{l:'ต้องมีขวานถึงจะโค่นต้นไม้ได้ · '+KT('กด C คราฟขวานทำมือ','คราฟขวานทำมือในหน้าคราฟต์'),no:1};
    {const good=S.weps.some(w=>w.k==='axe'&&!(w.d<=0));return{l:'โค่นต้นไม้',chop:1,face:Math.atan2((y+.5)*T-p.y,(x+.5)*T-p.x),d:good?1.6:2.4,f:()=>{if(S.obj[i]!==o)return;S.obj[i]=null;const n=good?4:3;add('wood',n);fxt((x+.5)*T,(y+.5)*T,'+'+n+' ไม้','#e6c25a');S.g.chop=1;p.rest=Math.max(0,p.rest-3)}}}
-  case 'box':return o.loot>0?{l:(o.sr?'ดูของที่เหลือใน':'ค้น')+BOXN[o.k],d:o.sr?.15:o.k==='car'?1.8:1.3,f:()=>openLoot(i)}:{l:BOXN[o.k]+' ว่างเปล่า',no:1,far:1};
+  case 'box':return o.loot>0?{l:(o.sr?'ดูของที่เหลือใน':'ค้น')+bxN(o,i),d:o.sr?.15:o.k==='car'?1.8:1.3,f:()=>openLoot(i)}:{l:bxN(o,i)+' ว่างเปล่า',no:1,far:1};
   case 'plot':
    if(o.c&&o.g>=CROPS[o.c].time)return{l:'เก็บเกี่ยว'+CROPS[o.c].n,d:1.2,f:()=>harvest(o,x,y,'คุณ')};
    if(!o.c){const nb=NB(),c=pickSeed(nb);return c?{l:'ปลูก'+CROPS[c].n,d:1,f:()=>plant(o,c,nb)}:{l:'ไม่มีเมล็ด หาได้จากบ้านและโรงนา',no:1}}
@@ -1458,16 +1487,21 @@ const USABLE=k=>!!(GEAR[k]||BAGS[k]||FOOD[k]||['water','dirty','rot','stom','ban
 /* ---------- แถบลัด 4 ช่อง ----------
    อาวุธ: ติดป้าย h บนตัวอาวุธ (0/1 = ช่อง, -1 = เอาออกจากแถบเอง) · ของกิน/ยา: S.hot[0..1] ถ้าไม่ได้ตั้งไว้เกมเลือกให้ */
 const HOTOK=k=>USABLE(k)&&!GEAR[k]&&!BAGS[k];
-function hotW(s){let i=S.weps.findIndex(w=>w.h===s);if(i<0){i=S.weps.findIndex(w=>w.h==null&&!(w.d<=0));if(i>=0)S.weps[i].h=s}return i}
+const QN=['ปืนหลัก','ปืนรอง','มีลี่หลัก','มีลี่รอง'];
+function qSync(){const at=[-1,-1,-1,-1],W=S.weps,g=w=>!!WEP[w.k].gun;W.forEach((w,i)=>{if(w.q>=0){if(at[w.q]>=0||g(w)!==w.q<2)delete w.q;else at[w.q]=i}});
+ for(const ps of[0,1])for(let q=0;q<4;q++){if(at[q]>=0)continue;let b=-1;W.forEach((w,i)=>{if(w.q!=null||w.d<=0||g(w)!==q<2)return;if(!ps&&q<2&&(w.k==='pistol')!==(q===1))return;if(b<0||WEP[w.k].d>WEP[W[b].k].d)b=i});if(b>=0){W[b].q=q;at[q]=b}}
+ return at}
+function setQ(i,q){const w=S.weps[i];if(!w||!!WEP[w.k].gun!==q<2)return;if(w.q===q){w.q=-1;msg('เอา'+WEP[w.k].n+'ออกจากช่อง'+QN[q]);return}const o=w.q>=0?w.q:-1;for(const x of S.weps)if(x!==w&&x.q===q)x.q=o;w.q=q;msg(WEP[w.k].n+' อยู่ช่อง'+QN[q]+'แล้ว','good')}
+const hotL=n=>{const a=qSync();return[a[n*2],a[n*2+1]].filter(i=>i>=0)};
+function hotW(n){const l=hotL(n);return l.includes(S.eq)?S.eq:l.length?(l.find(i=>!(S.weps[i].d<=0))??l[0]):-1}
 function hotK(s){const h=S.hot||(S.hot=[null,null]);if(h[s])return h[s];return(s?['bandage','pain','anti','stom']:[...EAT.filter(k=>k!=='rice'),'water']).find(k=>S.inv[k]>0&&h[1-s]!==k)||null}
-function hotSetW(i,s){const w=S.weps[i];if(!w)return;if(w.h===s){w.h=-1;return}const o=w.h;S.weps.forEach(x=>{if(x!==w&&x.h===s)x.h=o===0||o===1?o:-1});w.h=s;msg(WEP[w.k].n+' อยู่ช่องลัด '+(s+1)+' แล้ว','good')}
 function hotSetK(k,s){const h=S.hot||(S.hot=[null,null]);if(h[s]===k){h[s]=null;return}if(h[1-s]===k)h[1-s]=null;h[s]=k;msg(NAMES[k]+' อยู่ช่องลัด '+(s+3)+' แล้ว','good')}
 function hotUse(n){if(!started||S.over||paused||S.p.dead)return;
- if(n<2){const i=hotW(n);if(i<0){invCat='wep';setP('inv');msg('ช่องนี้ว่าง เลือกอาวุธในกระเป๋าแล้วกด "ช่องลัด '+(n+1)+'"');return}swapWep(S.eq===i?-1:i)}
+ if(n<2){const l=hotL(n);if(!l.length){gSel='q'+n*2;setP('gear');msg('ช่อง'+QN[n*2]+'ยังว่าง เลือกอาวุธจากรายการด้านล่าง');return}const ok=l.filter(i=>!(S.weps[i].d<=0)),j=ok.indexOf(S.eq);swapWep(!ok.length?l[0]:j<0?ok[0]:j<ok.length-1?ok[j+1]:-1)}
  else{const k=hotK(n-2);if(!k){invCat=n===2?'food':'med';setP('inv');msg('ช่องนี้ว่าง เลือกของในกระเป๋าแล้วกด "ช่องลัด '+(n+1)+'"');return}if(!(S.inv[k]>0)){msg(NAMES[k]+'หมดแล้ว','bad');return}useItem(k)}
  renderUI(true)}
 function hotUI(){let h='';
- for(let n=0;n<4;n++){if(n<2){const i=hotW(n),w=S.weps[i],d=w&&WEP[w.k];h+=`<button data-n="${n}" class="tl${w?S.eq===i?' on':'':' e'}" aria-label="ช่องลัด ${n+1} ${d?d.n:'ว่าง'}"><kbd>${n+1}</kbd>${w?icon(w.k)+(w.d<=0?'<b style="color:#ff8a7a">พัง</b>':d.gun?`<b>${w.m||0}</b>`:'')+`<span class="du"><i style="width:${Math.round(w.d/d.dur*100)}%"></i></span>`:'<small>อาวุธ</small>'}</button>`}
+ for(let n=0;n<4;n++){if(n<2){const i=hotW(n),w=S.weps[i],d=w&&WEP[w.k];h+=`<button data-n="${n}" class="tl${w?S.eq===i?' on':'':' e'}" aria-label="ช่องลัด ${n+1} ${d?d.n:'ว่าง'}"><kbd>${n+1}</kbd>${w?icon(w.k)+(w.d<=0?'<b style="color:#ff8a7a">พัง</b>':d.gun?`<b>${w.m||0}</b>`:'')+`<span class="du"><i style="width:${Math.round(w.d/d.dur*100)}%"></i></span>`:`<small>${n?'มีลี่':'ปืน'}</small>`}${hotL(n).length>1?`<i class="q2">${w.q%2?'รอง':'หลัก'}</i>`:''}</button>`}
   else{const k=hotK(n-2),c=k?S.inv[k]||0:0;h+=`<button data-n="${n}" class="tl${k?c?'':' no':' e'}${n===2?' gap':''}" aria-label="ช่องลัด ${n+1} ${k?NAMES[k]:'ว่าง'}"><kbd>${n+1}</kbd>${k?icon(k)+`<b>${c}</b>`:`<small>${n===2?'อาหาร':'ยา'}</small>`}</button>`}}
  setH($('hot'),h,'hot')}
 const hotBt=(a,b,on)=>`<button data-a="h${a}" class="${on(a)?'on':''}">ช่องลัด ${a+1}</button><button data-a="h${b}" class="${on(b)?'on':''}">ช่องลัด ${b+1}</button>`;
@@ -1493,8 +1527,9 @@ function crouch(){const p=S.p;if(!started||S.over||paused||p.dead||FIN)return;p.
 /* กระโดดข้ามของเตี้ย (รั้ว ม้านั่ง รถ ลัง ฟาง หิน): ต้องอยู่ชิดของ หันไปทางนั้น และอีกฝั่งต้องว่าง */
 /* ยืนบนของสูง (รถ ลัง โต๊ะ ฟาง): p.top = ช่องของที่เหยียบอยู่ เดินบนนั้นได้ ลงด้วย Space หรือเดินดันขอบค้างไว้ */
 const climbO=o=>vaultable(o)&&vaultH(o)>=.74;
-const topE=o=>o.t==='box'&&o.k==='car'?(o.r?[.4,.86]:[.86,.4]):[.36,.36];
-function topH(o,x,y,px,py){if(!(o.t==='box'&&o.k==='car'))return vaultH(o);const u=o.r?-(py/T-y-.5):px/T-x-.5;return Math.abs(u+.1)<.56?1.13:.74}
+const CTOP={sedan:[[-.6,.69],[.3,1.1],[9,.67]],hatch:[[.26,1.14],[9,.68]],suv:[[.34,1.25],[9,.75]],pickup:[[-.2,.53],[.38,1.22],[9,.75]],van:[[.56,1.36],[9,.74]],truck:[[.42,1.42],[9,1.2]],tuktuk:[[9,1.2]]};CTOP.taxi=CTOP.police=CTOP.sedan;CTOP.ambu=CTOP.van;CTOP.burnt=[[-.6,.63],[.3,1.04],[9,.61]];
+const topE=o=>{if(!(o.t==='box'&&o.k==='car'))return[.36,.36];const i=S.p.top?I(S.p.top.x,S.p.top.y):-1,l=i>=0&&S.obj[i]===o&&/tuktuk|hatch/.test(carV(i))?.66:.88;return o.r?[.36,l]:[l,.36]};
+function topH(o,x,y,px,py){if(!(o.t==='box'&&o.k==='car'))return vaultH(o);const u=o.r?-(py/T-y-.5):px/T-x-.5;for(const[a,h]of CTOP[carV(I(x,y))])if(u<a)return h;return .7}
 function topMove(dx,dy,dt){const p=S.p,t=p.top,o=S.obj[I(t.x,t.y)];if(!o)return;const e=topE(o),cx=(t.x+.5)*T,cy=(t.y+.5)*T,wx=p.x+dx,wy=p.y+dy,nx=cl(wx,cx-e[0]*T,cx+e[0]*T),ny=cl(wy,cy-e[1]*T,cy+e[1]*T);
  const ok=(x,y)=>(tl(x)===t.x&&tl(y)===t.y)||!solid(tl(x),tl(y),'h');if(ok(nx,p.y))p.x=nx;if(ok(p.x,ny))p.y=ny;
  const push=Math.abs(dx)>=Math.abs(dy)?wx!==nx:wy!==ny;p._te=push&&!p.jump?(p._te||0)+dt:0;if(p._te>.35){p._te=0;p._to=1}}
@@ -2120,6 +2155,66 @@ function cropMesh(g,c,st,x,z){const C=CROPS[c];
  if(st>=1){if(c==='tomato')for(const[a,b]of[[-.1,-.06],[.1,-.03],[0,.1]])g.add(part('sph',C.c,.1,.1,.1,x+a,.32,z+b,false));else if(c==='carrot')g.add(part('cone',C.c,.12,.18,.12,x,.28,z+.12,false));else g.add(part('sph','#c9ef98',.28,.24,.28,x,.3,z,false))}}
 const poleM=new THREE.MeshBasicMaterial({color:0xffd35a}),poleX=new THREE.MeshBasicMaterial({color:0x4a4a42}),poleOkM=new THREE.MeshBasicMaterial({color:0x7dff6a}),poleG=new THREE.PlaneGeometry(11,11);let poleGM=null;
 function poleGl(){if(!poleGM){fxInit();poleGM=glowM.material.clone();poleGM.color.setHex(0xffe2a0)}return poleGM}
+/* ---------- รถ: ตัวถังเป็นแผ่นโค้งตัดตามรูปด้านข้าง หน้ารถหันไปทาง +x ---------- */
+const CGE=new Map();
+function smoothC(g){const p=g.attributes.position,n=p.count,M=new Map(),A=new THREE.Vector3(),B=new THREE.Vector3(),C=new THREE.Vector3(),fn=[],N=new Float32Array(n*3),K=[];
+ for(let i=0;i<n;i+=3){A.fromBufferAttribute(p,i);B.fromBufferAttribute(p,i+1);C.fromBufferAttribute(p,i+2);B.sub(A);C.sub(A);const f=B.clone().cross(C),l=f.length()||1e-9;f.multiplyScalar(1/l);f.w=l;for(let k=0;k<3;k++){const q=i+k,key=Math.round(p.getX(q)*2e3)+','+Math.round(p.getY(q)*2e3)+','+Math.round(p.getZ(q)*2e3);K.push(key);fn.push(f);let a=M.get(key);if(!a)M.set(key,a=[]);a.push(f)}}
+ for(let i=0;i<n;i++){let x=0,y=0,z=0;const f=fn[i];for(const q of M.get(K[i]))if(q.dot(f)>.74){x+=q.x*q.w;y+=q.y*q.w;z+=q.z*q.w}const l=Math.hypot(x,y,z)||1;N[i*3]=x/l;N[i*3+1]=y/l;N[i*3+2]=z/l}
+ g.setAttribute('normal',new THREE.BufferAttribute(N,3));return g}
+function exG(key,mk,w,bv){let g=CGE.get(key);if(!g){g=new THREE.ExtrudeGeometry(mk(),{depth:w-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelOffset:-bv,bevelSegments:TCH?1:3,curveSegments:TCH?5:9});g.translate(0,0,-(w-2*bv)/2);if(g.index)g=g.toNonIndexed();smoothC(g);CGE.set(key,g)}return g}
+const CSP=(()=>{const sedan={L:2,W:.96,b:.2,r:.19,xf:.62,xr:-.62,top:[[1,.4],[.985,.53],[.93,.59],[.48,.67],[-.68,.69],[-.95,.67],[-1,.56],[-1,.4]],cab:[.52,.16,-.46,-.8,.64,1.09,.86],ps:[-.14]};
+ return{sedan,taxi:sedan,police:sedan,burnt:sedan,
+ hatch:{L:1.72,W:.94,b:.2,r:.185,xf:.54,xr:-.54,top:[[.86,.4],[.85,.54],[.79,.6],[.42,.69],[-.8,.71],[-.86,.62],[-.86,.4]],cab:[.48,.12,-.66,-.83,.65,1.13,.85],ps:[-.17]},
+ suv:{L:1.96,W:1,b:.25,r:.215,xf:.6,xr:-.6,top:[[.98,.45],[.975,.63],[.91,.69],[.5,.76],[-.95,.78],[-.98,.66],[-.98,.42]],cab:[.54,.24,-.88,-.95,.73,1.23,.92],ps:[-.08,-.5]},
+ pickup:{L:2.06,W:1,b:.25,r:.215,xf:.66,xr:-.62,top:[[1.03,.45],[1.02,.63],[.96,.69],[.56,.76],[-.2,.77],[-.21,.52],[-1.03,.52],[-1.03,.4]],cab:[.6,.3,-.1,-.2,.73,1.21,.92],ps:[]},
+ van:{L:2.02,W:.98,b:.22,r:.195,xf:.64,xr:-.62,top:[[1.01,.42],[1,.6],[.93,.68],[.74,.74],[-.98,.76],[-1.01,.62],[-1.01,.4]],cab:[.82,.44,-.97,-1,.7,1.35,.96],ps:[.06,-.44]},
+ truck:{L:2.1,W:.94,b:.24,r:.2,xf:.7,xr:-.62,top:[[1.05,.44],[1.05,.6],[1.02,.66],[.44,.66],[.42,.44],[-1.04,.44],[-1.05,.34]],cab:[1.03,.9,.5,.47,.62,1.19,.92],ps:[]}}})();
+CSP.ambu=CSP.van;
+const CCOL={sedan:['#7f3a2d','#3e5a80','#8b8672','#b9ad92','#4e5e4c','#34383d','#959a9c'],hatch:['#b3a03c','#8e3b33','#5d8a94','#c4c0b4','#56713f','#96603a'],suv:['#2f3a34','#5a2c2a','#6f7478','#40485a','#a49a80'],pickup:['#6b7075','#7c3329','#2f4a6a','#a89c7c','#3e4a38'],van:['#b9b8b0','#8f949a','#5d6f84','#a08c6c'],truck:['#3c5f8a','#8a4030','#5b6b4a','#b08a3a']};
+function carMesh(ty,h,full){const cg=new THREE.Group(),sh=c=>full?c:shade(c,.72),P=(...a)=>{const m=part(...a);cg.add(m);return m},bn=ty==='burnt',pk=(l,k=0)=>l[(h>>>k)%l.length];
+ const M=(g,c,x=0,y=0,z=0)=>{const m=new THREE.Mesh(g,mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;m.userData.car=1;cg.add(m);return m};
+ const gl=sh('#26343d'),gone=(h>>>5)%9;
+ const wheel=(x,z,r,k)=>{if(bn||k===gone){const u=P('cyl','#5b4a40',r*1.15,.12,r*1.15,x,r*.62,z);u.rotation.x=Math.PI/2;return}const s=z<0?-1:1,w=P('cyl','#191a1b',r*2,.17,r*2,x,r,z),q=P('cyl','#8a8f93',r*1.2,.172,r*1.2,x,r,z+s*.004,false),d=P('cyl','#2b2e30',r*.86,.174,r*.86,x,r,z+s*.006,false),e=P('cyl','#a4a9ac',r*.4,.18,r*.4,x,r,z+s*.008,false);for(const m of[w,q,d,e])m.rotation.x=Math.PI/2;for(let a=0;a<(TCH?0:5);a++){const t=P('box','#a4a9ac',r*.16,r*.9,.01,x+Math.sin(a*1.2566)*r*.28,r+Math.cos(a*1.2566)*r*.28,z+s*.095,false);t.scale.y=r*.5;t.rotation.z=-a*1.2566}};
+ if(ty==='tuktuk'){const c=sh(pk(['#2f5f9a','#a33a2c','#3b7a4a','#c08a2a'])),c2=sh(pk(['#d8b23a','#e0dccb'],4));
+  M(exG('tk',()=>{const s=new THREE.Shape();[[.52,.26],[.56,.4],[.5,.66],[.43,.7],[.36,.34],[-.12,.32],[-.16,.5],[-.7,.52],[-.76,.44],[-.76,.26]].forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));s.closePath();return s},.74,.035),c);
+  P('box','#6e2d2a',.34,.1,.64,-.34,.56,0);{const t=P('box','#6e2d2a',.1,.36,.64,-.56,.74,0);t.rotation.z=.16}P('box','#2b2b2b',.22,.08,.3,.12,.5,0);P('box','#3a3d40',.16,.16,.24,.12,.4,0);
+  M(exG('tkr',()=>{const s=new THREE.Shape();[[.6,1.1],[.56,1.16],[.3,1.2],[-.55,1.2],[-.78,1.15],[-.8,1.1]].forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));s.closePath();return s},.82,.025),c2);
+  for(const z of[-.36,.36]){const f=P('cyl','#c8ccce',.035,.48,.035,.49,.9,z);f.rotation.z=.12;P('cyl','#c8ccce',.035,.8,.035,-.7,.76,z);P('cyl','#c8ccce',.03,.6,.03,-.14,.82,z);P('box',c,1.3,.05,.02,-.1,1.09,z*1.12,false);const a=P('cyl','#c8ccce',.03,.56,.03,-.42,.7,z,false);a.rotation.z=Math.PI/2;P('box',c2,.5,.05,.012,-.44,.42,z*1.035,false);P('cyl','#b9602c',.07,.03,.07,.5,.56,z*.82,false).rotation.z=Math.PI/2}
+  P('box',gl,.02,.36,.6,.49,.9,0,false).rotation.z=.12;P('sph','#dcd8c4',.13,.13,.13,.55,.56,0,false);P('cyl','#2b2e30',.03,.34,.03,.36,.72,0).rotation.z=.5;{const b=P('cyl','#2b2e30',.03,.42,.03,.3,.86,0,false);b.rotation.x=Math.PI/2}
+  P('box',c,.32,.05,.16,.62,.43,0);for(const z of[-.06,.06])P('cyl','#9a9fa2',.03,.36,.03,.62,.28,z,false);const fw=P('cyl','#191a1b',.34,.1,.34,.64,.17,0);fw.rotation.x=Math.PI/2;const fr=P('cyl','#a4a9ac',.16,.11,.16,.64,.17,0,false);fr.rotation.x=Math.PI/2;
+  wheel(-.46,-.35,.175,2);wheel(-.46,.35,.175,3);for(const z of[-.28,.28])P('box','#9c2f26',.03,.09,.08,-.765,.42,z,false);P('box','#d8d4c4',.02,.08,.2,-.77,.33,0,false);P('box',c2,.02,.12,.46,.5,.44,0,false);return cg}
+ const C=CSP[ty],W2=C.W/2;let c=bn?pk(['#3a322d','#4a382e','#332f2d']):sh(ty==='taxi'?pk(['#3d7a45','#a8456a','#b5652c','#2f5fa0']):ty==='police'?'#d9d6cd':ty==='ambu'?'#dedcd4':pk(CCOL[ty])),cc=ty==='taxi'&&h&1?sh('#d0a92e'):c;if(!bn&&ty!=='ambu'&&ty!=='police'){c=shade(c,.88);cc=shade(cc,.88)}const dk=shade(c,.62);
+ M(exG('b'+(CSP.sedan===C?'sedan':C===CSP.van?'van':ty),()=>{const s=new THREE.Shape(),a=C.r+.045;s.moveTo(-C.L/2+.03,C.b);for(const x of[C.xr,C.xf]){s.lineTo(x-a,C.b);s.absarc(x,C.b,a,Math.PI,0,true)}s.lineTo(C.L/2-.03,C.b);for(const p of C.top)s.lineTo(p[0],p[1]);s.closePath();return s},C.W,.05),c);
+ P('box','#1c1d1f',C.L*.86,.1,C.W*.72,0,C.b+.06,0);
+ /* ห้องโดยสาร */
+ {const[F0,F1,R1,R0,yb,yr,w]=C.cab,fx=y=>F0+(F1-F0)*(y-yb)/(yr-yb),rx=y=>R0+(R1-R0)*(y-yb)/(yr-yb),blind=ty==='ambu'||(ty==='van'&&(h>>>3)%2),ps=C.ps.filter((q,i)=>!blind||i===0);
+  M(exG('c'+(C===CSP.sedan?'sedan':C===CSP.van?'van'+(blind?1:0):ty),()=>{const s=new THREE.Shape();[[F0,yb],[F1+.02,yr-.05],[F1-.05,yr-.005],[(F1+R1)/2,yr+.012],[R1+.05,yr-.005],[R1-.01,yr-.05],[R0,yb]].forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));s.closePath();
+   const y0=yb+.075,y1=yr-.085,E=[null,...ps];if(!blind)E.push(null);for(let i=0;i<E.length-1;i++){const a=E[i],b=E[i+1],q=new THREE.Path();q.moveTo(a==null?fx(y0)-.09:a-.025,y0);q.lineTo(a==null?fx(y1)-.07:a-.025,y1);q.lineTo(b==null?rx(y1)+.07:b+.025,y1);q.lineTo(b==null?rx(y0)+.09:b+.025,y0);q.closePath();s.holes.push(q)}return s},w,.018),cc);
+  if(!bn){M(exG('g'+(C===CSP.sedan?'sedan':C===CSP.van?'van':ty),()=>{const s=new THREE.Shape();[[F0-.05,yb],[F1-.02,yr-.05],[R1+.02,yr-.05],[R0+.05,yb]].forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));s.closePath();return s},w-.06,.01),gl);
+   for(const[a,b,ok]of[[F0,F1,1],[R0,R1,!blind&&ty!=='truck']]){if(!ok)continue;const l=Math.hypot(b-a,yr-yb),t=P('box',gl,l-.13,.03,w-.15,(a+b)/2,(yr+yb)/2-.005,0,false);t.rotation.z=Math.atan2(yr-yb,b-a);t.userData.car=1}
+   for(const z of[-.2,.12]){const t=P('box','#17191a',.012,.012,.26,F0-.01+(F1-F0)*.1,yb+(yr-yb)*.1+.02,z,false);t.rotation.x=.25}}
+  else for(const x of[-.02,-.42])for(const z of[-.2,.2])P('box','#2a2523',.07,.34,.26,x,.8,z).rotation.z=.15;
+  for(const z of[-1,1])P('box',dk,.09,.09,.12,F0-.14,yb+.12,z*(w/2+.05),false)}
+ /* ล้อ กันชน ไฟ ป้ายทะเบียน เส้นประตู */
+ [[C.xr,-1],[C.xr,1],[C.xf,-1],[C.xf,1]].forEach(([x,z],k)=>wheel(x,z*(W2-.07),C.r,k));
+ const L2=C.L/2,hy=C.top[1][1]-.06,bc=bn?'#3a322d':ty==='suv'||ty==='pickup'||ty==='truck'?'#2b2e31':'#5d6266';P('box',bc,.09,.12,C.W*.98,L2-.005,C.b+.1,0);P('box',bc,.09,.12,C.W*.98,-L2+.005,C.b+.1,0);
+ P('box','#1c1f21',.03,.1,C.W*.46,L2-.005,hy-.02,0,false);if(!bn){for(let q=0;q<(TCH?0:3);q++)P('box','#8d9295',.035,.012,C.W*.44,L2-.003,hy-.05+q*.032,0,false);P('box','#d8d4c4',.02,.07,.2,L2+.045,C.b+.1,0,false);P('box','#d8d4c4',.02,.07,.2,-L2-.045,C.b+.12,0,false)}
+ const br=(h>>>7)&3;for(const z of[-1,1]){const zz=z*(W2-.14);P(bn?'box':'sph',bn||(br===1&&z>0)?'#24211f':'#d9d5c0',.07,.12,.2,L2-.02,hy,zz,false);P('box',bn?'#24211f':'#8c2a22',.04,.12,.13,-L2+.012,hy+.03,z*(W2-.11),false);P('box',bn?'#24211f':'#c07a2a',.042,.04,.13,-L2+.012,hy-.05,z*(W2-.11),false)}
+ if(ty!=='truck'){const ds=C.ps.length?[C.cab[0]-.12,C.ps[0]+.0]:[C.cab[0]-.12,-.12];if(ty!=='pickup'&&ty!=='hatch'&&ty!=='van')ds.push(-.5);for(const z of[-1,1])ds.forEach((x,i)=>{P('box',shade(c,.45),.012,C.cab[4]-C.b-.12,.006,x,(C.cab[4]+C.b)/2+.02,z*(W2+.001),false);if(i&&!bn)P('box','#a9aeb1',.09,.022,.02,x+.1,C.cab[4]-.06,z*(W2+.004),false)})}
+ /* สนิมและคราบ */
+ for(let q=0;q<(bn?7:5);q++){const a=((h>>>q)&3);P('sph',bn?'#6b412a':sh(q%2?'#6e4a30':'#5a3d2a'),.1+a*.045,.05+((h>>>(q+2))&3)*.022,.012,-L2+.2+q*(C.L-.4)/(bn?6:4),C.b+.2+(a&1)*.08,(q%2?1:-1)*(W2-.001),false).userData.car=1}
+ if(ty==='sedan'||ty==='hatch'||bn)P('sph',sh('#6e4a30'),.26,.02,.3,.74,.632,((h>>>3)%3-1)*.22,false).userData.car=1;
+ /* ของเฉพาะรุ่น */
+ if(ty==='police'){const m='#6a2433';for(const z of[-1,1]){P('box',sh(m),C.L*.82,.1,.006,0,.56,z*(W2+.002),false);P('box',sh('#c9a24a'),C.L*.82,.018,.007,0,.495,z*(W2+.002),false)}P('box',sh(m),.36,.012,.74,.72,.648,0,false);P('box','#1d2023',.16,.04,.62,-.12,1.12,0);P('box','#a32a26',.13,.08,.25,-.12,1.17,-.17,false);P('box','#2a4fa0',.13,.08,.25,-.12,1.17,.17,false);P('box','#d9dde0',.12,.07,.06,-.12,1.165,0,false)}
+ if(ty==='taxi'){P('box','#e2c04a',.13,.1,.34,-.1,1.15,0,false);P('box','#8a2a22',.135,.03,.28,-.1,1.15,0,false);for(const z of[-1,1])for(let q=0;q<8;q++)P('box',q%2?'#e6e0cc':'#202224',.07,.035,.006,-.28+q*.07,.6,z*(W2+.002),false)}
+ if(ty==='ambu'){const m=sh('#b03028');for(const z of[-1,1]){P('box',m,C.L*.9,.08,.006,0,.62,z*(W2+.002),false);P('box',sh('#d08a2a'),C.L*.9,.025,.006,0,.55,z*(W2+.002),false);P('box',m,.3,.09,.01,-.5,1.02,z*.482,false);P('box',m,.09,.3,.01,-.5,1.02,z*.482,false)}P('box','#1d2023',.18,.04,.7,.3,1.38,0);for(const z of[-.21,.21])P('box','#a32a26',.15,.08,.26,.3,1.43,z,false);P('box','#a32a26',.08,.06,.5,-.9,1.38,0,false);P('box',m,.01,.22,.07,-1.003,1.05,0,false);P('box',m,.01,.07,.22,-1.003,1.05,0,false)}
+ if(ty==='van'){for(const z of[-1,1])P('box',shade(c,.5),.9,.014,.008,-.45,.9,z*.482,false);P('box',shade(c,.45),.008,.9,.012,-1.012,.85,0,false);if((h>>>4)&1){for(const x of[-.7,-.1])P('box','#3a3d40',.04,.05,.84,x,1.39,0);P('box',sh('#7a6a4c'),.62,.03,.6,-.4,1.38,0)}}
+ if(ty==='suv'){for(const z of[-.38,.38])P('cyl','#2b2e31',.03,1,.03,-.32,1.27,z).rotation.z=Math.PI/2;for(const x of[-.68,.04])P('box','#2b2e31',.04,.03,.76,x,1.27,0);const t=P('cyl','#191a1b',.38,.12,.38,-1.03,.74,.08);t.rotation.z=Math.PI/2;const q=P('cyl','#8a8f93',.2,.13,.2,-1.035,.74,.08,false);q.rotation.z=Math.PI/2;for(const z of[-1,1])P('box','#2b2e31',.86,.05,.05,0,.27,z*(W2-.01))}
+ if(ty==='pickup'){for(const z of[-1,1]){P('box',c,.84,.28,.05,-.61,.65,z*(W2-.035));P('box',dk,.84,.03,.07,-.61,.79,z*(W2-.035),false)}P('box',c,.05,.28,.9,-1,.65,0);P('box','#2b2e31',.8,.02,.86,-.6,.535,0,false);for(const z of[-.36,.36])P('cyl','#2b2e31',.04,.44,.04,-.25,.98,z);P('box','#2b2e31',.04,.04,.76,-.25,1.2,0);
+  const q=(h>>>6)%4;if(q===0){P('box',sh('#8f6a40'),.34,.26,.34,-.5,.67,-.2);P('box',sh('#a07a4a'),.28,.2,.3,-.8,.64,.18)}else if(q===1){for(let j=0;j<4;j++){const l=P('cyl',sh('#5f4630'),.13,.74,.13,-.6,.61+(j===3?.1:0),j===3?0:-.26+j*.2);l.rotation.z=Math.PI/2}}else if(q===2){P('cyl',sh('#3f6a8a'),.28,.4,.28,-.45,.74,.2);P('cyl',sh('#8a3a2c'),.28,.4,.28,-.5,.74,-.2)}else{const l=P('cyl','#191a1b',.38,.13,.38,-.6,.61,.1)}}
+ if(ty==='truck'){const b=sh(pk(['#c4c0b2','#a8adb0','#8f9a84','#b89a6a'],6));P('box',b,1.46,.92,.98,-.32,.95,0);P('box',shade(b,.6),1.48,.06,1,-.32,.51,0);P('box',shade(b,.7),1.48,.04,1,-.32,1.4,0);for(const z of[-1,1])for(let q=0;q<6;q++)P('box',shade(b,.86),.03,.8,.02,-.92+q*.24,.95,z*.492,false);P('box',shade(b,.5),.012,.8,.02,-1.055,.95,0,false);for(const z of[-.3,.3])P('box','#6a6f72',.02,.8,.02,-1.06,.95,z,false);for(const z of[-1,1])P('box','#5a4a3a',.3,.16,.12,.12,.34,z*.4)}
+ cg.traverse(m=>{if(m.isMesh&&m.scale.x*m.scale.z>.2&&m.scale.y>.05)m.userData.car=1});
+ if(bn)cg.position.y=-.06;else if(gone<4)cg.rotation.x=gone&1?.035:-.035;return cg}
 function mkObj(o,x,y){const g=new THREE.Group();{const vf=vo(x*T,y*T);g.position.set(x+.5+vf.x,vf.y,y+.5+vf.z)}const h=hash(x,y);
  switch(o.t){
   case 'tree':{const q=k=>((h>>>k)&15)/15;
@@ -2149,14 +2244,7 @@ function mkObj(o,x,y){const g=new THREE.Group();{const vf=vo(x*T,y*T);g.position
    else if(k==='desk'){g.add(part('box',sh('#91704c'),1,.07,.64,0,.74,0),part('box',sh('#6d5239'),.32,.68,.54,.3,.35,0),part('box',sh('#6d5239'),.05,.7,.54,-.44,.35,0),part('box',sh('#5d4630'),.7,.34,.04,-.08,.5,-.24));for(let q=0;q<3;q++)g.add(part('box',sh('#80624a'),.27,.17,.03,.3,.16+q*.21,.28),part('box','#b9bfc4',.09,.025,.03,.3,.17+q*.21,.3,false));if(full)g.add(part('box','#2b2e31',.32,.24,.04,-.12,.96,-.15,false),part('box','#4a5a66',.28,.19,.02,-.12,.97,-.125,false),part('box','#2b2e31',.05,.1,.05,-.12,.82,-.15,false),part('box','#3a3e42',.28,.02,.1,-.12,.79,.08,false),part('box','#e3dfd3',.2,.03,.26,.25,.79,.05,false))}
    else if(k==='safe'){g.add(part('box',sh('#475057'),.78,.88,.66,0,.48,0),part('box',sh('#5a646c'),.64,.74,.05,0,.49,.33));for(const a of[-.28,.28])g.add(part('box','#22272b',.12,.08,.5,a,.04,0));for(const a of[.25,.72])g.add(part('box','#2f363b',.07,.14,.08,-.35,a,.34,false));const dl=part('cyl','#c9b25a',.18,.05,.18,.05,.56,.38,false);dl.rotation.x=Math.PI/2;g.add(dl);for(const a of[0,1.05,2.1]){const t=part('box','#b9bfc4',.24,.03,.03,.05,.32,.385,false);t.rotation.z=a;g.add(t)}}
    else if(k==='bin'){g.add(part('box',sh('#33583c'),.92,.62,.6,0,.44,0),part('box',sh('#294932'),.98,.08,.68,0,.74,0));for(let q=0;q<4;q++)g.add(part('box',sh('#294932'),.06,.56,.05,-.36+q*.24,.42,.31));{const t=part('box',sh('#3d6847'),.96,.05,.42,0,.86,-.18);t.rotation.x=.3;g.add(t)}for(const a of[-.36,.36])for(const b of[-.22,.22]){const t=part('cyl','#1c1c1c',.14,.08,.14,a,.07,b,false);t.rotation.z=Math.PI/2;g.add(t)}if(full)g.add(part('ico','#26282a',.38,.3,.34,.2,.84,.14,false),part('ico','#33363a',.3,.24,.3,-.15,.83,.16,false),part('box','#9b7f56',.2,.14,.16,-.36,.84,.12,false));g.add(part('ico','#2b2d2f',.34,.28,.32,.62,.13,.22,false))}
-   else if(k==='car'){const c=sh(['#7f3a2d','#3e5a80','#77725f','#b9ad92','#4e5e4c'][h%5]),cg=new THREE.Group(),dk=shade(c,.72),gl=sh('#26343d');
-    cg.add(part('box',shade(c,.6),1.86,.18,.92,0,.27,0),part('box',c,1.96,.27,1,0,.47,0),part('box',c,.52,.07,.92,.68,.63,0),part('box',dk,.36,.07,.92,-.78,.63,0));
-    cg.add(part('box',gl,1.08,.36,.86,-.1,.82,0),part('box',c,.92,.1,.84,-.12,1.06,0));for(const b of[-.41,.41])cg.add(part('box',c,.07,.4,.07,-.13,.83,b),part('box',c,1.12,.05,.05,-.1,.665,b*1.08));
-    for(const b of[-.4,.4]){const t=part('box',c,.07,.44,.07,.4,.84,b);t.rotation.z=.42;const u=part('box',c,.07,.42,.07,-.58,.84,b);u.rotation.z=-.3;cg.add(t,u)}
-    for(const[a,b]of[[-.6,-.46],[.6,-.46],[-.6,.46],[.6,.46]]){if((h%6)===(a>0?1:0)*2+(b>0?1:0)){cg.add(part('box','#555049',.22,.14,.18,a,.09,b));continue}const w=part('cyl','#1b1b1b',.4,.18,.4,a,.2,b);w.rotation.x=Math.PI/2;const u=part('cyl','#777c80',.2,.2,.2,a,.2,b,false);u.rotation.x=Math.PI/2;cg.add(w,u,part('box',dk,.5,.07,.1,a,.44,b*1.06))}
-    cg.add(part('box','#3a3d40',.09,.13,.98,.99,.33,0),part('box','#3a3d40',.09,.13,.98,-.99,.33,0),part('box','#23272a',.03,.12,.46,.985,.48,0,false));for(const b of[-.36,.36])cg.add(part('box','#c9c6b4',.04,.12,.18,.985,.5,b,false),part('box','#8c2f27',.04,.11,.2,-.985,.5,b,false),part('box',dk,.1,.09,.13,.36,.72,b*1.45,false));
-    for(let q=0;q<5;q++)cg.add(part('box',sh(q%2?'#6e4a30':'#5a3d2a'),.16+((h>>>q)&3)*.06,.09+((h>>>(q+2))&3)*.03,.012,-.75+q*.36,.44,(q%2?1:-1)*.502,false));cg.add(part('box',sh('#6e4a30'),.26,.012,.3,.62,.67,((h>>>3)%3-1)*.22,false));
-    if(o.r)cg.rotation.y=Math.PI/2;cg.rotation.y+=(h%7-3)*.05;cg.traverse(m=>{if(m.isMesh&&m.scale.x*m.scale.z>.2)m.userData.car=1});g.add(cg)}
+   else if(k==='car'){const cg=carMesh(carV(I(x,y)),h,full);if(o.r)cg.rotation.y=Math.PI/2;cg.rotation.y+=(h%7-3)*.035;g.add(cg)}
    break}
   case 'stair':{const l=o.l,wd='#7a5a3a';if(o.d){g.add(part('box','#141414',.96,.03,.9,0,.02,0,false));for(let k=0;k<3;k++)g.add(part('box',wd,.24,.03,.8,l*(.3-k*.27),.05-k*.004,0,false));for(const z of[-.45,.45])g.add(part('box','#4a3a2a',.95,.06,.05,0,.78,z),part('box','#4a3a2a',.05,.78,.05,-l*.45,.39,z,false),part('box','#4a3a2a',.05,.78,.05,l*.45,.39,z,false))}
    else{for(let k=0;k<5;k++)g.add(part('box',k%2?wd:'#8a6a48',.2,.28*(k+1),.86,l*(.4-k*.2),.14*(k+1),0),part('box','#9c7a54',.23,.04,.9,l*(.4-k*.2),.28*(k+1),0));const rl=part('box','#4a3a2a',1.45,.06,.05,0,1.25,.45);rl.rotation.z=-l*.93;g.add(rl);for(let k=0;k<3;k++)g.add(part('box','#4a3a2a',.05,.6,.05,l*(.4-k*.4),.42+k*.56,.45))}break}
@@ -2761,16 +2849,16 @@ let invSel=null;
 let invCat='all';
 $('invAct').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||!invSel)return;const a=b.dataset.a;
  if(a==='sal'){const W0=invSel[0]==='W';if(salvage(W0?null:invSel,W0?+invSel.slice(1):null)&&(W0||!(S.inv[invSel]>0))){invSel=null;gSelP=null}renderUI(true);return}salC=null;
- if(/^h[0-3]$/.test(a)){const n=+a[1];if(n<2)hotSetW(+invSel.slice(1),n);else hotSetK(invSel,n-2);renderUI(true);return}
+ if(/^q[0-3]$/.test(a)){setQ(+invSel.slice(1),+a[1]);renderUI(true);return}if(/^h[23]$/.test(a)){hotSetK(invSel,+a[1]-2);renderUI(true);return}
  if(invSel[0]==='W'){const i=+invSel.slice(1);if((a==='eq'||a==='rl')&&S.weps[i]&&S.weps[i].d<=0){brk(S.weps[i]);return}if(a==='eq'){S.eq=S.eq===i?-1:i;S.p.rl=null}else if(a==='rl'){if(S.eq!==i){S.eq=i;S.p.rl=null}reload()}else if(a==='dw'){dropIt(null,i);invSel=null}renderUI(true);return}
  const k=invSel,n=S.inv[k]||0;
  if(a==='use')useItem(k);else if(a==='seed'){const c=Object.keys(CROPS).find(c=>CROPS[c].seed===k);if(c){S.seed=c;msg('จะปลูก'+CROPS[c].n+'เป็นอย่างแรก')}}else if(a==='d1')dropIt(k,null,1);else if(a==='dh')dropIt(k,null,Math.ceil(n/2));else if(a==='da')dropIt(k,null,n);
  if(!(S.inv[k]>0))invSel=null;renderUI(true)});
 gInit();
 $('invEq').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const v=b.dataset.s;if(v){gSelP=null;invSel=invSel===v?null:v;renderUI(true)}});
-for(const id of['gL','gR'])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const s=b.dataset.s;if(s==='bag'){setP('inv');return}gSel=gSel===s?null:s;renderUI(true)});
-$('gBag').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;gSel=gSel===b.dataset.s?null:b.dataset.s;renderUI(true)});
-$('gDet').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||!gSel)return;const a=b.dataset.a,k=gSel;if(a==='off')takeG(k);else if(a==='on'){gSel=null;wearG(k)}else if(a==='dr'){dropIt(k,null,1);renderUI(true)}else if(a==='sal'){if(salvage(k)&&!(S.inv[k]>0))gSel=null;renderUI(true)}});
+for(const id of['gL','gR','gQ'])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const s=b.dataset.s;if(s==='bag'){setP('inv');return}gSel=gSel===s?null:s;renderUI(true)});
+$('gBag').addEventListener('click',e=>{const wb=e.target.closest('button[data-w]');if(wb){const i=+wb.dataset.w,q=+(gSel||'')[1];if(S.weps[i]&&S.weps[i].q!==q)setQ(i,q);renderUI(true);return}const b=e.target.closest('button[data-s]');if(!b)return;gSel=gSel===b.dataset.s?null:b.dataset.s;renderUI(true)});
+$('gDet').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||!gSel)return;const a=b.dataset.a,k=gSel;if(/^q[0-3]$/.test(k)){const i=qSync()[+k[1]];if(i>=0){if(a==='eq')swapWep(S.eq===i?-1:i);else if(a==='rl'){if(S.eq!==i)swapWep(i);reload()}else if(a==='qx')setQ(i,+k[1])}renderUI(true);return}if(a==='off')takeG(k);else if(a==='on'){gSel=null;wearG(k)}else if(a==='dr'){dropIt(k,null,1);renderUI(true)}else if(a==='sal'){if(salvage(k)&&!(S.inv[k]>0))gSel=null;renderUI(true)}});
 $('ckB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.b==='r')ckRun('นั่งพัก',4,()=>{const p=S.p;p.rest=Math.min(100,p.rest+30);fxt(p.x,p.y,'+30 แรง','#ffd27a')});else boil(+b.dataset.b)});
 $('ckL').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)cookDo(b.dataset.k)});
 $('gnB').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)genDo(b.dataset.a)});
@@ -2817,7 +2905,7 @@ function intro(cont){const sv=cont?load():null,day=sv&&sv.day?sv.day:0,nm=sv&&sv
 function howTo(cont){overlay(`<h2>วิธีเล่น</h2><p>เมืองนี้เต็มไปด้วยซอมบี้ คุณมีเต็นท์หนึ่งหลังข้างบ่อน้ำ ไม้ไม่กี่ท่อนและเมล็ดผักนิดหน่อย</p>
 <p>เมืองอยู่ทางตะวันออก ฟาร์มอยู่ทางใต้ ออกสำรวจซูเปอร์มาร์เก็ต ร้านกาแฟ โรงเรียน คลินิก ป้อมตำรวจ ร้านวัสดุ อู่ซ่อมรถ โกดัง อพาร์ตเมนต์ และบ้านร้าง เพื่อหาอาวุธ อาหาร ยา และวัสดุ สร้างฐาน ปลูกผัก แล้วชวนผู้รอดชีวิต (เครื่องหมาย <b style="color:#e6c25a">!</b>) มาช่วยกัน ทุกคืนเวลาสามทุ่มซอมบี้จะบุกฐาน ระวังถูกกัดแล้วติดเชื้อ</p>
 <p>น้ำจากบ่อและถังรองฝนเป็นน้ำดิบ ต้องต้มที่กองไฟก่อนดื่ม ผักผลไม้และอาหารที่ทำแล้วเน่าได้ กินของเน่าหรือดื่มน้ำดิบจะท้องเสีย สร้างเครื่องปั่นไฟเพื่อใช้เสาไฟและตู้เย็นในฐาน</p>
-<div class="keys mo"><b>วงกลมซ้าย</b><span>ลากเพื่อเดิน</span><b>ใช้</b><span>สำรวจและทำทุกอย่าง เดินไปชิดตู้ รถ ต้นไม้ หรือคน ปุ่มจะเป็นสีทองและบอกว่าทำอะไรได้ เช่น ค้น เก็บ ตัด ปลูก นอน ชวน</span><b>ตี / ยิง</b><span>โจมตี ปืนยิงรัวให้กดค้าง</span><b>เล็ง</b><span>ถือปืนแล้วแตะเพื่อล็อกเป้า ยิงแม่นและแรงขึ้น แต่เดินช้า แตะอีกครั้งเพื่อเลิก</span><b>วิ่ง</b><span>กดค้างไว้ขณะเดิน (ใช้แรง)</span><b>โดด</b><span>หลบการตะปบ ชิดรั้ว รถ หรือหน้าต่างแล้วปุ่มจะเปลี่ยนเป็น ข้าม ขึ้น หรือ ปีน (ทุบกระจกเสียงดัง ซอมบี้ได้ยิน)</span><b>ย่อง</b><span>เดินช้าแต่ซอมบี้เห็นยาก เข้าข้างหลังตัวที่ยังไม่รู้ตัว ปุ่มจะเปลี่ยนเป็น ลอบฆ่า ฆ่าเงียบในทีเดียว</span><b>ไฟ</b><span>เปิดปิดไฟฉาย หรือจุดคบเพลิง</span><b>รีโหลด · อาวุธ</b><span>ใส่กระสุน · สลับอาวุธ</span><b>4 ช่องล่าง</b><span>แตะเพื่อถืออาวุธ หรือใช้อาหารและยา</span><b>แถบบน</b><span>กระเป๋า สวมใส่ คราฟต์ สร้าง ทีม แผนที่ เป้าหมาย เมนู</span></div><div class="keys pc"><b>WASD / ลูกศร</b><span>เดิน</span><b>คลิก</b><span>โจมตี (หันตามเมาส์)</span><b>Space</b><span>กระโดด หลบการตะปบ · ชิดหน้าต่างแล้วกดเพื่อปีนเข้าออก (ทุบกระจกเสียงดัง ซอมบี้ได้ยิน) · ชิดรั้วแล้วกดเพื่อข้าม · ชิดรถหรือลังแล้วกดเพื่อขึ้นไปยืน กดพร้อมเดินเพื่อลงหรือโดดไปอีกคัน</span><b>V</b><span>ดื่มกาแฟ/เครื่องดื่มชูกำลัง เพิ่มแรง</span><b>Z</b><span>ย่อง ซอมบี้เห็นยาก เข้าข้างหลังแล้วกด E หรือคลิก เพื่อลอบฆ่า</span><b>E</b><span>ค้นของ ตัดไม้ เก็บผลไม้ ปลูก รดน้ำ นอน ชวนคน</span><b>Shift</b><span>วิ่ง (ใช้แรง)</span><b>R</b><span>รีโหลดปืน · หมุนของตอนกำลังวาง</span><b>1 · 2 · 3 · 4</b><span>ช่องลัด: อาวุธ 2 อาหาร/ยา 2</span><b>Tab · 0</b><span>สลับอาวุธ · มือเปล่า</span><b>I · C · B · T · M · J</b><span>กระเป๋า · คราฟต์ · สร้าง · ทีม · แผนที่ · เป้าหมาย</span><b>Esc</b><span>เมนูเกม</span><b>X</b><span>รื้อสิ่งก่อสร้าง</span><b>F · Q · H · G</b><span>กิน · ดื่ม · พันแผล · ใช้ยา</span><b>ล้อเมาส์</b><span>ซูมกล้อง</span><b>P</b><span>หยุดเกม</span></div>
+<div class="keys mo"><b>วงกลมซ้าย</b><span>ลากเพื่อเดิน</span><b>ใช้</b><span>สำรวจและทำทุกอย่าง เดินไปชิดตู้ รถ ต้นไม้ หรือคน ปุ่มจะเป็นสีทองและบอกว่าทำอะไรได้ เช่น ค้น เก็บ ตัด ปลูก นอน ชวน</span><b>ตี / ยิง</b><span>โจมตี ปืนยิงรัวให้กดค้าง</span><b>เล็ง</b><span>ถือปืนแล้วแตะเพื่อล็อกเป้า ยิงแม่นและแรงขึ้น แต่เดินช้า แตะอีกครั้งเพื่อเลิก</span><b>วิ่ง</b><span>กดค้างไว้ขณะเดิน (ใช้แรง)</span><b>โดด</b><span>หลบการตะปบ ชิดรั้ว รถ หรือหน้าต่างแล้วปุ่มจะเปลี่ยนเป็น ข้าม ขึ้น หรือ ปีน (ทุบกระจกเสียงดัง ซอมบี้ได้ยิน)</span><b>ย่อง</b><span>เดินช้าแต่ซอมบี้เห็นยาก เข้าข้างหลังตัวที่ยังไม่รู้ตัว ปุ่มจะเปลี่ยนเป็น ลอบฆ่า ฆ่าเงียบในทีเดียว</span><b>ไฟ</b><span>เปิดปิดไฟฉาย หรือจุดคบเพลิง</span><b>รีโหลด · อาวุธ</b><span>ใส่กระสุน · สลับอาวุธ</span><b>4 ช่องล่าง</b><span>ปืน มีลี่ (แตะซ้ำเพื่อสลับหลัก/รอง แล้วเก็บ) อาหาร และยา</span><b>แถบบน</b><span>กระเป๋า สวมใส่ คราฟต์ สร้าง ทีม แผนที่ เป้าหมาย เมนู</span></div><div class="keys pc"><b>WASD / ลูกศร</b><span>เดิน</span><b>คลิก</b><span>โจมตี (หันตามเมาส์)</span><b>Space</b><span>กระโดด หลบการตะปบ · ชิดหน้าต่างแล้วกดเพื่อปีนเข้าออก (ทุบกระจกเสียงดัง ซอมบี้ได้ยิน) · ชิดรั้วแล้วกดเพื่อข้าม · ชิดรถหรือลังแล้วกดเพื่อขึ้นไปยืน กดพร้อมเดินเพื่อลงหรือโดดไปอีกคัน</span><b>V</b><span>ดื่มกาแฟ/เครื่องดื่มชูกำลัง เพิ่มแรง</span><b>Z</b><span>ย่อง ซอมบี้เห็นยาก เข้าข้างหลังแล้วกด E หรือคลิก เพื่อลอบฆ่า</span><b>E</b><span>ค้นของ ตัดไม้ เก็บผลไม้ ปลูก รดน้ำ นอน ชวนคน</span><b>Shift</b><span>วิ่ง (ใช้แรง)</span><b>R</b><span>รีโหลดปืน · หมุนของตอนกำลังวาง</span><b>1 · 2</b><span>1 ปืน 2 มีลี่ (กดซ้ำ: สลับหลัก รอง แล้วเก็บ)</span><b>3 · 4</b><span>ใช้อาหารหรือยาช่องลัด</span><b>Tab · 0</b><span>สลับอาวุธ · มือเปล่า</span><b>I · C · B · T · M · J</b><span>กระเป๋า · คราฟต์ · สร้าง · ทีม · แผนที่ · เป้าหมาย</span><b>Esc</b><span>เมนูเกม</span><b>X</b><span>รื้อสิ่งก่อสร้าง</span><b>F · Q · H · G</b><span>กิน · ดื่ม · พันแผล · ใช้ยา</span><b>ล้อเมาส์</b><span>ซูมกล้อง</span><b>P</b><span>หยุดเกม</span></div>
 <div class="row"><button id="oBack" class="on">กลับหน้าหลัก</button></div>`,{oBack:()=>intro(cont)})}
 function go(){started=true;hideOv();landscape()}
 function fresh(){S=newGame();resetScene()}
@@ -3095,7 +3183,7 @@ function renderUI(force){
      +`<button data-s="${cw2?'W'+S.eq:''}" class="${cw2&&invSel==='W'+S.eq?'on':''}">${icon(cw2?cw2.k:'fists')}<span><span class="eql">ในมือ</span><br>${cd?cd.n:'มือเปล่า'}<small>${cd?(cd.gun?'แม็ก '+(cw2.m||0)+'/'+cd.mag+' · สำรอง '+(S.inv[AK(cd)]||0):'ความทน '+cw2.d+'/'+cd.dur):'พลัง 12 · ระยะ 1.1 ช่อง'}</small></span></button>`,'ieq');
     gDraw();
     let dt='';const sl=invSel;
-    if(sl&&sl[0]==='W'){const i=+sl.slice(1),w=S.weps[i],d=WEP[w.k];dt=`${icon(w.k)}<h4>${d.n}${S.eq===i?' <small>ถืออยู่</small>':''}</h4><p>${DESC[w.k]||''}</p><p class="m">พลัง ${d.d} · ระยะ ${d.r} ช่อง · ความทน ${w.d}/${d.dur}${d.gun?' · แม็ก '+(w.m||0)+'/'+d.mag:''} · ${WW[w.k]||1} กก.</p>${salTxt(w.k,w)}<div class="bt"><button data-a="eq">${S.eq===i?'เก็บอาวุธ (มือเปล่า)':'ถืออาวุธนี้'}</button>${d.gun?'<button data-a="rl">รีโหลด'+'</button>':''}${gRotBt(w.k)}${hotBt(0,1,n=>w.h===n)}${salBt(w.k,w,'data-a="sal"')}<button data-a="dw" class="dr">ทิ้ง</button></div>`}
+    if(sl&&sl[0]==='W'){const i=+sl.slice(1),w=S.weps[i],d=WEP[w.k];dt=`${icon(w.k)}<h4>${d.n}${S.eq===i?' <small>ถืออยู่</small>':''}</h4><p>${DESC[w.k]||''}</p><p class="m">พลัง ${d.d} · ระยะ ${d.r} ช่อง · ความทน ${w.d}/${d.dur}${d.gun?' · แม็ก '+(w.m||0)+'/'+d.mag:''} · ${WW[w.k]||1} กก.</p>${salTxt(w.k,w)}<div class="bt"><button data-a="eq">${S.eq===i?'เก็บอาวุธ (มือเปล่า)':'ถืออาวุธนี้'}</button>${d.gun?'<button data-a="rl">รีโหลด'+'</button>':''}${gRotBt(w.k)}${(d.gun?[0,1]:[2,3]).map(q=>`<button data-a="q${q}" class="${w.q===q?'on':''}">${QN[q]}</button>`).join('')}${salBt(w.k,w,'data-a="sal"')}<button data-a="dw" class="dr">ทิ้ง</button></div>`}
     else if(sl){const k=sl,n=S.inv[k];dt=`${icon(k)}<h4>${NAMES[k]} <small>×${n}</small></h4><p>${DESC[k]||''}</p><p class="m">ชิ้นละ ${WT[k]??.2} กก. · รวม ${((WT[k]??.2)*n).toFixed(1)} กก.${FOOD[k]?' · อิ่ม +'+FOOD[k]:''}${frTxt('i',k)}</p>${salTxt(k)}<div class="bt">${USABLE(k)?`<button data-a="use">${GEAR[k]?'สวม':BAGS[k]?'สะพายใบนี้':k==='rice'?'หุงที่กองไฟ':FOOD[k]?'กิน':k==='rot'?'กิน (ท้องเสียแน่)':k==='dirty'?'ดื่ม (เสี่ยงท้องเสีย)':k==='water'||k==='coffee'||k==='energy'?'ดื่ม':k==='flashlight'?(S.light==='flashlight'?'ปิดไฟฉาย':'เปิดไฟฉาย'):k==='torch'?(S.light==='torch'?'ดับคบเพลิง':'จุดคบเพลิง'):'ใช้'}</button>`:''}${gRotBt(k)}${HOTOK(k)?hotBt(2,3,n=>!!S.hot&&S.hot[n-2]===k):''}${/^s[A-Z]/.test(k)?'<button data-a="seed">ปลูกเมล็ดนี้ก่อน</button>':''}${salBt(k,null,'data-a="sal"')}<button data-a="d1" class="dr">ทิ้ง 1</button>${n>2?`<button data-a="dh" class="dr">ทิ้งครึ่ง (${Math.ceil(n/2)})</button>`:''}${n>1?`<button data-a="da" class="dr">ทิ้งทั้งหมด</button>`:''}</div>`}
     setH($('invAct'),dt,'ia')}
    if(panel==='gear')gearUI();if(panel==='give')gvUI();if(panel==='map')baseUI();if(panel==='loot')ltUI(cw,cp);if(panel==='fix')fixUI();if(panel==='cook')cookUI();if(panel==='gen')genUI();

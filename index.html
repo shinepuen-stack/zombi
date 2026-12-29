@@ -1855,15 +1855,35 @@ function lightTick(){if(!S)return;if(S.light==='flashlight'&&!(S.inv.flashlight>
  if(S.light==='torch'&&dh<2){S.torchT-=dh;if(S.torchT<=0){S.torchT=0;S.light=null;msg('คบเพลิงมอดดับแล้ว','bad')}}
  if(S.p.dead||S.over)S.light=null}
 /* ไฟในมือซ้าย: ผู้เล่นและเพื่อนในห้องเล่นด้วยกัน */
+/* ---------- ไฟ ----------
+   เปลวไฟ = แผ่นหันเข้ากล้อง วาดด้วยนอยส์ที่ไหลขึ้น · สะเก็ดไฟและควัน = จุดที่ขยับในเชดเดอร์ ไม่กิน CPU */
+const FU={uT:{value:0},uH:{value:600},uN:{value:0}};
+const NSE='float h2(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}';
+const flameM=new THREE.ShaderMaterial({uniforms:FU,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
+ vertexShader:'varying vec2 v;varying float sd;void main(){v=vec2(position.x*2.,uv.y);vec4 w=modelMatrix*vec4(0,0,0,1);float k=length(modelMatrix[1].xyz);sd=fract(w.x*.37+w.z*.71)*20.;if(k<.6)sd=3.;vec3 up=normalize(mix((viewMatrix*vec4(0,1,0,0)).xyz,vec3(0,1,0),.45));vec4 q=viewMatrix*w;q.xyz+=(vec3(position.x,0,0)+up*(uv.y*1.25-.06))*k;q.xyz*=1.-.3*k/length(q.xyz);gl_Position=projectionMatrix*q;}',
+ fragmentShader:'uniform float uT;varying vec2 v;varying float sd;'+NSE+'void main(){float y=v.y,t=uT;float x=v.x+(ns(vec2(sd,y*1.6-t*1.5))-.5)*1.1*y+(ns(vec2(sd+7.,t*.9))-.5)*.35*y;float hh=.8+.2*ns(vec2(t*2.3,sd));float yy=y/hh;vec2 p=vec2(x*2.6+sd,y*2.6-t*2.3);float n=ns(p)*.55+ns(p*2.1+vec2(0,-t*1.1))*.3+ns(p*4.3+vec2(3.,-t*2.))*.15;float w=.66*pow(max(0.,1.-yy),.72)*(.62+.38*smoothstep(0.,.22,yy))+.015;float b=1.-abs(x)/w;float a=b*1.05+(n-.52)*(.9+2.1*yy)-yy*.25;float f=smoothstep(0.,.32,a)*smoothstep(0.,.07,y)*smoothstep(1.,.86,abs(v.x))*smoothstep(1.,.9,y);if(f<.01)discard;float h=clamp(a*1.05-yy*.28,0.,1.);vec3 c=mix(vec3(.78,.13,.02),vec3(1.,.42,.06),smoothstep(0.,.38,h));c=mix(c,vec3(1.,.76,.26),smoothstep(.3,.68,h));c=mix(c,vec3(1.,.95,.74),smoothstep(.74,1.1,h));gl_FragColor=vec4(c*f,f*(.55+.35*h));}'});
+const flameG=new THREE.PlaneGeometry(1,1),flame=k=>{const m=new THREE.Mesh(flameG,flameM);m.scale.setScalar(k);m.frustumCulled=false;m.renderOrder=3;m.userData.fx=1;return m};
+const ptsG=n=>{const a=[],g=new THREE.BufferGeometry();for(let i=0;i<n;i++)a.push(((i*.618)%1),((i+.5)/n),((i*.7549)%1));g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));return g};
+const sparkG=ptsG(TCH?14:26),smokeG=ptsG(TCH?8:14);
+const sparkM=new THREE.ShaderMaterial({uniforms:FU,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+ vertexShader:'uniform float uT,uH;varying float a;'+NSE+'void main(){vec3 s=position;vec4 w=modelMatrix*vec4(0,0,0,1);float q=uT*(.38+.34*s.x)+s.y*7.,t=fract(q),c=floor(q),e=h2(vec2(c,s.y*91.)),o=h2(vec2(s.z*57.,c));w.y+=.18+t*(1.1+1.1*o);w.x+=(e-.5)*.34+sin(t*7.+e*20.)*.13*t+t*t*.35;w.z+=(o-.5)*.3+cos(t*6.+o*20.)*.13*t;a=step(.34,h2(vec2(c+3.,s.x*31.)))*(1.-t)*(.65+.35*sin(uT*30.+e*40.));vec4 v=viewMatrix*w;gl_Position=projectionMatrix*v;gl_PointSize=max(1.5,uH*(.085+.05*e)*(1.-.5*t)/-v.z);}',
+ fragmentShader:'varying float a;void main(){float d=length(gl_PointCoord-.5)*2.;float f=min(1.,smoothstep(1.,0.,d)*a*1.7);if(f<.01)discard;gl_FragColor=vec4(mix(vec3(1.,.4,.08),vec3(1.,.88,.55),f)*f,f);}'});
+const smokeM=new THREE.ShaderMaterial({uniforms:FU,transparent:true,depthWrite:false,
+ vertexShader:'uniform float uT,uH;varying float a,r;void main(){vec3 s=position;vec4 w=modelMatrix*vec4(0,0,0,1);float t=fract(uT*.15+s.y);r=s.x*6.28+uT*.12;w.y+=.75+t*2.1;w.x+=(s.x-.5)*.22+sin(uT*.5+s.y*9.)*.16*t+t*t*.9;w.z+=(s.z-.5)*.22;a=smoothstep(0.,.22,t)*(1.-t)*(1.-t);vec4 v=viewMatrix*w;gl_Position=projectionMatrix*v;gl_PointSize=uH*(.34+.95*t)/-v.z;}',
+ fragmentShader:'uniform float uN;varying float a,r;'+NSE+'void main(){vec2 p=gl_PointCoord-.5;float d=length(p)*2.;float c=cos(r),s=sin(r);p=mat2(c,-s,s,c)*p;float n=ns(p*5.+r*3.)*.65+ns(p*11.+r)*.35;float f=smoothstep(1.,.15,d)*smoothstep(.18,.75,n+.25*(1.-d))*a*mix(.62,.42,uN);if(f<.004)discard;gl_FragColor=vec4(mix(vec3(.46,.45,.43),vec3(.15,.135,.13),uN),f);}'});
+const coalM=new THREE.MeshBasicMaterial({color:0xff5a1a});
+const fxPts=(g,m)=>{const p=new THREE.Points(g,m);p.frustumCulled=false;p.renderOrder=m===smokeM?2:5;p.userData.fx=p.userData.nb=1;return p};
+/* แสงไฟวูบวาบไม่ซ้ำจังหวะ: คลื่นหลายความถี่ที่ไม่ลงตัวกัน และวูบลงเป็นบางครั้ง */
+const flick=(t,k)=>{const a=Math.sin(t*7.3+k*2.1)*Math.sin(t*3.1+k),b=Math.sin(t*13.7+k*5.3)*.5+Math.sin(t*23.1+k*1.7)*.3,d=Math.max(0,Math.sin(t*1.7+k*3)*Math.sin(t*2.9+k)-.55);return 1+a*.1+b*.07-d*.45};
 function updLamp(e,g){const u=g.userData,lt=e===S.p?S.light:(e.lt===1?'flashlight':e.lt===2?'torch':null);
  if(!lt){if(u.lamp)u.lamp.visible=false;return}
  if(!u.lamp||u.lamp.userData.k!==lt){if(u.lamp)g.remove(u.lamp);const m=new THREE.Group();m.userData.k=lt;
-  if(lt==='torch'){const st=new THREE.Mesh(G.box,mat('#5a3a22'));st.scale.set(.05,.42,.05);st.position.y=.12;m.add(st);const fl=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),new THREE.MeshBasicMaterial({color:0xffa040}));fl.position.y=.38;m.add(fl);m.userData.fl=fl}
+  if(lt==='torch'){const st=new THREE.Mesh(G.box,mat('#5a3a22'));st.scale.set(.05,.42,.05);st.position.y=.12;m.add(st);const fl=flame(.42);fl.position.y=.3;m.add(fl)}
   else{const b=new THREE.Mesh(G.box,mat('#2a2a2a'));b.scale.set(.2,.06,.06);m.add(b);const h=new THREE.Mesh(G.box,new THREE.MeshBasicMaterial({color:0xfff4c8}));h.scale.set(.02,.07,.07);h.position.x=.11;m.add(h)}
   g.add(m);u.lamp=m}
  const m=u.lamp;m.visible=true;const hd=u.lhB||(u.lhB=g.getObjectByName('mixamorigLeftHand'));
  if(hd){g.updateMatrixWorld(true);const v=hd.getWorldPosition(new THREE.Vector3());g.worldToLocal(v);m.position.copy(v)}else m.position.set(.15,.95,-.25);
- if(m.userData.fl){const s=1+Math.sin(performance.now()/45)*.12;m.userData.fl.scale.set(s,1.6/s,s)}}
+}
 /* มือถือ: เต็มจอและล็อกแนวนอนเมื่อเริ่มเล่น (ถ้าเบราว์เซอร์ยอม) */
 const FS={no:0,seen:0,co:matchMedia('(pointer:coarse)'),app:navigator.standalone||matchMedia('(display-mode:fullscreen)').matches||matchMedia('(display-mode:standalone)').matches,
  can:()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled),on:()=>!!(document.fullscreenElement||document.webkitFullscreenElement)};
@@ -2475,8 +2495,11 @@ function mkObj(o,x,y){const g=new THREE.Group();{const vf=vo(x*T,y*T);g.position
     const b=new THREE.Mesh(G.sph,on?poleOkM:poleX);b.scale.set(.09,.09,.09);b.position.set(.06,.5,.28);g.add(b);break}
    case 'efridge':{const on=pwr(y*W+x)>=0;g.add(part('box','#c9d0cf',.76,1.5,.7,0,.78,0),part('box','#dfe5e3',.7,.92,.05,0,.5,.36),part('box','#dfe5e3',.7,.44,.05,0,1.24,.36),part('box','#6a7072',.05,.4,.06,.27,.6,.4,false),part('box','#6a7072',.05,.2,.06,.27,1.2,.4,false),part('box','#2b2e31',.7,.06,.64,0,.03,0));
     const b=new THREE.Mesh(G.box,on?poleOkM:poleX);b.scale.set(.08,.04,.03);b.position.set(-.24,1.4,.39);g.add(b);break}
-   case 'fire':for(let k=0;k<7;k++){const a=k/7*6.28;g.add(part('rock','#777770',.22,.17,.22,Math.cos(a)*.32,.07,Math.sin(a)*.32))}{const l1=part('box','#5a3a22',.6,.1,.1,0,.08,0);l1.rotation.y=.6;const l2=part('box','#5a3a22',.6,.1,.1,0,.1,0);l2.rotation.y=-.6;g.add(l1,l2);
-   const fl=new THREE.Mesh(G.cone,new THREE.MeshBasicMaterial({color:0xff7a2a}));fl.scale.set(.3,.5,.3);fl.position.y=.3;g.add(part('cyl','#2a221c',.6,.03,.6,0,.015,0,false));const f2=new THREE.Mesh(G.cone,new THREE.MeshBasicMaterial({color:0xffd04a}));f2.scale.set(.16,.32,.16);f2.position.y=.25;g.add(fl,f2);g.userData.fl=[fl,f2]}break;
+    case 'fire':{g.add(part('cyl','#1d1916',.74,.02,.74,0,.012,0,false),part('cyl','#4a4540',.5,.03,.5,.02,.02,0,false));
+     for(let k=0;k<10;k++){const a=k/10*6.283+(h>>>k&3)*.06,q=(h>>>(k*2)&7)/7,t=part('rock',['#5e5b55','#6e6a63','#4c4a46'][k%3],.17+q*.08,.13+q*.07,.16+q*.05,Math.cos(a)*.42,.05,Math.sin(a)*.42);t.rotation.set(q*.5,a+q*2,q*.4);g.add(t)}
+     for(let k=0;k<5;k++){const a=k/5*6.283+.4+(h>>>k&3)*.1,c=new THREE.Group(),t=part('cyl',k%2?'#4a3020':'#3a261a',.075,.56,.075,0,0,0),e=part('cyl','#17120f',.079,.2,.079,0,.2,0);c.add(t,e);c.position.set(Math.cos(a)*.17,.17,Math.sin(a)*.17);c.rotation.order='YXZ';c.rotation.y=-a;c.rotation.z=1.02-(k%2)*.12;g.add(c)}
+     for(let k=0;k<6;k++){const a=k*2.4+h,q=.05+(k%3)*.05,m=new THREE.Mesh(G.ico||G.sph,coalM);m.scale.set(.1,.06,.09);m.position.set(Math.cos(a)*q,.05,Math.sin(a)*q);m.rotation.y=a;g.add(m)}
+     const fl=flame(1.22);fl.position.y=.06;g.add(fl,fxPts(smokeG,smokeM),fxPts(sparkG,sparkM));break}
  }
  if(o.dr!=null&&o.t!=='fence'&&o.t!=='wall')g.rotation.y=-o.dr*Math.PI/2;
  bake(g,h,true,/^(tent|sofa|rug|hay)$/.test(o.t)?5:null);if(g.userData.lf)g.add(g.userData.lf);if(g.userData.gl)g.add(g.userData.gl);return g}
@@ -2936,7 +2959,7 @@ const ghost=new THREE.Mesh(G.box,new THREE.MeshBasicMaterial({color:0x9fe07a,tra
 const pvM=new THREE.MeshLambertMaterial({color:0x9fe07a,emissive:0x2c4a1c,transparent:true,opacity:.72});let pvG=null,pvK='';
 function preview(x,y,ok){if(x==null){if(pvG)pvG.visible=false;return}
  const d=curDr(sel,x,y),k=sel+d+(JN[sel]?'j'+conM(x,y):sel==='bench'?'':'');
- if(k!==pvK){if(pvG)scene.remove(pvG);pvK=k;pvG=mkObj({t:sel,hp:1,mx:1,w:0,c:null,g:0,dr:RTB[sel]?d:null,o:d%2?'v':'h'},x,y);pvG.traverse(m=>{if(m.isMesh){m.material=pvM;m.castShadow=false;m.receiveShadow=false}});scene.add(pvG)}
+ if(k!==pvK){if(pvG)scene.remove(pvG);pvK=k;pvG=mkObj({t:sel,hp:1,mx:1,w:0,c:null,g:0,dr:RTB[sel]?d:null,o:d%2?'v':'h'},x,y);pvG.traverse(m=>{if(m.userData.fx)m.visible=false;else if(m.isMesh){m.material=pvM;m.castShadow=false;m.receiveShadow=false}});scene.add(pvG)}
  const v=vo(x*T,y*T);pvG.position.set(x+.5+v.x,v.y+.01,y+.5+v.z);pvG.visible=true;pvM.color.set(ok?0x9fe07a:0xff5a4a);pvM.emissive.set(ok?0x2c4a1c:0x5a1a12)}
 const trG=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),trL=new THREE.Line(trG,new THREE.LineBasicMaterial({color:0xffe08a}));trL.visible=false;scene.add(trL);
 const RN=1400,rg=new THREE.BufferGeometry(),rp=new Float32Array(RN*6);for(let i=0;i<RN;i++){const x=rnd()*34-17,y=rnd()*14,z=rnd()*30-15;rp.set([x,y,z,x+.05,y+.42,z],i*6)}
@@ -3238,15 +3261,16 @@ let zpK=60,titleA=0,prM=2,prN=0,prT=0,prL=0;function render(dt,tm){
   sun.position.set(X+Math.cos(a)*R*Math.cos(el),R*Math.sin(el),Zz+.36*R*Math.cos(el));sun.target.position.set(X,0,Zz-2)}
  hemi.intensity=.3+(rainK?.72:.5)*dl;hemi.color.setRGB(.36,.46,.72).lerp(tmpC.setRGB(.7,.8,.95),dl);hemi.groundColor.setRGB(.1,.1,.12).lerp(tmpC.setRGB(.36,.32,.24),dl);renderer.toneMappingExposure=(1.02-.1*lowS)*(tiOn?1+1.9*(1-dl):1);for(const m of ENVM)m.envMapIntensity=(m.transparent?1.3:.5)*(.04+.96*dl);if(!zpK--){zpK=TCH?14:5;warmZ()}
  tmpC.copy(cNight).lerp(rainK?cRain:cDay,dl);scene.background.copy(tmpC);scene.fog.color.copy(tmpC);
- const nk=1-dl;lightTick();const lt=S.light,fk=lt==='torch'?1+Math.sin(tm*17)*.08+Math.sin(tm*31)*.05:1;   /* ไฟฉาย = สปอตไลต์ข้างหน้า · คบเพลิง = แสงส้มวูบวาบรอบตัว · ไม่มีไฟ = มืด */
+ const nk=1-dl;lightTick();const lt=S.light,fk=lt==='torch'?flick(tm*1.2,9):1;   /* ไฟฉาย = สปอตไลต์ข้างหน้า · คบเพลิง = แสงส้มวูบวาบรอบตัว · ไม่มีไฟ = มืด */
  spot.intensity=lt==='flashlight'?.5+nk*(HQ?7.5:8):0;plight.color.setHex(lt==='torch'?0xff9a4a:0xc8d2e8);plight.intensity=(lt==='torch'?.8+nk*6:nk*1.7)*fk;
  fxInit();beamM.visible=lt==='flashlight'&&nk>.05;glowM.visible=!!lt&&nk>.05;   /* บนมือถือพื้นไม่รับแสงสปอต จึงวาดลำแสงและวงแสงบนพื้นเพิ่ม */
  if(beamM.visible){const yy=.04+py;beamM.position.set(px+Math.cos(p.f)*3.75,yy,pz+Math.sin(p.f)*3.75);beamM.rotation.set(-Math.PI/2,0,-p.f);beamM.material.opacity=(HQ?.2:.62)*nk}
  if(glowM.visible){const s=(lt==='torch'?1:.36)*(lt==='torch'?1+Math.sin(tm*13)*.05:1);glowM.position.set(px,.035+py,pz);glowM.scale.set(s,s,1);glowM.material.color.setHex(lt==='torch'?0xff9a4a:0xfff0d0);glowM.material.opacity=(lt==='torch'?(HQ?.3:.7):.3)*nk*fk}
  spot.position.set(px,1.3+py,pz);spot.target.position.set(px+Math.cos(p.f)*6,py,pz+Math.sin(p.f)*6);plight.position.set(px,1.6+py,pz);
- const fl=[];for(const[i,v]of om)if(v.g.userData.lf)gateTick(i,v.g,dt);else if(v.g.userData.pl){const x=v.g.position.x+.4,z=v.g.position.z;fl.push([Math.hypot(x-px,z-pz),x,z,v.g,1])}else if(v.k==='fire'||v.k.startsWith('firer')){const x=v.g.position.x,z=v.g.position.z;fl.push([Math.hypot(x-px,z-pz),x,z,v.g]);const f=v.g.userData.fl;if(f){const s=1+Math.sin(tm*14+i)*.15;f[0].scale.set(.3*s,.5*s,.3*s);f[1].scale.set(.16,.32/s,.16)}}
+ const fl=[];for(const[i,v]of om)if(v.g.userData.lf)gateTick(i,v.g,dt);else if(v.g.userData.pl){const x=v.g.position.x+.4,z=v.g.position.z;fl.push([Math.hypot(x-px,z-pz),x,z,v.g,1])}else if(v.k==='fire'||v.k.startsWith('firer')){const x=v.g.position.x,z=v.g.position.z;fl.push([Math.hypot(x-px,z-pz),x,z,v.g]);}
+  FU.uT.value=tm%900;FU.uN.value=nk;FU.uH.value=renderer.domElement.height*camera.projectionMatrix.elements[5]*.5;coalM.color.setRGB(1.1*flick(tm*.45,2),.24*flick(tm*.4,5),.05);
  if(poleGM)poleGM.opacity=(HQ?.16:.6)*nk;
-  fl.sort((a,b)=>a[0]-b[0]);fires.forEach((l,k)=>{const f=fl[k];if(f&&f[0]<26&&f[4]){l.color.setHex(0xffd6a0);l.distance=12;l.position.set(f[1],2.7,f[2]+1);l.intensity=.2+nk*4.2}else if(f&&f[0]<26){l.color.setHex(0xff8a3a);l.distance=8;l.position.set(f[1],.8,f[2]);l.intensity=(1.2+nk*6.5)*(1+Math.sin(tm*11+k)*.08)}else l.intensity=0});
+  fl.sort((a,b)=>a[0]-b[0]);fires.forEach((l,k)=>{const f=fl[k];if(f&&f[0]<26&&f[4]){l.color.setHex(0xffd6a0);l.distance=12;l.position.set(f[1],2.7,f[2]+1);l.intensity=.2+nk*4.2}else if(f&&f[0]<26){l.color.setHex(0xff8a3a);l.distance=8;const q=flick(tm,k+f[1]*.3);l.position.set(f[1]+Math.sin(tm*5.1+k)*.05,.8+(q-1)*.35,f[2]+Math.cos(tm*4.3+k)*.05);l.intensity=(1.2+nk*6.5)*q}else l.intensity=0});
  fxInit();muzzle=Math.max(0,muzzle-dt);mlight.intensity=muzzle>0?34*muzzle/.09:0;mlight.position.set(px+Math.cos(p.f)*.8,1+py,pz+Math.sin(p.f)*.8);
  mfl.visible=muzzle>0;if(mfl.visible){const s=.6+Math.random()*.6;mfl.scale.set(s*1.7,s,s);mfl.position.set(px+Math.cos(p.f)*.78,.98+py+(p.y3||0),pz+Math.sin(p.f)*.78);mfl.rotation.set(0,-p.f,0)}partsTick(dt);
  tracer=Math.max(0,tracer-dt);trL.visible=tracer>0&&!!p._tr;if(trL.visible){const a=trG.attributes.position;a.setXYZ(0,px+Math.cos(p.f)*.5,.85+py,pz+Math.sin(p.f)*.5);a.setXYZ(1,p._tr.x/T+vf.x,.85+py,p._tr.y/T+vf.z);a.needsUpdate=true}

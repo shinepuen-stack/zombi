@@ -399,12 +399,21 @@ function setVO(){VOS=(S.up||[]).map((u,i)=>{const b=S.blds[u.b];return{x:b.x-u.x
 const hash=(x,y)=>((x*73856093)^(y*19349663))>>>0;
 
 /* ---------- data ---------- */
-const NAMES={wood:'ไม้',nail:'ตะปู',scrap:'เศษเหล็ก',water:'น้ำดื่ม',can:'อาหารกระป๋อง',noodles:'บะหมี่กึ่งสำเร็จรูป',chips:'ขนมขบเคี้ยว',fish:'ปลากระป๋อง',rice:'ข้าวสาร',mango:'มะม่วง',tomato:'มะเขือเทศ',carrot:'แครอท',cabbage:'กะหล่ำปลี',corn:'ข้าวโพด',bandage:'ผ้าพันแผล',pain:'ยาแก้ปวด',anti:'ยาปฏิชีวนะ',ammo:'กระสุน',shell:'กระสุนลูกซอง',smg:'กระสุน MP5',sTomato:'เมล็ดมะเขือเทศ',sCarrot:'เมล็ดแครอท',sCabbage:'เมล็ดกะหล่ำ',sCorn:'เมล็ดข้าวโพด'};
+const NAMES={wood:'ไม้',nail:'ตะปู',scrap:'เศษเหล็ก',water:'น้ำดื่ม',can:'อาหารกระป๋อง',noodles:'บะหมี่กึ่งสำเร็จรูป',chips:'ขนมขบเคี้ยว',fish:'ปลากระป๋อง',rice:'ข้าวสาร',mango:'มะม่วง',tomato:'มะเขือเทศ',carrot:'แครอท',cabbage:'กะหล่ำปลี',corn:'ข้าวโพด',bandage:'ผ้าพันแผล',pain:'ยาแก้ปวด',anti:'ยาปฏิชีวนะ',ammo:'กระสุน',shell:'กระสุนลูกซอง',smg:'กระสุนปืนกลมือ',ar:'กระสุนปืนกล',bolt:'ลูกดอก',sTomato:'เมล็ดมะเขือเทศ',sCarrot:'เมล็ดแครอท',sCabbage:'เมล็ดกะหล่ำ',sCorn:'เมล็ดข้าวโพด'};
 const FOOD={dRice:30,dCorn:30,dNood:38,dSoup:38,dFry:52,dStew:48,mango:12,tomato:14,carrot:16,corn:18,cabbage:26,chips:10,noodles:20,fish:25,can:30,rice:40};
 const EAT=['dNood','dRice','dSoup','dFry','dCorn','dStew','mango','tomato','carrot','corn','cabbage','chips','noodles','fish','can','rice'];
 const CROPS={tomato:{n:'มะเขือเทศ',seed:'sTomato',time:30,y:[2,4],c:'#e2513a'},carrot:{n:'แครอท',seed:'sCarrot',time:24,y:[2,3],c:'#f08a24'},corn:{n:'ข้าวโพด',seed:'sCorn',time:36,y:[3,4],c:'#f2d04a'},cabbage:{n:'กะหล่ำปลี',seed:'sCabbage',time:42,y:[2,2],c:'#b6e07c'}};
-const WEP={fists:{n:'มือเปล่า',d:12,cd:.45,r:1.1,arc:.7},knife:{n:'มีดทำครัว',d:18,cd:.3,r:1.05,arc:.55,dur:40,c:'#c9ccd1'},baton:{n:'ไม้กระบอง',d:22,cd:.42,r:1.4,arc:.9,dur:60,c:'#222'},bat:{n:'ไม้เบสบอล',d:27,cd:.5,r:1.65,arc:1.1,dur:50,c:'#c0925a'},crowbar:{n:'ชะแลง',d:30,cd:.55,r:1.45,arc:.9,dur:90,c:'#b8342a'},machete:{n:'มีดพร้า',d:38,cd:.45,r:1.45,arc:1.05,dur:55,c:'#d6d9de'},axe:{n:'ขวานเหล็ก',d:34,cd:.6,r:1.6,arc:1,dur:60,c:'#9aa0a8',axe:1},hatchet:{n:'ขวานทำมือ',d:20,cd:.55,r:1.35,arc:.85,dur:35,c:'#8a8f96',axe:1},spear:{n:'หอกไม้',d:24,cd:.6,r:2.6,arc:.3,dur:30,c:'#cfd3d8'},nailbat:{n:'ไม้ตอกตะปู',d:33,cd:.5,r:1.65,arc:1.1,dur:45,c:'#a0764a'},sledge:{n:'ค้อนปอนด์',d:58,cd:1,r:1.8,arc:1.35,dur:70,kb:28,tw:.45,c:'#555'},pistol:{n:'ปืนพก',d:60,cd:.5,r:9,gun:1,mag:12,rl:1.6,dur:200,c:'#222'},rifle:{n:'ปืนไรเฟิล',d:110,cd:1.1,r:14,gun:1,rifle:1,mag:5,rl:2.6,dur:120,c:'#3a2a1c'},shotgun:{n:'ปืนลูกซอง',d:16,pel:7,spr:.36,cd:.9,r:6.5,gun:1,rifle:1,mag:6,rl:3,dur:110,kb:30,c:'#3a2a1c',at:'shell'},mp5:{n:'ปืน MP5',d:16,cd:.11,r:10,gun:1,rifle:1,auto:1,mag:30,rl:2.2,dur:260,c:'#1e1e1e',at:'smg'}};
-/* ชนิดกระสุนของปืนแต่ละกระบอก: ปืนพก/ไรเฟิล = ammo · ลูกซอง = shell · MP5 = smg */
+const WEP={fists:{n:'มือเปล่า',d:12,cd:.45,r:1.1,arc:.7},knife:{n:'มีดทำครัว',d:18,cd:.3,r:1.05,arc:.55,dur:40,c:'#c9ccd1'},baton:{n:'ไม้กระบอง',d:22,cd:.42,r:1.4,arc:.9,dur:60,c:'#222'},bat:{n:'ไม้เบสบอล',d:27,cd:.5,r:1.65,arc:1.1,dur:50,c:'#c0925a'},crowbar:{n:'ชะแลง',d:30,cd:.55,r:1.45,arc:.9,dur:90,c:'#b8342a'},machete:{n:'มีดพร้า',d:38,cd:.45,r:1.45,arc:1.05,dur:55,c:'#d6d9de'},axe:{n:'ขวานเหล็ก',d:34,cd:.6,r:1.6,arc:1,dur:60,c:'#9aa0a8',axe:1},hatchet:{n:'ขวานทำมือ',d:20,cd:.55,r:1.35,arc:.85,dur:35,c:'#8a8f96',axe:1},spear:{n:'หอกไม้',d:24,cd:.6,r:2.6,arc:.3,dur:30,c:'#cfd3d8'},nailbat:{n:'ไม้ตอกตะปู',d:33,cd:.5,r:1.65,arc:1.1,dur:45,c:'#a0764a'},sledge:{n:'ค้อนปอนด์',d:58,cd:1,r:1.8,arc:1.35,dur:70,kb:28,tw:.45,c:'#555'},pistol:{n:'ปืนพก',d:60,cd:.5,r:9,gun:1,mag:12,rl:1.6,dur:200,c:'#222'},rifle:{n:'ปืนไรเฟิล',d:110,cd:1.1,r:14,gun:1,rifle:1,mag:5,rl:2.6,dur:120,c:'#3a2a1c'},shotgun:{n:'ปืนลูกซอง',d:16,pel:7,spr:.36,cd:.9,r:6.5,gun:1,rifle:1,mag:6,rl:3,dur:110,kb:30,c:'#3a2a1c',at:'shell'},mp5:{n:'ปืน MP5',d:16,cd:.11,r:10,gun:1,rifle:1,auto:1,mag:30,rl:2.2,dur:260,c:'#1e1e1e',at:'smg'},
+ revolver:{n:'ปืนลูกโม่',d:95,cd:.72,r:9.5,gun:1,mag:6,rl:2.4,dur:160,kb:22,sk:.24,snd:['pistol',.78,.75],c:'#555'},
+ silpis:{n:'ปืนพกเก็บเสียง',d:52,cd:.45,r:8.5,gun:1,sil:1,mag:12,rl:1.6,dur:170,sk:.06,snd:['pistol',1.7,.13],c:'#222'},
+ uzi:{n:'ปืน Uzi',d:13,cd:.075,r:7.5,gun:1,auto:1,mag:25,rl:1.7,dur:240,sp:.09,sk:.06,snd:['mp5',1.18,.45],c:'#222',at:'smg'},
+ ak:{n:'ปืน AK-47',d:36,cd:.14,r:12,gun:1,rifle:1,auto:1,mag:30,rl:2.6,dur:320,sp:.07,kb:10,sk:.12,snd:['mp5',.72,.75],c:'#5a3a22',at:'ar'},
+ m4:{n:'ปืน M4',d:28,cd:.11,r:13,gun:1,rifle:1,auto:1,mag:30,rl:2.2,dur:300,sp:.042,kb:8,sk:.08,snd:['mp5',.86,.62],c:'#2a2c2f',at:'ar'},
+ sniper:{n:'ปืนสไนเปอร์',d:240,cd:1.8,r:17,gun:1,rifle:1,mag:5,rl:3.2,dur:90,sp:.012,kb:34,sk:.4,prc:2,snd:['rifle',.78,.9],c:'#4a5236'},
+ dbarrel:{n:'ลูกซองแฝด',d:18,pel:10,spr:.46,cd:.3,r:5.5,gun:1,rifle:1,mag:2,rl:2,dur:90,kb:38,sk:.4,snd:['shotgun',.88,.9],c:'#6b4426',at:'shell'},
+ lmg:{n:'ปืนกลหนัก',d:30,cd:.09,r:12,gun:1,rifle:1,auto:1,mag:80,rl:4.8,dur:420,sp:.085,kb:11,sk:.13,snd:['mp5',.62,.8],c:'#33372f',at:'ar'},
+ crossbow:{n:'หน้าไม้',d:85,cd:.5,r:10,gun:1,rifle:1,sil:1,bow:1,mag:1,rl:1.5,dur:80,sp:.02,kb:16,sk:.05,snd:['whoosh',1.7,.5],c:'#6b4a2b',at:'bolt'}};
+/* ชนิดกระสุนของปืนแต่ละกระบอก: ปืนพก/ไรเฟิล/สไนเปอร์ = ammo · ลูกซอง = shell · MP5/Uzi = smg · AK/M4/ปืนกลหนัก = ar · หน้าไม้ = bolt */
 const AK=w=>(w&&w.at)||'ammo';
 const BUILD=[{k:'plot',n:'แปลงผัก',cost:{wood:2}},{k:'wall',n:'กำแพงไม้',cost:{wood:3,nail:2},hp:120},{k:'door',n:'ประตู',cost:{wood:4,nail:2},hp:100},{k:'bed',n:'เตียง',cost:{wood:4,scrap:1}},{k:'barrel',n:'ถังรองน้ำฝน',cost:{wood:3,scrap:2}},{k:'fire',n:'กองไฟ',cost:{wood:3}},{k:'bench',n:'โต๊ะช่าง',cost:{wood:4,nail:3}},{k:'fence',n:'รั้วเตี้ย (กระโดดข้ามได้)',cost:{wood:2,nail:1},hp:60},{k:'tent',n:'เต็นท์ (ย้ายฐาน)',cost:{tent:1}},{k:'stash',n:'ลังเก็บของ',cost:{wood:4,nail:2}},{k:'wbench',n:'โต๊ะซ่อมอาวุธ',cost:{wood:4,nail:4,scrap:4}},{k:'gen',n:'เครื่องปั่นไฟ',cost:{wood:2,nail:4,scrap:6}},{k:'pole',n:'เสาไฟ (ต้องมีเครื่องปั่นไฟ)',cost:{wood:2,nail:2,scrap:2}},{k:'efridge',n:'ตู้เย็น (ต้องมีเครื่องปั่นไฟ)',cost:{wood:2,nail:2,scrap:6}}];
 const CRAFT=[
@@ -415,6 +424,9 @@ const CRAFT=[
  {k:'nail',n:'ตะปู ×3',cost:{scrap:1},bench:1,give:{nail:3},d:'ตีเศษเหล็กเป็นตะปู'},
  {k:'ammo',n:'กระสุนทำเอง ×2',cost:{scrap:3,nail:2},bench:1,give:{ammo:2},d:'ใช้ได้ทั้งปืนพกและไรเฟิล'},
  {k:'shellc',n:'กระสุนลูกซองทำเอง ×2',cost:{scrap:2,nail:3},bench:1,give:{shell:2},d:'ใช้กับปืนลูกซอง'},
+ {k:'crossbow',n:'หน้าไม้',cost:{wood:5,scrap:4,nail:4,cloth:2},bench:1,d:'อาวุธยิงไกลที่แทบไม่มีเสียง'},
+ {k:'boltc',n:'ลูกดอก ×4',cost:{wood:1,nail:2},give:{bolt:4},d:'ใช้กับหน้าไม้'},
+ {k:'arc',n:'กระสุนปืนกลทำเอง ×5',cost:{scrap:3,nail:2},bench:1,give:{ar:5},d:'ใช้กับ AK-47 M4 และปืนกลหนัก'},
  {k:'tentkit',n:'เต็นท์พับ',cost:{wood:4,scrap:2},give:{tent:1},d:'กางเป็นที่นอนและย้ายฐานไปที่ใหม่ได้'}];
 const BN=Object.fromEntries(BUILD.map(b=>[b.k,b]));
 const JOBS={farm:'ทำสวน',guard:'เฝ้ายาม',build:'ช่าง/ตัดไม้',scav:'ออกหาของ',rest:'พักผ่อน'};
@@ -428,11 +440,11 @@ const LT={
  cabinet:[['noodles',2],['rice',2],['can',2],['bandage',1.5],['knife',.8],['sTomato',1],['sCarrot',1],['sCorn',.8],['nail',1],['pain',.6]],
  shelf:[['noodles',3],['chips',3],['can',3],['fish',2],['water',4],['rice',2],['pain',.5]],
  med:[['bandage',4],['pain',3],['anti',2],['water',1]],
- locker:[['baton',2],['pistol',.9],['rifle',.35],['shotgun',.3],['mp5',.18],['ammo',3],['shell',1.6],['smg',1.2],['bandage',1],['can',1],['machete',.8]],
- tools:[['shotgun',.12],['shell',.6],['nail',4],['scrap',3],['wood',2],['crowbar',1],['axe',1],['sledge',.6],['machete',.7],['sCabbage',.8]],
- crate:[['sTomato',2],['sCarrot',2],['sCabbage',2],['sCorn',2],['wood',3],['axe',.5],['can',1]],
- car:[['scrap',4],['nail',1.5],['water',1.2],['chips',1],['bandage',.6],['ammo',.4],['shell',.3],['shotgun',.06],['crowbar',.3]]};
-const QTY={wood:[2,4],nail:[2,5],scrap:[1,3],can:[1,2],noodles:[1,3],chips:[1,3],fish:[1,2],rice:[1,2],mango:[1,3],water:[1,2],sTomato:[2,4],sCarrot:[2,4],sCabbage:[1,3],sCorn:[2,3],bandage:[1,2],pain:[1,2],anti:[1,1],ammo:[4,10],shell:[3,8],smg:[10,24]};
+ locker:[['baton',2],['pistol',.9],['rifle',.35],['shotgun',.3],['mp5',.18],['revolver',.55],['silpis',.25],['uzi',.18],['ak',.16],['m4',.16],['sniper',.12],['lmg',.04],['ar',1.2],['ammo',3],['shell',1.6],['smg',1.2],['bandage',1],['can',1],['machete',.8]],
+ tools:[['shotgun',.12],['dbarrel',.14],['crossbow',.22],['bolt',.7],['shell',.6],['nail',4],['scrap',3],['wood',2],['crowbar',1],['axe',1],['sledge',.6],['machete',.7],['sCabbage',.8]],
+ crate:[['dbarrel',.12],['crossbow',.12],['bolt',.4],['sTomato',2],['sCarrot',2],['sCabbage',2],['sCorn',2],['wood',3],['axe',.5],['can',1]],
+ car:[['scrap',4],['nail',1.5],['water',1.2],['chips',1],['bandage',.6],['ammo',.4],['shell',.3],['shotgun',.06],['revolver',.06],['crowbar',.3]]};
+const QTY={wood:[2,4],nail:[2,5],scrap:[1,3],can:[1,2],noodles:[1,3],chips:[1,3],fish:[1,2],rice:[1,2],mango:[1,3],water:[1,2],sTomato:[2,4],sCarrot:[2,4],sCabbage:[1,3],sCorn:[2,3],bandage:[1,2],pain:[1,2],anti:[1,1],ammo:[4,10],shell:[3,8],smg:[10,24],ar:[12,28],bolt:[3,6]};
 let S,keys={},mouse={x:-1,y:-1,t:0,wx:0,wy:0},fx=[],sel=null,paused=false,started=false,uiT=0,flash=0,toastT=0,sig={},zoom=1,objT=0,revT=0,tracer=0,muzzle=0;
 
 /* ---------- ข้อมูลเพิ่ม: อาคาร ของ และตู้แบบใหม่ ---------- */
@@ -457,7 +469,7 @@ Object.assign(BOXN,{counter:'เคาน์เตอร์',desk:'โต๊ะ�
 Object.assign(LT,{counter:[['coffee',3],['energy',1.5],['chips',2],['water',2],['noodles',1]],
  desk:[['pain',1.5],['bandage',1],['chips',2],['coffee',1.5],['nail',1],['knife',.3]],
  bin:[['chips',2],['scrap',3],['nail',1],['water',1],['can',1],['bandage',.3]]});
-LT.safe=[['pistol',1.4],['shotgun',.6],['mp5',.5],['rifle',.6],['ammo',3],['shell',2],['smg',2],['anti',1.5],['energy',1]];
+LT.safe=[['revolver',1],['silpis',.8],['uzi',.6],['ak',.45],['m4',.45],['sniper',.4],['lmg',.15],['ar',1.8],['pistol',1.1],['shotgun',.6],['mp5',.5],['rifle',.6],['ammo',3],['shell',2],['smg',2],['anti',1.5],['energy',1]];
 LT.shelf.push(['coffee',1.5],['energy',.8]);LT.fridge.push(['coffee',.7],['energy',.7]);
 Object.assign(QTY,{coffee:[1,2],energy:[1,1]});
 Object.assign(NAMES,{coffee:'กาแฟกระป๋อง',energy:'เครื่องดื่มชูกำลัง',tent:'เต็นท์พับ'});
@@ -467,8 +479,8 @@ Object.assign(NAMES,{coffee:'กาแฟกระป๋อง',energy:'เค�
 const BAGS={bSchool:{n:'กระเป๋านักเรียน',cap:10,c:'#3a5f9a'},bDuffel:{n:'กระเป๋าสะพายข้าง',cap:15,c:'#6a6450'},bHike:{n:'เป้เดินป่า',cap:24,c:'#a8502e'},bArmy:{n:'เป้ทหาร',cap:32,c:'#4d5a3a'},bFrame:{n:'เป้โครงเหล็ก',cap:42,c:'#6a4e32'},bMil:{n:'เป้สนามขนาดใหญ่',cap:55,c:'#3c4630'}};
 for(const[k,b]of Object.entries(BAGS))NAMES[k]=b.n;
 const POCKET=8;
-const WT={wood:1.2,nail:.02,scrap:.6,water:.5,can:.4,noodles:.15,chips:.1,fish:.3,rice:1,mango:.25,tomato:.2,carrot:.15,cabbage:.6,corn:.3,bandage:.05,pain:.05,anti:.05,ammo:.02,shell:.04,smg:.015,coffee:.3,energy:.3,tent:3,sTomato:.01,sCarrot:.01,sCabbage:.01,sCorn:.01,bSchool:.5,bDuffel:.8,bHike:1,bArmy:1.2,bFrame:1.8,bMil:2.2,flashlight:.4,torch:.6};
-const WW={knife:.3,baton:.8,bat:1.2,crowbar:1.5,machete:1,axe:2,hatchet:1,spear:1.2,nailbat:1.5,sledge:4,pistol:.9,rifle:3.5,shotgun:3.2,mp5:2.5};
+const WT={wood:1.2,nail:.02,scrap:.6,water:.5,can:.4,noodles:.15,chips:.1,fish:.3,rice:1,mango:.25,tomato:.2,carrot:.15,cabbage:.6,corn:.3,bandage:.05,pain:.05,anti:.05,ammo:.02,shell:.04,smg:.015,ar:.02,bolt:.06,coffee:.3,energy:.3,tent:3,sTomato:.01,sCarrot:.01,sCabbage:.01,sCorn:.01,bSchool:.5,bDuffel:.8,bHike:1,bArmy:1.2,bFrame:1.8,bMil:2.2,flashlight:.4,torch:.6};
+const WW={knife:.3,baton:.8,bat:1.2,crowbar:1.5,machete:1,axe:2,hatchet:1,spear:1.2,nailbat:1.5,sledge:4,pistol:.9,rifle:3.5,shotgun:3.2,mp5:2.5,revolver:1.1,silpis:1.1,uzi:1.8,ak:3.8,m4:3.2,sniper:5,dbarrel:2.8,lmg:8,crossbow:2.6};
 LT.desk.push(['bSchool',.9]);LT.cabinet.push(['bDuffel',.25]);LT.shelf.push(['bDuffel',.3],['bHike',.12]);LT.crate.push(['bHike',.45]);LT.locker.push(['bArmy',.55]);LT.car.push(['bDuffel',.35]);
 LT.locker.push(['bMil',.16],['flashlight',.6]);LT.tools.push(['bFrame',.14],['flashlight',.5]);LT.crate.push(['bFrame',.1]);LT.car.push(['bFrame',.04],['flashlight',.25]);LT.cabinet.push(['flashlight',.3]);LT.desk.push(['flashlight',.15]);
 Object.assign(QTY,{bSchool:[1,1],bDuffel:[1,1],bHike:[1,1],bArmy:[1,1],bFrame:[1,1],bMil:[1,1],flashlight:[1,1]});
@@ -494,7 +506,7 @@ const bxN=(o,i)=>o.k==='car'?CARN[carV(i)]:BOXN[o.k];
 Object.assign(LT,{car_pickup:[['wood',3],['nail',2.5],['scrap',2.5],['fuel',1.4],['crowbar',.6],['axe',.35],['sTomato',.6],['sCorn',.6],['bDuffel',.25]],
  car_van:[['noodles',1.5],['water',2],['chips',1.5],['can',1.2],['bDuffel',.6],['bHike',.3],['scrap',1.5],['fuel',.9],['flashlight',.3]],
  car_truck:[['can',3],['water',3],['noodles',2.5],['rice',2],['wood',2],['fuel',1.4],['coffee',1],['bFrame',.12]],
- car_police:[['ammo',3],['shell',1.4],['baton',1.2],['pistol',.5],['shotgun',.22],['smg',.8],['bandage',1],['flashlight',.8]],
+ car_police:[['ammo',3],['shell',1.4],['baton',1.2],['pistol',.5],['shotgun',.22],['revolver',.3],['m4',.12],['ar',.7],['smg',.8],['bandage',1],['flashlight',.8]],
  car_ambu:[['bandage',4],['pain',3],['anti',1.6],['stom',1.8],['water',1]],
  car_taxi:[['water',2],['coffee',1.5],['energy',1],['chips',1.2],['pain',.5],['scrap',1.5],['fuel',1]],
  car_tuktuk:[['water',2],['mango',1.5],['chips',1.5],['energy',.9],['scrap',2],['fuel',.8]],
@@ -507,7 +519,7 @@ const DFX={dNood:{drink:10},dSoup:{drink:12},dFry:{rest:10},dStew:{rest:10,hp:10
 /* ---------- ไอคอนของในกระเป๋า (SVG วาดเอง 32x32) ---------- */
 const bpk=(c,d,x='')=>`<rect x="8" y="8" width="16" height="20" rx="4" fill="${c}"/><path d="M12 9q4-7 8 0" fill="none" stroke-width="2.2"/><rect x="11" y="18" width="10" height="7" rx="2" fill="${d}"/>`+x;
 const sdp=c=>`<rect x="8" y="5" width="16" height="22" rx="1.5" fill="#d9c89a"/><circle cx="16" cy="14" r="5" fill="${c}"/><path d="M11 22h10M11 24.5h7" stroke="#8a7a5a"/>`;
-const IC={
+const IC={revolver:`<path d="M10 9h18v4H16l-2 3-2.500 11h-6L8 14z" fill="#555"/><path d="M10 10h7v6h-7z" fill="#777"/>`,silpis:`<path d="M2 10h16v5H8l-2 10H2z" fill="#2a2a2a"/><path d="M18 10h12v4H18z" fill="#444"/>`,uzi:`<path d="M4 9h20v6H4z" fill="#2a2a2a"/><path d="M12 15h5v13h-5z" fill="#1a1a1a"/><path d="M24 11h5v2h-5z" fill="#444"/>`,ak:`<path d="M1 12h9l2 4-10 5z" fill="#7a4a28"/><path d="M9 11h13v5H9z" fill="#2a2a2a"/><path d="M22 11h5v4h-5z" fill="#7a4a28"/><path d="M27 12h4v1.500h-4z" fill="#333"/><path d="M15 16h4l4 9-4 1z" fill="#333"/>`,m4:`<path d="M1 12h7v7H1z" fill="#2a2c2f"/><path d="M8 10h14v6H8z" fill="#3a3d41"/><path d="M22 11h9v3h-9z" fill="#2a2c2f"/><path d="M15 16h4l1 8h-4z" fill="#222"/>`,sniper:`<path d="M1 13h10l-1 5-9 3z" fill="#4a5236"/><path d="M9 12h13v4H9z" fill="#4a5236"/><path d="M22 13h9v1.500h-9z" fill="#222"/><path d="M10 7h11v3H10z" fill="#222"/>`,dbarrel:`<path d="M1 14l9-2 1 4-9 6z" fill="#7a4a28"/><path d="M10 11h21v5H10z" fill="#4a4d52"/>`,lmg:`<path d="M1 12h7v7H1z" fill="#33372f"/><path d="M8 9h14v7H8z" fill="#33372f"/><path d="M22 11h9v2.500h-9z" fill="#222"/><path d="M12 16h9v9h-9z" fill="#4a5236"/>`,crossbow:`<path d="M2 14h27v3H2z" fill="#6b4a2b"/><path d="M20 4q9 11 0 23" fill="none" stroke="#333" stroke-width="2.500"/>`,ar:`<path d="M8 12l2-6 2 6v15h-4z" fill="#c9a03a"/><path d="M14 12l2-6 2 6v15h-4z" fill="#c9a03a"/><path d="M20 12l2-6 2 6v15h-4z" fill="#c9a03a"/>`,bolt:`<path d="M5 26L24 7l2 2L7 28z" fill="#a5814e"/><path d="M23 5l6-2-2 6z" fill="#aab0b8"/>`,
  dirty:`<rect x="12" y="3" width="8" height="4" rx="1" fill="#6a5a3a"/><path d="M11 8h10l2 4v15a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V12z" fill="#b9b48a"/><path d="M9 16h14v11a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z" fill="#7d7440"/><circle cx="13" cy="22" r="1.2" fill="#4a4422"/><circle cx="18" cy="25" r="1" fill="#4a4422"/>`,
  rot:`<path d="M7 18q0-9 9-9t9 9-9 10-9-10z" fill="#5f6338"/><circle cx="12" cy="17" r="2.4" fill="#2f331c"/><circle cx="19" cy="22" r="2.8" fill="#2f331c"/><path d="M10 6q-2-2 0-4M16 6q-2-2 0-4M22 6q-2-2 0-4" fill="none" stroke="#8fa05a"/>`,
  fuel:`<path d="M6 9h13l6 5v14H6z" fill="#b5392e"/><rect x="9" y="4" width="8" height="5" fill="#7a2018"/><path d="M19 8l6-3 2 3-5 4" fill="#d9c04a"/><path d="M10 15l10 9M20 15l-10 9" stroke="#7a2018" stroke-width="2"/>`,
@@ -563,13 +575,13 @@ const IC={
  smg:`<path d="M11 5h10l-2 23h-8z" fill="#2a2a2a"/><rect x="13" y="2" width="6" height="4" fill="#d4a83a"/><path d="M12 10h8M12 15h7M12 20h7" stroke="#444" stroke-width="1"/>`,
  rifle:`<path d="M1 12h24v3H1z" fill="#2a2a2a"/><path d="M25 11h6v2h-6z" fill="#2a2a2a"/><path d="M8 15h12l-2 3H8z" fill="#5a3a22"/><path d="M1 13l-0 5 7 3 2-6z" fill="#5a3a22"/><rect x="14" y="15" width="3" height="7" fill="#1a1a1a"/>`};
 const icon=(k,cls='')=>`<svg viewBox="0 0 32 32" class="${cls}" aria-hidden="true"><g stroke="#141414" stroke-width="1.1" stroke-linejoin="round"><use href="#ic_${IC[k]?k:'_'}"/></g></svg>`;
-const DESC={dirty:'น้ำจากบ่อหรือถังรองฝน ต้มที่กองไฟก่อนดื่ม ถ้าดื่มเลยอาจท้องเสีย · ใช้รดน้ำผักและทำอาหารได้',rot:'กินแล้วท้องเสียแน่นอน ทิ้งไปดีกว่า',fuel:'เติมเครื่องปั่นไฟ +20 หน่วย',stom:'รักษาอาการท้องเสียจากของเน่าหรือน้ำไม่สะอาด (รักษาเชื้อซอมบี้ไม่ได้)',dRice:'หุงสุกแล้ว',dCorn:'ปิ้งหอมๆ อิ่มกว่ากินดิบ',dNood:'ได้น้ำด้วย',dSoup:'อิ่มและได้น้ำด้วย',dFry:'อิ่มมาก ได้แรงด้วย',dStew:'อิ่มมาก ได้แรงและพลังชีวิตด้วย',wood:'วัสดุหลักสำหรับสร้างและคราฟต์',nail:'ใช้สร้างกำแพง ประตู และคราฟต์อาวุธ',scrap:'ตีเป็นตะปูหรือทำกระสุนที่โต๊ะช่าง',tent:'กางเพื่อย้ายฐานไปที่ใหม่',water:'ดื่มแก้กระหาย +35 · รดน้ำผักได้',coffee:'แรง +30 ทันที',energy:'แรง +55 ทันที',ammo:'กระสุนสำหรับปืนพกและไรเฟิล',shell:'กระสุนสำหรับปืนลูกซอง',smg:'กระสุน 9 มม. สำหรับปืน MP5',shotgun:'ยิงทีเดียวกระจายหลายลูก แรงมากในระยะใกล้ ใช้กระสุนลูกซอง',mp5:'ปืนกลมือ กดค้างเพื่อยิงรัว ใช้กระสุน MP5',bandage:'พันแผล พลังชีวิต +35',pain:'พลังชีวิต +15 และแรง +25',anti:'รักษาอาการติดเชื้อจากการถูกกัด',
+const DESC={dirty:'น้ำจากบ่อหรือถังรองฝน ต้มที่กองไฟก่อนดื่ม ถ้าดื่มเลยอาจท้องเสีย · ใช้รดน้ำผักและทำอาหารได้',rot:'กินแล้วท้องเสียแน่นอน ทิ้งไปดีกว่า',fuel:'เติมเครื่องปั่นไฟ +20 หน่วย',stom:'รักษาอาการท้องเสียจากของเน่าหรือน้ำไม่สะอาด (รักษาเชื้อซอมบี้ไม่ได้)',dRice:'หุงสุกแล้ว',dCorn:'ปิ้งหอมๆ อิ่มกว่ากินดิบ',dNood:'ได้น้ำด้วย',dSoup:'อิ่มและได้น้ำด้วย',dFry:'อิ่มมาก ได้แรงด้วย',dStew:'อิ่มมาก ได้แรงและพลังชีวิตด้วย',wood:'วัสดุหลักสำหรับสร้างและคราฟต์',nail:'ใช้สร้างกำแพง ประตู และคราฟต์อาวุธ',scrap:'ตีเป็นตะปูหรือทำกระสุนที่โต๊ะช่าง',tent:'กางเพื่อย้ายฐานไปที่ใหม่',water:'ดื่มแก้กระหาย +35 · รดน้ำผักได้',coffee:'แรง +30 ทันที',energy:'แรง +55 ทันที',ammo:'กระสุนสำหรับปืนพก ปืนลูกโม่ ไรเฟิล และสไนเปอร์',ar:'กระสุนสำหรับ AK-47 M4 และปืนกลหนัก',bolt:'ลูกดอกสำหรับหน้าไม้ ยิงโดนแล้วมีโอกาสครึ่งหนึ่งที่เก็บคืนได้',revolver:'แรงกว่าปืนพกมาก แต่ยิงช้าและมีแค่ 6 นัด',silpis:'เสียงเบามาก ได้ยินเฉพาะซอมบี้ที่อยู่ติดๆ',uzi:'ปืนกลมือถือมือเดียว ยิงรัวที่สุด แต่กระจาย เหมาะกับระยะใกล้',ak:'ยิงรัวและแรง แต่สะบัดมาก เล็งก่อนยิงจะแม่นขึ้น',m4:'ยิงรัวและแม่นกว่า AK-47 แต่เบากว่า',sniper:'ไกลและแรงที่สุด ยิงทะลุได้อีก 2 ตัวที่อยู่ข้างหลัง',dbarrel:'ยิงได้ 2 นัดติดกัน แรงมากตอนประชิด',lmg:'แม็ก 80 นัด กดค้างกวาดฝูงได้ แต่หนักและรีโหลดนาน',crossbow:'แทบไม่มีเสียง ยิงได้ทีละดอก คราฟต์ได้เองพร้อมลูกดอก',shell:'กระสุนสำหรับปืนลูกซอง',smg:'กระสุน 9 มม. สำหรับ MP5 และ Uzi',shotgun:'ยิงทีเดียวกระจายหลายลูก แรงมากในระยะใกล้ ใช้กระสุนลูกซอง',mp5:'ปืนกลมือ กดค้างเพื่อยิงรัว ใช้กระสุนปืนกลมือ',bandage:'พันแผล พลังชีวิต +35',pain:'พลังชีวิต +15 และแรง +25',anti:'รักษาอาการติดเชื้อจากการถูกกัด',
  mango:'ผลไม้หวาน เก็บได้จากต้นมะม่วง',tomato:'ผักจากแปลง',carrot:'ผักจากแปลง',corn:'ผักจากแปลง อิ่มนาน',cabbage:'ผักจากแปลง อิ่มที่สุดในบรรดาผัก',chips:'ของกินเล่น อิ่มนิดหน่อย',noodles:'บะหมี่กึ่งสำเร็จรูป',fish:'ปลากระป๋อง',can:'อาหารกระป๋อง อิ่มมาก',rice:'หุงเป็นข้าวสวยหรือทำข้าวผัดที่กองไฟ',
  sTomato:'ปลูกในแปลงผัก โต 30 ชม.',sCarrot:'ปลูกในแปลงผัก โต 24 ชม.',sCabbage:'ปลูกในแปลงผัก โต 42 ชม.',sCorn:'ปลูกในแปลงผัก โต 36 ชม.',
  bSchool:'กระเป๋าใบเล็ก ความจุ +10 กก.',bDuffel:'กระเป๋าสะพายข้าง ความจุ +15 กก.',bHike:'เป้ใบใหญ่ ความจุ +24 กก.',bArmy:'เป้ทหาร ความจุ +32 กก.',
  fists:'ไม่ได้ถืออาวุธ',knife:'เบาและตีเร็ว แต่ระยะสั้น',baton:'ไม้กระบองตำรวจ ทนทาน',bat:'ตีกวาดกว้าง',crowbar:'ทนทานมาก',machete:'คม ดาเมจสูง',axe:'อาวุธและเครื่องมือโค่นต้นไม้ (ได้ไม้ 4)',hatchet:'โค่นต้นไม้ได้ (ได้ไม้ 3)',spear:'แทงได้ไกลที่สุด',nailbat:'แรงกว่าไม้เบสบอล',sledge:'ช้าแต่แรงมาก กระเด็นไกล',pistol:'ยิงไกล เสียงดังเรียกซอมบี้',rifle:'ยิงไกลและแรงมาก เสียงดัง'};
 const CATS=[['all','ทั้งหมด'],['food','อาหาร/น้ำ'],['med','ยา'],['mat','วัสดุ'],['seed','เมล็ด'],['wep','อาวุธ']];
-const catOf=k=>GEAR[k]?'gear':FOOD[k]||['water','dirty','rot','coffee','energy'].includes(k)?'food':['bandage','pain','anti','stom'].includes(k)?'med':/^s[A-Z]/.test(k)?'seed':(k==='ammo'||k==='shell'||k==='smg')?'wep':'mat';
+const catOf=k=>GEAR[k]?'gear':FOOD[k]||['water','dirty','rot','coffee','energy'].includes(k)?'food':['bandage','pain','anti','stom'].includes(k)?'med':/^s[A-Z]/.test(k)?'seed':(k==='ammo'||k==='shell'||k==='smg'||k==='ar'||k==='bolt')?'wep':'mat';
 /* ---------- ชุดและอุปกรณ์สวมใส่ ----------
    s=ช่อง · def=ลดดาเมจ % · inf=ลดโอกาสติดเชื้อ % · cap=แบกเพิ่ม กก. · spd=เดินเร็วขึ้น % · w=น้ำหนัก · lk=หน้าตาที่เปลี่ยนบนตัวละคร */
 const shade=(c,f)=>'#'+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(c.substr(i,2),16)*f)).toString(16).padStart(2,'0')).join('');
@@ -882,11 +894,11 @@ const loadR=()=>Math.max(carryW()/capW(),gOv?1.02:0);
    gSync ปรับตารางให้ตรงกับของที่มีเสมอ ของที่วางไม่ลงจะ "ล้น" ไม่หาย */
 const GCOL=10;let gOv=0,gDrag=null,gSelP=null;
 /* กว้าง สูง มุมหมุนรูปให้นอน ขนาดรูป */
-const GSZ={knife:[2,1,45],machete:[3,1,45],bat:[4,1,45],nailbat:[4,1,45],crowbar:[4,1,45],baton:[3,1,45],spear:[5,1,45],axe:[4,2,45],hatchet:[3,2,45],sledge:[5,2,45],pistol:[2,2,0],rifle:[5,2,0],shotgun:[5,2,0],mp5:[3,2,0],
+const GSZ={knife:[2,1,45],machete:[3,1,45],bat:[4,1,45],nailbat:[4,1,45],crowbar:[4,1,45],baton:[3,1,45],spear:[5,1,45],axe:[4,2,45],hatchet:[3,2,45],sledge:[5,2,45],pistol:[2,2,0],rifle:[5,2,0],shotgun:[5,2,0],mp5:[3,2,0],revolver:[2,2,0],silpis:[3,2,0],uzi:[2,2,0],ak:[5,2,0],m4:[5,2,0],sniper:[5,2,0],dbarrel:[4,2,0],lmg:[5,2,0],crossbow:[4,2,0],
  wood:[2,2],rice:[2,2],tent:[3,2],fuel:[2,2],water:[1,2,0,2],dirty:[1,2,0,2],torch:[1,3,0,3],flashlight:[2,1,0,1.9]};
 for(const k in BAGS)GSZ[k]=[3,3];
 const GSS={head:[2,2],face:[1,1],torso:[2,3],vest:[2,3],hands:[1,1],legs:[2,2],feet:[2,2]};
-const GSTK={dirty:3,fuel:1,cloth:20,wood:8,nail:60,scrap:6,water:3,rice:5,ammo:50,shell:25,smg:60,tent:1,flashlight:1,torch:2,sTomato:20,sCarrot:20,sCabbage:20,sCorn:20};
+const GSTK={dirty:3,fuel:1,cloth:20,wood:8,nail:60,scrap:6,water:3,rice:5,ammo:50,shell:25,smg:60,ar:60,bolt:20,tent:1,flashlight:1,torch:2,sTomato:20,sCarrot:20,sCabbage:20,sCorn:20};
 const gSz=(k,r)=>{const a=GSZ[k]||(GEAR[k]&&GSS[GEAR[k].s])||[1,1];return r?[a[1],a[0]]:[a[0],a[1]]};
 const gStk=k=>GSTK[k]||(GEAR[k]||BAGS[k]?1:5);
 const GROW={bSchool:4,bDuffel:5,bHike:6,bArmy:7,bFrame:8,bMil:10};
@@ -961,7 +973,7 @@ function gInit(){const B=$('invG');B.addEventListener('contextmenu',e=>e.prevent
 function gStop(){const D=gDrag;if(!D)return;gDrag=null;if(D.el)D.el.remove();if(D.gh)D.gh.remove();sig={}}
 /* ---------- ให้ของ (เพื่อนร่วมทีม และเพื่อนที่เล่นด้วยกัน) ---------- */
 let gvT=null;   /* {s:id} หรือ {p:peer} */
-const svK=k=>!!(GEAR[k]||FOOD[k]||['water','coffee','energy','bandage','pain','anti','ammo','shell','smg'].includes(k));
+const svK=k=>!!(GEAR[k]||FOOD[k]||['water','coffee','energy','bandage','pain','anti','ammo','shell','smg','ar','bolt'].includes(k));
 const gW=w=>w&&typeof w==='object'&&WEP[w.k]&&w.k!=='fists'?Object.assign({k:w.k,d:cl(+w.d||0,0,WEP[w.k].dur)},WEP[w.k].gun?{m:cl(w.m|0,0,WEP[w.k].mag)}:{}):null;
 const svDef=(s,f)=>Object.values(s.gr||{}).reduce((a,k)=>a+((GEAR[k]||{})[f]||0),0);
 const svArm=s=>{if(s.w2&&s.w2.d>0&&!(s.wp&&s.wp.d>0)){const o=s.wp;s.wp=s.w2;s.w2=o||null}s.wk=s.wp&&s.wp.d>0?s.wp.k:''};
@@ -1023,7 +1035,7 @@ function svAim(a,b){const d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.ceil(d/8);let q=-
 function svShoot(s,z,d){const w=svWp(s);if(!w||!w.gun)return false;const ak=AK(w);
  if(!(s.wp.m>0)){const t=svTake(s,ak,w.mag);if(!t){if(GT-(s._amT??-99)>25){s._amT=GT;say(s,'กระสุนหมดแล้ว!','#ffcf8a');msg(s.n+' ไม่มี'+NAMES[ak]+' ให้กระสุนกับเขา หรือฝากไว้ในลัง','bad')}return false}s.wp.m=t;s.cd=Math.max(s.cd,w.rl);say(s,'รีโหลด!')}
  if(d>Math.min(8.5,w.r*.9)*T||d<T*.8||!svAim(s,z))return false;
- if(s.cd<=0){const n=w.auto?Math.min(3,s.wp.m):1;s.cd=w.auto?.7:Math.max(1,w.cd+.4);s.wp.m-=n;s.an=(s.an||0)+1;s.tw=.2;gunShot(s.wk,s.x,s.y);noise(s.x,s.y,12);svWear(s,n);
+ if(s.cd<=0){const n=w.auto?Math.min(w.d>20?2:3,s.wp.m):1;s.cd=w.auto?.7:Math.max(1,w.cd+.4);s.wp.m-=n;s.an=(s.an||0)+1;s.tw=.2;gunShot(s.wk,s.x,s.y);noise(s.x,s.y,w.sil?3:12);svWear(s,n);
   if(rnd()<.78)hitX(z,Math.round(w.pel?w.d*3.5:w.auto?w.d*n:w.d*.75),s);else fxt(z.x,z.y-18,'พลาด!','#cfe8ff')}
  return true}
 /* ---------- ฐานที่มั่น: ยึดอาคารเป็นฐานและย้ายฐาน ---------- */
@@ -1067,14 +1079,14 @@ const wep=()=>S.eq>=0&&S.weps[S.eq]?WEP[S.weps[S.eq].k]:WEP.fists;const ewk=e=>e
 const hasAxe=()=>S.weps.some(w=>WEP[w.k].axe&&!(w.d<=0));
 const brk=w=>msg(WEP[w.k].n+'พังอยู่ ต้องซ่อมที่โต๊ะซ่อมอาวุธก่อน','bad');
 /* วัสดุที่ใช้ซ่อมจากพังจนเต็ม: เสียหายน้อยก็ใช้น้อยลงตามสัดส่วน */
-const FIX={knife:{scrap:2},baton:{scrap:1,nail:1},bat:{wood:2,nail:1},crowbar:{scrap:3},machete:{scrap:3},axe:{wood:1,scrap:2},hatchet:{wood:1,nail:1},spear:{wood:2},nailbat:{wood:1,nail:3},sledge:{wood:1,scrap:3},pistol:{scrap:4,nail:2},rifle:{wood:1,scrap:5,nail:3},shotgun:{wood:1,scrap:5,nail:3},mp5:{scrap:6,nail:4}};
+const FIX={knife:{scrap:2},baton:{scrap:1,nail:1},bat:{wood:2,nail:1},crowbar:{scrap:3},machete:{scrap:3},axe:{wood:1,scrap:2},hatchet:{wood:1,nail:1},spear:{wood:2},nailbat:{wood:1,nail:3},sledge:{wood:1,scrap:3},pistol:{scrap:4,nail:2},rifle:{wood:1,scrap:5,nail:3},shotgun:{wood:1,scrap:5,nail:3},mp5:{scrap:6,nail:4},revolver:{scrap:4,nail:2},silpis:{scrap:4,nail:3},uzi:{scrap:5,nail:3},ak:{wood:1,scrap:6,nail:4},m4:{scrap:7,nail:4},sniper:{scrap:7,nail:4},dbarrel:{wood:1,scrap:4,nail:2},lmg:{scrap:10,nail:6},crossbow:{wood:2,scrap:2}};
 const fixCost=w=>{const f=1-Math.max(0,w.d)/WEP[w.k].dur;return Object.fromEntries(Object.entries(FIX[w.k]||{scrap:2}).map(([k,v])=>[k,Math.max(1,Math.ceil(v*f-1e-9))]))};
 /* ---------- ย่อยของ ----------
    ผ้าและกระเป๋าย่อยด้วยมือได้ทุกที่ อาวุธและของโลหะ (SHARD) ต้องอยู่ใกล้โต๊ะช่างหรือโต๊ะซ่อม
    อาวุธยิ่งสภาพดียิ่งได้มาก และได้น้อยกว่าค่าคราฟต์กับค่าซ่อมเสมอ กันปั๊มของ */
 const SALV={gCap:{cloth:1},gBeanie:{cloth:2},gMoto:{scrap:2,cloth:1},gArmyH:{scrap:3,cloth:1},gMask:{cloth:1},gGas:{scrap:1,cloth:1},gHood:{cloth:4},gDenim:{cloth:4},gLeather:{cloth:5},gRig:{cloth:4,scrap:1},gVest:{cloth:4,scrap:3},gTac:{cloth:5,scrap:5},gGlove:{cloth:1},gGloveL:{cloth:2},gJeans:{cloth:3},gCargo:{cloth:4},gPad:{cloth:3,scrap:2},gSneak:{cloth:2},gBoot:{cloth:2,nail:2},gArmyB:{cloth:3,nail:3},
  bSchool:{cloth:4},bDuffel:{cloth:6},bHike:{cloth:8},bArmy:{cloth:10,scrap:1},bFrame:{cloth:8,scrap:4},bMil:{cloth:14,scrap:2},flashlight:{scrap:1},tent:{cloth:3,wood:1,scrap:1},
- knife:{scrap:1},baton:{scrap:1},bat:{wood:2},crowbar:{scrap:3},machete:{scrap:2},axe:{scrap:2,wood:1},hatchet:{wood:1,nail:1},spear:{wood:1},nailbat:{wood:1,nail:3},sledge:{scrap:4,wood:1},pistol:{scrap:4,nail:2},rifle:{scrap:5,nail:3,wood:1},shotgun:{scrap:5,nail:3,wood:1},mp5:{scrap:6,nail:4}};
+ knife:{scrap:1},baton:{scrap:1},bat:{wood:2},crowbar:{scrap:3},machete:{scrap:2},axe:{scrap:2,wood:1},hatchet:{wood:1,nail:1},spear:{wood:1},nailbat:{wood:1,nail:3},sledge:{scrap:4,wood:1},pistol:{scrap:4,nail:2},rifle:{scrap:5,nail:3,wood:1},shotgun:{scrap:5,nail:3,wood:1},mp5:{scrap:6,nail:4},revolver:{scrap:4,nail:2},silpis:{scrap:4,nail:3},uzi:{scrap:5,nail:3},ak:{wood:1,scrap:6,nail:4},m4:{scrap:7,nail:4},sniper:{scrap:7,nail:4},dbarrel:{wood:1,scrap:4,nail:2},lmg:{scrap:10,nail:6},crossbow:{wood:2,scrap:2}};
 const SHARD=k=>!!WEP[k]||['gMoto','gArmyH','gVest','gTac','flashlight'].includes(k);
 const nearSalv=()=>nearBench()||nearFix();
 function salvOut(k,w){const o={},q=w?.5+.5*Math.max(0,w.d)/WEP[k].dur:1;Object.entries(SALV[k]||{}).forEach(([m,v],i)=>{const n=w?Math.floor(v*q+1e-9):v;if(n>0||!i)o[m]=Math.max(1,n)});if(w&&WEP[k].gun&&w.m>0)o[AK(WEP[k])]=w.m;return o}
@@ -1316,7 +1328,7 @@ function zAct(z,dt,nr){const q=z._sp;q.t-=dt;z.mv=0;const g=q.g;if(g&&q.k!==7)z.
  else if(q.k===4){z._sp=null;if(g.hp>0)spit(z,g,.6)}
  else if(q.k===8){if(g.hp>0)spit(z,g,1.8);q.t=.32;if(--q.n<=0)z._sp=null}}
 /* บอสตาย: ของรางวัลให้ทุกคนที่อยู่ใกล้ */
-function bossDie(z){const L=z.v===5?{ammo:12,shell:8,smg:30,scrap:8,anti:1}:{ammo:8,smg:40,shell:6,anti:2,bandage:4},nr=h=>Math.hypot(h.x-z.x,h.y-z.y)<30*T;let n=0;
+function bossDie(z){const L=z.v===5?{ammo:12,shell:8,smg:30,scrap:8,anti:1,ar:24}:{ammo:8,ar:16,smg:40,shell:6,anti:2,bandage:4},nr=h=>Math.hypot(h.x-z.x,h.y-z.y)<30*T;{const gk=pick(['ak','m4','sniper','lmg','uzi','silpis']);bPile(z.x,z.y,{},[{k:gk,d:Math.round(WEP[gk].dur*.8),m:WEP[gk].mag}]);msg('บอสทำ'+WEP[gk].n+'หล่นไว้ที่พื้น!','good')}let n=0;
  for(const r of CO.targets())if(nr(r)){for(const k in L)CO.giveP(r.peer,k,L[k]);n++}
  if(nr(S.p)||!n){for(const k in L)add(k,L[k]);msg('ล้ม'+ZT[z.v].n+'ได้แล้ว! ได้ '+Object.entries(L).map(([k,v])=>NAMES[k]+' '+v).join(', '),'good')}
  else msg('ล้ม'+ZT[z.v].n+'ได้แล้ว!','good')}
@@ -1564,7 +1576,7 @@ function interact(){if(!started||S.over||S.p._a||paused||S.p.dead)return;if(FIN)
  S.p._a={t:0,d:a.d,f:a.f,l:a.l,chop:a.chop,face:a.face}}
 function reload(){const p=S.p;if(!started||S.over||p.dead||paused||p.rl||FIN)return;const wo=S.eq>=0?S.weps[S.eq]:null,w=wo&&WEP[wo.k];if(!w||!w.gun)return;
  if((wo.m||0)>=w.mag){msg('แม็กกาซีนเต็มแล้ว');return}if(!(S.inv[AK(w)]>0)){msg('ไม่มี'+NAMES[AK(w)]+'สำรอง หาได้จากป้อมตำรวจ ซากรถ หรือคราฟต์ที่โต๊ะช่าง','bad');return}
- p.rl={t:0,d:w.rl,w:wo};if(wo.k==='mp5')snd('mp5r',{v:.6,rate:1.27,jit:0});else{snd('reload',{v:.55,dl:w.rl*.25,jit:.04});if(w.rl>2)snd('reload',{v:.45,dl:w.rl*.65,jit:.04})}p._a=null;fxt(p.x,p.y-18,'รีโหลด…','#e6c25a');renderUI(true)}
+ p.rl={t:0,d:w.rl,w:wo};if(w.at==='smg')snd('mp5r',{v:.6,rate:1.27,jit:0});else{snd('reload',{v:.55,dl:w.rl*.25,jit:.04});if(w.rl>2)snd('reload',{v:.45,dl:w.rl*.65,jit:.04})}p._a=null;fxt(p.x,p.y-18,'รีโหลด…','#e6c25a');renderUI(true)}
 function swapWep(i){if(!started||S.over||S.p.dead||FIN)return;if(i==null){i=S.eq+1;while(i<S.weps.length&&S.weps[i].d<=0)i++;if(i>=S.weps.length)i=-1}if(i>=S.weps.length)return;if(i>=0&&S.weps[i].d<=0){brk(S.weps[i]);return}S.eq=i;S.p.rl=null;msg('ถือ'+wep().n+(wep().gun?' · แม็ก '+(S.weps[S.eq].m||0)+'/'+wep().mag:''))}
 /* ทิ้งของ: วางเป็นกองไว้ที่พื้น กลับมาเก็บได้ */
 /* ใช้ของชิ้นที่เลือกในกระเป๋า */
@@ -1577,7 +1589,7 @@ const USABLE=k=>!!(GEAR[k]||BAGS[k]||FOOD[k]||['water','dirty','rot','stom','ban
 const HOTOK=k=>USABLE(k)&&!GEAR[k]&&!BAGS[k];
 const QN=['ปืนหลัก','ปืนรอง','มีลี่หลัก','มีลี่รอง'];
 function qSync(){const at=[-1,-1,-1,-1],W=S.weps,g=w=>!!WEP[w.k].gun;W.forEach((w,i)=>{if(w.q>=0){if(at[w.q]>=0||g(w)!==w.q<2)delete w.q;else at[w.q]=i}});
- for(const ps of[0,1])for(let q=0;q<4;q++){if(at[q]>=0)continue;let b=-1;W.forEach((w,i)=>{if(w.q!=null||w.d<=0||g(w)!==q<2)return;if(!ps&&q<2&&(w.k==='pistol')!==(q===1))return;if(b<0||WEP[w.k].d>WEP[W[b].k].d)b=i});if(b>=0){W[b].q=q;at[q]=b}}
+ for(const ps of[0,1])for(let q=0;q<4;q++){if(at[q]>=0)continue;let b=-1;W.forEach((w,i)=>{if(w.q!=null||w.d<=0||g(w)!==q<2)return;if(!ps&&q<2&&!WEP[w.k].rifle!==(q===1))return;if(b<0||WEP[w.k].d>WEP[W[b].k].d)b=i});if(b>=0){W[b].q=q;at[q]=b}}
  return at}
 function setQ(i,q){const w=S.weps[i];if(!w||!!WEP[w.k].gun!==q<2)return;if(w.q===q){w.q=-1;msg('เอา'+WEP[w.k].n+'ออกจากช่อง'+QN[q]);return}const o=w.q>=0?w.q:-1;for(const x of S.weps)if(x!==w&&x.q===q)x.q=o;w.q=q;msg(WEP[w.k].n+' อยู่ช่อง'+QN[q]+'แล้ว','good')}
 const hotL=n=>{const a=qSync();return[a[n*2],a[n*2+1]].filter(i=>i>=0)};
@@ -1664,7 +1676,7 @@ let aimR=false,aimT=false,aimA=0,aimB=0,aimL=null;
 const aimOn=()=>{const p=S.p;return(aimR||aimT)&&started&&!paused&&!sel&&!!wep().gun&&!p.dead&&!S.over&&!p.jump&&!p._a&&!FIN};
 const aimRg=w=>w.r*(1+.25*aimA);
 /* ความกระจายของกระสุน (เรเดียน): เดินหรือยิงรัวแล้วเป้ากว้าง เล็งแล้วแคบ */
-const aimSp=()=>{const w=wep(),p=S.p;return(((w.auto?.055:w.rifle?.035:.045)+(p.mv?.06:0))*(1-.88*aimA)+aimB*(1-.55*aimA))};
+const aimSp=()=>{const w=wep(),p=S.p;return(((w.sp??(w.auto?.055:w.rifle?.035:.045))+(p.mv?.06:0))*(1-.88*aimA)+aimB*(1-.55*aimA))};
 function aimHit(f,rg){const p=S.p;let h=null,bd=rg*T;for(const z of foesP()){if(z.hp<=0)continue;const dx=z.x-p.x,dy=z.y-p.y,d=Math.hypot(dx,dy);if(d>bd)continue;const a=Math.abs(((Math.atan2(dy,dx)-f+Math.PI*3)%(Math.PI*2))-Math.PI);if(a<(TCH?.2:Math.max(.08,Math.atan(T*.75/Math.max(d,1))))||(a<.5&&d<T*2)){bd=d;h=z}}return h}
 function aimTick(dt){const p=S.p,on=aimOn();if(aimT&&!wep().gun)aimT=false;aimA=cl(aimA+(on?dt*5:-dt*7),0,1);aimB=Math.max(0,aimB-dt*(aimB>.1?.45:.22));aimL=null;
  if(on&&TCH){let b=1e9;for(const z of foesP()){if(z.hp<=0)continue;const dx=z.x-p.x,dy=z.y-p.y,d=Math.hypot(dx,dy);if(d>wep().r*1.25*T)continue;const q0=Math.atan2(dy,dx)-p.f,a=Math.abs(Math.atan2(Math.sin(q0),Math.cos(q0)));if(a>1.5&&d>T*3)continue;const q=d+a*T*3-(z===p._lk?T*1.5:0);if(q<b){b=q;aimL=z}}}p._lk=aimL}
@@ -1679,7 +1691,7 @@ function xhTick(cw,ch,py){const p=S.p,w=wep(),show=started&&!paused&&!S.over&&!p
 function attack(){const p=S.p,w=wep();if(p.cd>0||S.over||p.jump||p.dead||FIN)return;if(!w.gun){const z=finT();if(z){finGo(z);return}}if(mouseAim())p.f=Math.atan2(mouse.wy-p.y,mouse.wx-p.x);p.cd=w.cd;p.sw=.25;p.rest=Math.max(0,p.rest-(w.auto?.05:.4));
  if(w.gun){const wo=S.weps[S.eq];if(p.rl){p.cd=.1;return}
   if(!(wo.m>0)){p.cd=.3;mouse.dn=0;if(S.inv[AK(w)]>0)reload();else msg('แม็กกาซีนว่างและไม่มี'+NAMES[AK(w)]+'! '+KT('กด Tab เปลี่ยนอาวุธ','แตะปุ่ม "อาวุธ" เพื่อเปลี่ยน'),'bad');return}
-  wo.m--;muzzle=.09;tracer=.09;shakeT=w.pel?.32:w.auto?.06:w.rifle?.26:.15;S.p.gs=(S.p.gs|0)+1;gunShot(ewk(S.p));CO.shot();
+  wo.m--;muzzle=w.bow?0:w.sil?.03:.09;tracer=w.sil&&!w.bow?.04:.09;shakeT=w.sk??(w.pel?.32:w.auto?.06:w.rifle?.26:.15);S.p.gs=(S.p.gs|0)+1;gunShot(ewk(S.p));if(!w.sil)CO.shot();
   if(w.pel){/* ลูกซอง: ยิงทีเดียวกระจายหลายลูก ศัตรูที่อยู่ใกล้โดนหลายลูก */const dm=new Map();let far=null;
    for(let n=0;n<w.pel;n++){const pa=p.f+(Math.random()-.5)*w.spr*(1-.45*aimA);let h=null,hd=aimRg(w)*T*(.75+Math.random()*.25);
     for(const z of foesP()){if(z.hp<=0)continue;const dx=z.x-p.x,dy=z.y-p.y,d=Math.hypot(dx,dy);if(d>hd)continue;const a=Math.abs(((Math.atan2(dy,dx)-pa+Math.PI*3)%(Math.PI*2))-Math.PI);if(a<Math.max(.09,T*.4/Math.max(d,1))){hd=d;h=z}}
@@ -1690,9 +1702,11 @@ function attack(){const p=S.p,w=wep();if(p.cd>0||S.over||p.jump||p.dead||FIN)ret
    return}
   const pf=p.f+(Math.random()+Math.random()-1)*aimSp(),hit=aimHit(pf,aimRg(w)),dmK=1+.3*aimA;aimB=Math.min(.22,aimB+(w.auto?.022:.07));
   p._tr=hit?{x:hit.x,y:hit.y}:{x:p.x+Math.cos(pf)*aimRg(w)*T,y:p.y+Math.sin(pf)*aimRg(w)*T};
-  if(hit){hitX(hit,Math.round(w.d*dmK),p,w.auto?6:w.rifle?24:15);hitMk();if(w.rifle&&!w.auto)hsT=Math.max(hsT,.05);burst(hit.x/T,(hit.y3||0)+1,hit.y/T,0x7a0c0c,w.auto?6:w.rifle?16:10,2.8)}else burst(p._tr.x/T,.1,p._tr.y/T,0xffd27a,w.auto?3:6,1.8);   /* เลือดกระเด็นตรงที่โดน · พลาด = สะเก็ดไฟที่พื้น */
-  shell(p);wearWep();
-  for(const z of S.zs)if(Math.hypot(z.x-p.x,z.y-p.y)<T*16){z.al=10;z.ax=tl(p.x);z.ay=tl(p.y);z.pt=0}
+  if(hit){hitX(hit,Math.round(w.d*dmK),p,w.kb||(w.auto?6:w.rifle?24:15));hitMk();
+    if(w.prc){/* ทะลุไปโดนตัวที่อยู่ข้างหลังในแนวเดียวกัน */const d0=Math.hypot(hit.x-p.x,hit.y-p.y),af=Math.atan2(hit.y-p.y,hit.x-p.x);let pn=0;for(const[d,z]of foesP().filter(z=>z!==hit&&z.hp>0).map(z=>[Math.hypot(z.x-p.x,z.y-p.y),z]).sort((a,b)=>a[0]-b[0])){if(pn>=w.prc)break;const a=Math.atan2(z.y-p.y,z.x-p.x)-af;if(d<=d0||d>w.r*1.25*T||Math.cos(a)<0||Math.abs(Math.sin(a))*d>T*.6)continue;pn++;hitX(z,Math.round(w.d*dmK*(pn>1?.4:.65)),p,w.kb*.6);burst(z.x/T,(z.y3||0)+1,z.y/T,0x7a0c0c,12,2.8);p._tr={x:z.x,y:z.y}}}
+    if(w.bow&&Math.random()<.5){S.inv.bolt=(S.inv.bolt||0)+1;fxt(hit.x,hit.y-6,'เก็บลูกดอกคืน +1','#e6c25a')}if(w.rifle&&!w.auto)hsT=Math.max(hsT,.05);burst(hit.x/T,(hit.y3||0)+1,hit.y/T,0x7a0c0c,w.auto?6:w.rifle?16:10,2.8)}else burst(p._tr.x/T,.1,p._tr.y/T,0xffd27a,w.auto?3:6,1.8);   /* เลือดกระเด็นตรงที่โดน · พลาด = สะเก็ดไฟที่พื้น */
+  if(!w.bow&&ewk(p)!=='revolver')shell(p);wearWep();
+  for(const z of S.zs)if(Math.hypot(z.x-p.x,z.y-p.y)<T*(w.bow?2:w.sil?3.5:16)){z.al=10;z.ax=tl(p.x);z.ay=tl(p.y);z.pt=0}
   return}
  /* อาวุธระยะประชิด: ดาเมจเกิดตอนอาวุธฟาดถึงในท่า ไม่ใช่ตอนกดปุ่ม */
  const tw=w.tw||cl(w.cd*.45,.2,.35),wo=S.eq>=0?S.weps[S.eq]:null;p.sw=tw+.25;
@@ -1796,7 +1810,7 @@ function sndBed(k,v){const c=SN.ctx;if(!c||!SN.b[k])return;let L=SN.loops[k];if(
   for(const q of k==='rain'?[1,.79]:[1]){const s=c.createBufferSource();s.buffer=SN.b[k][0];s.loop=true;s.playbackRate.value=q;s.connect(g);s.start(0,Math.random()*s.buffer.duration*.5);L.s.push(s)}}
  if(L.v!==v){L.v=v;L.g.gain.setTargetAtTime(v,c.currentTime,1.1)}}
 const GV={pistol:.6,rifle:.75,shotgun:.8,mp5:.5};
-function gunShot(k,x,y){if(!snd(k,{v:GV[k]||.6,x,y,r:32,jit:.06})&&x==null)gunSnd(k==='shotgun'?2:k==='rifle'?1:0)}
+function gunShot(k,x,y,dl){const w=WEP[k]||{},q=w.snd||[k,1,GV[k]||.6];if(!snd(q[0],{v:q[2],rate:q[1],x,y,r:w.sil?9:32,jit:.06,dl:dl||0})&&x==null&&!w.sil)gunSnd(w.pel?2:w.rifle&&!w.auto?1:0)}
 const voice=e=>(e.look&&e.look.sex==='f')?'female':'male';
 function sndHurt(e){if((e._vo||0)>performance.now())return;e._vo=performance.now()+450;snd(voice(e),e===S.p?{v:.55}:{v:.45,x:e.x,y:e.y})}
 let stT=0,grT=2,drI=-1,wasAir=false,spx=0,spy=0,spv=0;
@@ -1989,7 +2003,30 @@ const WM={
   m(a){a.p('#8a5832',[.34,-.036,.36,-.044,.52,-.044,.54,-.036,.54,.012,.34,.012],.062);for(let i=0;i<5;i++)a.b(WDD,.01,.05,.065,.37+i*.035,-.018)}},
  mp5:{f(a){a.p(GM,[-.06,-.03,.2,-.035,.24,-.02,.24,.055,-.06,.055],.054);a.p(GD,[.24,-.036,.42,-.024,.42,.04,.24,.05],.058);for(let i=0;i<4;i++)a.b(GB,.02,.034,.061,.275+i*.036,.006);a.h(GD,.013,.42,.3,.066);a.h(GB,.012,.12,.48,.02);a.h(GM,.018,.03,.55,.02);a.t(GB,.02,.005,.43,.09,0,0,0,Math.PI*2,Math.PI/2);a.b(GB,.02,.03,.014,.43,.062);a.h(GB,.02,.03,-.02,.078);
    a.p(GD,[-.03,-.02,.04,-.028,.02,-.145,-.05,-.14],.046);a.t(GD,.03,.006,.07,-.042,0,Math.PI,0,Math.PI);a.b(GD,.008,.028,.012,.066,-.042,0,.25);for(const s of[-1,1])a.h(GB,.007,.22,-.16,.035,s*.022,6);a.p(GB,[-.28,-.08,-.255,-.08,-.255,.06,-.28,.05],.056);a.b(GM,.03,.012,.03,.2,.066,.03)},
-  m(a){a.p('#30343a',[.13,-.03,.195,-.03,.205,-.12,.24,-.205,.178,-.225,.142,-.13],.034);for(let i=0;i<4;i++)a.b(GM,.06,.006,.037,.168+i*.007,-.07-i*.034,0,.1*i)}}
+  m(a){a.p('#30343a',[.13,-.03,.195,-.03,.205,-.12,.24,-.205,.178,-.225,.142,-.13],.034);for(let i=0;i<4;i++)a.b(GM,.06,.006,.037,.168+i*.007,-.07-i*.034,0,.1*i)}},
+ revolver:{f(a){a.p('#7b838c',[-.045,.0,.0,-.012,.13,-.008,.14,.02,.14,.085,.0,.085,-.04,.06],.034);a.h('#8b939c',.0165,.24,.25,.062);a.b('#6a727b',.23,.016,.014,.25,.088);a.h('#6a727b',.009,.15,.21,.032);a.b(GB,.03,.014,.008,.35,.1);a.h(GB,.0115,.004,.371,.062);a.p('#6a727b',[-.045,.055,-.07,.095,-.055,.1,-.02,.078],.014);a.t('#7b838c',.032,.006,.07,-.03,0,Math.PI,0,Math.PI);a.b('#6a727b',.008,.03,.012,.064,-.026,0,.25);a.p('#6b3f22',[-.05,.012,.012,-.004,.0,-.07,-.015,-.15,-.09,-.14,-.07,-.06],.046);a.c('#d8c48a',.007,.007,.049,-.035,-.06,0,0,Math.PI/2,8)},
+  m(a){a.h('#9aa2ab',.036,.085,.075,.046,0,12);for(let i=0;i<6;i++){const q=i*Math.PI/3;a.h(GD,.009,.088,.075,.046+Math.sin(q)*.034,Math.cos(q)*.034,6)}}},
+ silpis:{f(a){WM.pistol.f(a);a.h('#24272c',.026,.23,.39,.053,0,14);for(let i=0;i<3;i++)a.h('#3b4047',.0268,.008,.31+i*.075,.053,0,14);a.h('#4a4f57',.012,.004,.507,.053)},m(a){WM.pistol.m(a)}},
+ uzi:{f(a){a.p(GD,[-.12,.0,.22,.0,.22,.085,-.12,.085],.056);a.b(GB,.3,.016,.04,.04,.092);a.h(GM,.022,.05,.24,.045);a.h(GB,.012,.09,.3,.045);a.b(GB,.03,.03,.02,.06,.108);a.b(GB,.014,.03,.03,.19,.108);a.b(GB,.014,.03,.03,-.1,.108);a.p(GB,[-.03,.0,.04,.0,.035,-.14,-.035,-.14],.046);for(let i=0;i<4;i++)a.b(GM,.07,.006,.049,.0,-.035-i*.026);a.t(GD,.034,.006,.075,-.022,0,Math.PI,0,Math.PI);a.b(GD,.008,.028,.012,.068,-.02,0,.25);for(const z of[-.024,.024])a.b(GM,.14,.01,.008,-.13,.012,z);a.b(GM,.012,.07,.056,-.2,-.012)},
+  m(a){a.b('#30343a',.05,.16,.032,.0,-.2);a.b(GM,.056,.014,.038,.0,-.283)}},
+ ak:{f(a){a.p('#8a5230',[-.36,-.12,-.35,-.005,-.05,.036,.0,.03,.0,-.02,-.1,-.035],.046);a.b(GB,.014,.118,.05,-.36,-.062);a.p(GD,[-.03,-.02,.24,-.02,.24,.045,-.03,.045],.05);a.p('#4a5058',[-.03,.045,.22,.045,.2,.075,.0,.078,-.03,.06],.044);for(let i=0;i<4;i++)a.b(GD,.008,.006,.046,.05+i*.04,.077);a.p('#8a5230',[-.015,-.018,.045,-.02,.02,-.13,-.04,-.125],.042);a.p('#9a5e36',[.25,-.022,.44,-.014,.44,.03,.25,.034],.056);a.p('#9a5e36',[.27,.04,.43,.04,.43,.07,.27,.074],.042);
+   a.h(GD,.0135,.42,.6,.03);a.h(GM,.01,.15,.5,.062);a.p(GB,[.56,.026,.59,.026,.575,.075,.55,.075],.02);a.p(GB,[.74,.03,.77,.03,.764,.095,.748,.095],.014);a.h(GB,.019,.05,.83,.03);a.b(GB,.05,.02,.026,.225,.082);a.t(GD,.032,.006,.085,-.03,0,Math.PI,0,Math.PI);a.b(GD,.008,.03,.012,.078,-.028,0,.25);a.b(GM,.05,.012,.03,.12,.035,.034)},
+  m(a){a.p('#3b4047',[.13,-.02,.2,-.02,.215,-.1,.265,-.19,.2,-.225,.145,-.12],.034);for(let i=0;i<4;i++)a.b(GM,.066,.006,.037,.172+i*i*.006,-.055-i*.036,0,.13*i)}},
+ m4:{f(a){a.p(GD,[-.34,-.1,-.33,.04,-.2,.045,-.2,-.005,-.27,-.03],.044);a.h(GB,.016,.2,-.12,.028);a.p('#34383e',[-.04,-.02,.21,-.026,.24,.0,.24,.06,-.04,.06],.05);a.p(GB,[-.03,-.02,.035,-.024,.01,-.135,-.055,-.13],.042);a.p('#2b2e33',[.24,-.008,.47,-.002,.47,.06,.24,.062],.06);for(let i=0;i<6;i++)a.b(GM,.012,.05,.063,.268+i*.034,.028);a.b(GB,.44,.012,.022,.24,.068);
+   a.h(GD,.0125,.3,.6,.03);a.p(GB,[.5,.03,.55,.03,.525,.115,.515,.115],.014);a.h(GB,.018,.06,.77,.03);a.h(GB,.028,.1,.1,.108);a.h(GB,.032,.02,.05,.108);a.h('#c94a3a',.023,.004,.152,.108);a.h('#7fb4d8',.024,.004,.048,.108);a.b(GD,.05,.03,.024,.1,.08);a.b(GB,.03,.09,.03,.38,-.05);a.t(GD,.03,.006,.075,-.034,0,Math.PI,0,Math.PI);a.b(GD,.008,.028,.012,.068,-.032,0,.25)},
+  m(a){a.p('#3b4047',[.125,-.025,.19,-.025,.2,-.12,.215,-.18,.15,-.19,.135,-.12],.03);for(let i=0;i<4;i++)a.b(GM,.055,.006,.033,.162+i*.005,-.06-i*.032,0,.06*i)}},
+ sniper:{f(a){const O='#566040',D='#414a30';a.p(O,[-.4,-.12,-.4,.035,-.18,.04,-.05,.03,.45,.02,.45,-.02,.05,-.035,.0,-.13,-.05,-.13,-.06,-.04,-.16,-.06,-.22,-.11],.052);a.b(GB,.022,.156,.058,-.41,-.042);a.b(D,.14,.03,.044,-.26,.055);a.p(GD,[-.04,.02,.28,.02,.28,.056,-.04,.056],.044);a.h(GD,.016,.56,.68,.036);for(let i=0;i<3;i++)a.h(GB,.0175,.012,.5+i*.12,.036);a.b(GB,.09,.036,.046,.98,.036);for(const x of[.96,1])a.b('#6a727b',.012,.02,.05,x,.036);
+   a.h('#24272c',.024,.26,.12,.125,0,14);a.h('#24272c',.038,.09,.28,.125,0,14,.028);a.h('#24272c',.033,.06,-.02,.125,0,14);a.h('#7fb4d8',.034,.004,.327,.125,0,14);a.c(GB,.014,.014,.04,.12,.155);for(const x of[.04,.2])a.b(GD,.024,.06,.034,x,.085);a.h(ST,.007,.05,-.02,.046,.045,6);a.s(ST,.024,.024,.024,-.03,.046,.07);
+   for(const z of[-1,1]){a.b(GB,.018,.19,.014,.46,-.1,z*.045,.25,z*-.3);}a.t(GD,.032,.006,.07,-.036,0,Math.PI,0,Math.PI);a.b(GD,.008,.03,.012,.066,-.034,0,.25)},
+  m(a){a.p('#30343a',[.13,-.02,.23,-.02,.23,-.1,.13,-.09],.036);a.b(GM,.106,.012,.04,.18,-.1,0,-.1)}},
+ dbarrel:{f(a){a.p('#7a4526',[-.34,-.125,-.33,.015,-.06,.04,.02,.034,.02,-.02,-.05,-.05,-.14,-.07],.05);a.b('#2f2a26',.018,.14,.054,-.342,-.055);a.p('#8b939c',[-.02,-.025,.1,-.025,.12,.03,.09,.062,-.02,.055],.054);a.b('#6a727b',.06,.01,.02,-.02,.066,0,.2);for(const z of[-.0195,.0195]){a.h(GD,.019,.56,.4,.038,z,12);a.h(GB,.0145,.004,.682,.038,z)}a.b('#565c65',.56,.008,.012,.4,.058);a.s('#e0c050',.012,.012,.012,.67,.066);a.p('#8a5230',[.13,-.022,.36,-.012,.37,.02,.13,.024],.06);for(let i=0;i<4;i++)a.b(WDD,.01,.018,.063,.18+i*.04,-.004);a.t(GD,.034,.006,.045,-.036,0,Math.PI,0,Math.PI);for(const x of[.03,.055])a.b(GD,.007,.028,.012,x,-.034,0,.25)},
+  m(a){for(const z of[-.0195,.0195]){a.h('#b3282a',.014,.02,.125,.038,z,8);a.h('#d9ac3c',.016,.01,.112,.038,z,8)}}},
+ lmg:{f(a){const O='#4a5040';a.p(GB,[-.38,-.1,-.38,.04,-.12,.05,-.12,-.01,-.3,-.05],.052);a.p(O,[-.12,-.03,.3,-.03,.3,.06,-.12,.06],.07);a.p(GD,[-.08,.06,.26,.06,.24,.09,-.06,.09],.066);a.p(GB,[-.03,-.03,.035,-.032,.01,-.15,-.055,-.145],.044);a.p(GD,[.3,-.025,.5,-.015,.5,.05,.3,.055],.064);for(let i=0;i<5;i++)a.b(GB,.014,.03,.067,.325+i*.036,.018);a.h(GD,.018,.46,.7,.035);for(let i=0;i<4;i++)a.h(GB,.0215,.012,.56+i*.075,.035);a.h(GB,.024,.08,.95,.035,0,10,.017);a.h(GM,.012,.24,.62,-.002);
+   a.p(GB,[.86,.04,.89,.04,.88,.105,.868,.105],.014);for(const x of[.36,.44])a.b(GB,.012,.075,.016,x,.085);a.b(GB,.1,.02,.026,.4,.125);for(const z of[-1,1])a.b(GM,.016,.21,.014,.6,-.1,z*.05,.2,z*-.32);a.t(GD,.032,.006,.075,-.045,0,Math.PI,0,Math.PI);a.b(GD,.008,.03,.012,.068,-.042,0,.25);for(let i=0;i<6;i++){a.h('#d9ac3c',.0085,.05,.13,.05-i*.017,.05+Math.sin(i*.5)*.012,6);a.h('#b8703a',.006,.02,.165,.05-i*.017,.05+Math.sin(i*.5)*.012,6)}},
+  m(a){a.b('#566040',.15,.13,.1,.14,-.105,.02);a.b('#414a30',.156,.022,.106,.14,-.045,.02);a.b(GB,.02,.05,.106,.14,-.06,.02)}},
+ crossbow:{f(a){a.p('#7a5230',[-.32,-.11,-.31,.02,-.06,.03,.5,.025,.5,-.02,.06,-.028,.03,-.12,-.03,-.12,-.03,-.035,-.14,-.05],.05);a.b('#2f2a26',.018,.13,.054,-.32,-.045);a.b('#5f3c20',.44,.012,.02,.28,.032);a.b(GD,.06,.04,.07,.47,.005);for(const s of[-1,1]){a.b(GD,.035,.022,.2,.45,.02,s*.12,0,0,s*-.25);a.b('#565c65',.028,.018,.18,.375,.02,s*.29,0,0,s*-.55);a.t(ST,.018,.005,.33,.02,s*.365,0,Math.PI/2);a.b('#e8e2cf',.007,.007,.43,.215,.036,s*.183,0,0,s*.56)}
+   a.t(GD,.045,.008,.56,.0,0,0,0,Math.PI*2,Math.PI/2);a.b(GD,.05,.03,.036,.1,.04);a.h('#24272c',.02,.16,.08,.09);a.h('#7fb4d8',.018,.004,.162,.09);a.t(GD,.032,.006,.075,-.036,0,Math.PI,0,Math.PI);a.b(GD,.008,.03,.012,.068,-.034,0,.25)},
+  m(a){a.h('#c9b48a',.007,.42,.32,.046,0,6);a.p(ST,[.52,.034,.57,.046,.52,.058],.012);for(const s of[-1,1])a.b('#b3282a',.06,.004,.016,.14,.046,s*.012)}}
 };
 const WGEO={},wGeo=k=>WGEO[k]||(WGEO[k]={f:mk3(WM[k].f),m:WM[k].m?mk3(WM[k].m):null});
 function wepMesh(k){const q=wGeo(k),g=new THREE.Group(),r=new THREE.Group(),mm=o=>{const m=new THREE.Mesh(o,wepM);m.castShadow=true;return m};r.add(mm(q.f));if(q.m){const m=mm(q.m);r.add(m);g.userData.mag=m}if(!WEP[k].gun)r.rotation.y=-Math.PI/2;g.add(r);return g}
@@ -2037,7 +2074,9 @@ const IM={
  stom:[a=>{a.l('#5a3a20',[0,-.5,.24,-.5,.27,-.45,.27,.08,.2,.22,.1,.28,.1,.36,0,.36],0,0,0,0,12);a.c('#f0ead6',.275,.275,.36,0,-.18,0,0,0,12);a.b('#3f8a5a',.06,.22,.03,0,-.18,.27);a.b('#3f8a5a',.22,.06,.03,0,-.18,.27);a.c('#e8e8e4',.13,.13,.14,0,.41,0,0,0,10)},[.25,-.2]],
  ammo:[a=>rnd3(a,'#d9ac3c','#a8802a'),[.25,-.3]],
  shell:[a=>{for(let i=0;i<3;i++){const x=(i-1)*.3,z=i===1?.14:0;a.c('#c23030',.12,.12,.56,x,.08,z,0,0,12);a.c('#8e2020',.09,.09,.02,x,.365,z,0,0,6);a.c('#d9ac3c',.126,.126,.2,x,-.28,z,0,0,12);a.c('#a8802a',.14,.14,.04,x,-.39,z,0,0,12)}},[.3,-.3]],
- smg:[a=>{a.p('#4a5058',[-.13,-.5,.05,-.46,.13,.0,.13,.4,-.13,.4,-.13,0],.16,-.12,0,0);for(let i=0;i<4;i++)a.b('#363b42',.2,.02,.17,-.12-(i>2?.02:0),.2-i*.17);a.c('#d9ac3c',.055,.055,.2,-.12,.44,0,-PHI);a.s('#b8703a',.14,.1,.1,.0,.44);for(const[x,z]of[[.2,.05],[.36,.12]]){a.c('#d9ac3c',.065,.065,.26,x,-.32,z);a.l('#b8703a',[.065,0,.055,.08,.02,.15,0,.155],x,-.19,z)}},[.25,-.35]],
+  ar:[a=>{for(let i=0;i<4;i++){const x=(i-1.5)*.24,z=i%2?.1:0;a.c('#d9ac3c',.075,.08,.6,x,-.12,z,0,0,12);a.c('#a8802a',.085,.085,.04,x,-.42,z,0,0,12);a.l('#b8703a',[.07,0,.062,.12,.025,.3,0,.33],x,.18,z)}},[.25,-.3]],
+  bolt:[a=>{for(let i=0;i<3;i++){const x=(i-1)*.2,q=(i-1)*-.2;a.c('#c9b48a',.022,.022,1,x,0,i*.03,q,0,8);a.c('#aab0b8',.002,.05,.16,x-Math.sin(q)*.56,.56*Math.cos(q),i*.03,q,0,4);for(const o of[-1,1])a.b('#b3282a',.05,.2,.012,x+Math.sin(q)*.4+o*.035,-.4,i*.03,q)}},[.15,-.2]],
+  smg:[a=>{a.p('#4a5058',[-.13,-.5,.05,-.46,.13,.0,.13,.4,-.13,.4,-.13,0],.16,-.12,0,0);for(let i=0;i<4;i++)a.b('#363b42',.2,.02,.17,-.12-(i>2?.02:0),.2-i*.17);a.c('#d9ac3c',.055,.055,.2,-.12,.44,0,-PHI);a.s('#b8703a',.14,.1,.1,.0,.44);for(const[x,z]of[[.2,.05],[.36,.12]]){a.c('#d9ac3c',.065,.065,.26,x,-.32,z);a.l('#b8703a',[.065,0,.055,.08,.02,.15,0,.155],x,-.19,z)}},[.25,-.35]],
  dRice:[a=>bowl(a,'#f4f1e6',a=>{a.d('#f7f4ea',.8,.6,.8,0,.02);for(let i=0;i<14;i++)a.s('#fffdf4',.09,.05,.05,Math.cos(i*2.4)*.28*Math.sqrt(i/14),.3-.12*i/14,Math.sin(i*2.4)*.28*Math.sqrt(i/14),i,6)}),[.45,0]],
  dCorn:[a=>{cor(a,'#e0a030','#7a451a');a.c('#8a5a32',.03,.03,.5,0,-.66,0,0,0,6)},[.15,0,-.75]],
  dNood:[a=>bowl(a,'#d08a30',a=>{for(let i=0;i<9;i++)a.t('#f2d880',.1+.03*(i%3),.024,Math.cos(i*2.1)*.18,.07,Math.sin(i*2.1)*.18,0,PHI);a.s('#fff',.24,.08,.2,.16,.1,.12);a.s('#f7b02c',.11,.09,.1,.16,.13,.12);for(const x of[-.2,-.28])a.c('#5aa844',.03,.03,.04,x,.1,.1);for(const z of[-.05,.04])a.c('#6a3a22',.018,.018,.95,.25,.32,z,-.9,0,6)}),[.55,0]],
@@ -2082,7 +2121,7 @@ function icoRun(){let r;const R=256;try{r=new THREE.WebGLRenderer({antialias:tru
  sc.add(new THREE.HemisphereLight(0xffffff,0x8a8478,1.15));dl(0xfff2dc,2.1,-3,5,5);dl(0xa8c4e0,.9,4,-1,2);
  film(r,1.05);const M=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.5,metalness:.12}),mkC=n=>{const c=document.createElement('canvas');c.width=c.height=n;return[c,c.getContext('2d')]};
  const Q=[...Object.keys(WM),...Object.keys(IM)].filter(k=>IC[k]);
- const one=k=>{const w=WM[k],gs=w?[wGeo(k).f,wGeo(k).m].filter(Boolean):[mk3(IM[k][0])],vw=w?(WEP[k].gun?[.2,.32,0]:[.25,.3,Math.PI/4]):IM[k][1],n=w||BAGS[k]||GEAR[k]?R:160,gp=new THREE.Group();
+ const one=k=>{const w=WM[k],gs=w?[wGeo(k).f,wGeo(k).m].filter(Boolean):[mk3(IM[k][0])],vw=w?(WEP[k].bow?[.95,.3,.25]:WEP[k].gun?[.2,.32,0]:[.25,.3,Math.PI/4]):IM[k][1],n=w||BAGS[k]||GEAR[k]?R:160,gp=new THREE.Group();
   gp.quaternion.setFromEuler(new THREE.Euler(vw[0],vw[1],vw[2]||0,'ZXY'));for(const g of gs)gp.add(new THREE.Mesh(g,M));gp.updateMatrixWorld(true);
   let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const g of gs){const p=g.attributes.position;for(let i=0;i<p.count;i++){V.fromBufferAttribute(p,i).applyQuaternion(gp.quaternion);a=Math.min(a,V.x);b=Math.max(b,V.x);c=Math.min(c,V.y);d=Math.max(d,V.y)}}
   const h=Math.max(b-a,d-c)/2*1.07,x=(a+b)/2,y=(c+d)/2;Object.assign(cam,{left:x-h,right:x+h,top:y+h,bottom:y-h});cam.updateProjectionMatrix();sc.add(gp);r.render(sc,cam);sc.remove(gp);
@@ -2659,7 +2698,7 @@ function setBagMesh(g,k){const u=g.userData;if(u.bagM){u.bagM.parent&&u.bagM.par
  {const q=bg.quaternion.clone(),k=bg.scale.x;bg.quaternion.identity();bg.scale.setScalar(1);bake(bg,7,false,5,uu);bg.quaternion.copy(q);bg.scale.setScalar(k)}bn.add(bg);u.bagM=bg}
 function setWeaponMesh(g,k){const hand=g.userData.aR||g.getObjectByName('mixamorigRightHand');if(!hand)return;if(g.userData.wm){g.userData.wm.parent&&g.userData.wm.parent.remove(g.userData.wm);g.userData.wm=null}if(!k||k==='fists')return;
  const wm=wepMesh(k);
- if(g.userData.aR){wm.position.y=-.5;wm.rotation.y=-Math.PI/2}else{const f=1/(TPL.human.s*(g.userData.h||1)*((TPL.human.B.RightHand||{}).s||1));wm.scale.setScalar(f);wm.position.set(0,.08*f,.02*f);if(WEP[k].rifle)wm.rotation.set(3.09,.18,-1.88);else if(k==='pistol'){wm.rotation.set(-2.93,-.02,-1.65);wm.scale.setScalar(f*.72)}else if(TPL.grip){const G2=TPL.grip;wm.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),G2.dir);wm.position.copy(G2.pos).addScaledVector(G2.dir,-.1*f);wm.rotateZ(-2.8)}else wm.rotation.set(Math.PI/2,0,0)}
+ if(g.userData.aR){wm.position.y=-.5;wm.rotation.y=-Math.PI/2}else{const f=1/(TPL.human.s*(g.userData.h||1)*((TPL.human.B.RightHand||{}).s||1));wm.scale.setScalar(f);wm.position.set(0,.08*f,.02*f);if(WEP[k].rifle)wm.rotation.set(3.09,.18,-1.88);else if(WEP[k].gun){wm.rotation.set(-2.93,-.02,-1.65);wm.scale.setScalar(f*.72)}else if(TPL.grip){const G2=TPL.grip;wm.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),G2.dir);wm.position.copy(G2.pos).addScaledVector(G2.dir,-.1*f);wm.rotateZ(-2.8)}else wm.rotation.set(Math.PI/2,0,0)}
  hand.add(wm);g.userData.wm=wm}
 /* จังหวะในท่าโจมตี [เริ่มเหวี่ยง, อาวุธกระทบ] เป็นสัดส่วนของความยาวท่า วัดจากจุดที่มือเคลื่อนเร็วที่สุด */
 /* ท่ากระโดด [ตัวลอยจากพื้น, เท้าแตะพื้น] เป็นสัดส่วนของท่า วัดจากความสูงสะโพก */
@@ -3289,7 +3328,7 @@ function renderUI(force){
  setH($('clock'),`วันที่ ${S.day} · ${String(hh).padStart(2,'0')}:${String(mi).padStart(2,'0')}<small>${isNight()?'กลางคืน':S.hour<7||S.hour>=18?'พลบค่ำ':'กลางวัน'} · ${S.rain?'ฝนตก':'ฟ้าโปร่ง'} · ซอมบี้ ${S.zs.length}</small>`,'clk');
  let a='';if(started&&!S.over){if(paused)a='<b>หยุดเกมอยู่</b> '+KT('กด P เพื่อเล่นต่อ','เปิดเมนูแล้วแตะเล่นต่อ');else if(sel)a=sel==='del'?'<b>โหมดรื้อ</b> '+KT('คลิกสิ่งก่อสร้าง · Esc ออก','แตะสิ่งก่อสร้างที่จะรื้อ'):sel==='rot'?'<b>โหมดหมุน</b> '+KT('คลิกสิ่งก่อสร้างเพื่อหมุนทีละ 90° · Esc ออก','แตะสิ่งก่อสร้างเพื่อหมุนทีละ 90°'):`<b>วาง${BN[sel].n}</b> ${KT('คลิกบนพื้น · '+(RTB[sel]?'<b>R</b> หมุน · ':'')+'คลิกขวา/Esc ออก','แตะพื้นตรงที่จะวาง'+(RTB[sel]?' · ปุ่มหมุนเปลี่ยนทิศ':''))}`;else if(p._a)a=p._a.l+'…';else if(p.dead)a='';else{const g=getInteract(),vt=vaultTarget(),em=wep().gun&&!p.rl&&!(S.weps[S.eq].m>0);a=(g?(g.no?g.l:KT('<b>E</b> ','')+g.l):'')+(vt||p.top?(g?' · ':'')+KT('<b>Space</b> ','')+(p.top?'กระโดดลง (เดินไปทางที่จะลงด้วย)':vt.win?(vt.win>1?'ปีนหน้าต่าง':vt.ins?'เปิดหน้าต่างแล้วปีนออก':'ทุบกระจกปีนเข้าไป (เสียงดัง!)'):vt.climb?'ปีนขึ้นไปยืน':'กระโดดข้าม'):'')+(em?(a||g||vt?' · ':'')+(S.inv[AK(wep())]>0?KT('<b>R</b> รีโหลด','ต้องรีโหลด'):'กระสุนหมด'):'')}}
  setH($('hint'),a,'hint');if(TCH)touchUI();
-  const order=[...GK,'bMil','bFrame','bArmy','bHike','bDuffel','bSchool','wood','nail','scrap','cloth','tent','flashlight','torch','fuel','water','dirty','coffee','energy','ammo','shell','smg','bandage','pain','anti','stom','dRice','dCorn','dNood','dSoup','dFry','dStew','mango','tomato','carrot','corn','cabbage','chips','noodles','fish','can','rice','rot','sTomato','sCarrot','sCabbage','sCorn'];
+  const order=[...GK,'bMil','bFrame','bArmy','bHike','bDuffel','bSchool','wood','nail','scrap','cloth','tent','flashlight','torch','fuel','water','dirty','coffee','energy','ammo','shell','smg','ar','bolt','bandage','pain','anti','stom','dRice','dCorn','dNood','dSoup','dFry','dStew','mango','tomato','carrot','corn','cabbage','chips','noodles','fish','can','rice','rot','sTomato','sCarrot','sCabbage','sCorn'];
   {const cw=carryW(),cp=capW(),r=cw/cp,bw=$('bWt');bw.firstElementChild.style.width=cl(r*100,0,100)+'%';bw.firstElementChild.style.background=r>1?'#c0392b':r>.85?'#c9962e':'#7d8a5a';const tx='น้ำหนัก '+cw.toFixed(1)+'/'+cp+' กก.'+(r>1?' หนักเกิน!':gOv?' ช่องไม่พอ!':'');if(bw.lastElementChild.textContent!==tx)bw.lastElementChild.textContent=tx;
    $('bOpenSt').hidden=!stashNear();
    const ch=(k,n,a)=>`<button class="chip${BAGS[k]?' bag':''}" data-k="${k}" ${a||''}>${icon(k)}${NAMES[k]}<b>${n}</b></button>`;
@@ -3336,7 +3375,7 @@ function renderUI(force){
    ผู้รอดชีวิตบางคนที่รอความช่วยเหลือเป็นนักปล้นปลอมตัว พอเข้าไปชวนจะชักอาวุธออกมา
    ซอมบี้ทำร้ายนักปล้นได้ นักปล้นก็สู้กับซอมบี้ ตายแล้วทิ้งอาวุธและของไว้ที่พื้น */
 let BID=0;
-const BWEP=['knife','bat','baton','crowbar','machete','nailbat','pistol'].filter(k=>WEP[k]);
+const BWEP=['knife','bat','baton','crowbar','machete','nailbat','pistol','revolver','dbarrel'].filter(k=>WEP[k]);
 const foes=()=>S.bd&&S.bd.length?S.zs.concat(S.bd):S.zs,foesP=()=>{const r=rm(S.p);return foes().concat(CO.foes()).filter(z=>rm(z)===r)};
 function seededLook(key,sex){_rng=mulb(hashS(key));const L=randLook('s',sex);_rng=Math.random;return L}
 function bLook(b){if(b.sid!=null)return seededLook('s'+b.sid,SEX[b.sid]);const L=seededLook('b'+b.lsd,null);if(b.lsd%2)L.face='mask';else L.hat='bandana';L.tc=['#2c2c2a','#3a2a24','#2a3440','#4a3a2a'][b.lsd%4];L.hatc='#5a1f1a';return L}
@@ -3414,7 +3453,7 @@ const CO=(()=>{
    let r=prox.get(p.peer);
    if(!r){r={_rp:1,peer:p.peer,x:+pl.x||0,y:+pl.y||0,tx:0,ty:0,hp:100,walk:0,lv:null};prox.set(p.peer,r);if(host||p.peer!==hp)msg(String(pl.nm||'ผู้เล่น').slice(0,16)+' เข้ามาในเกมแล้ว','good')}
    if(r.lv!==pl.lv||!r.look){r.lv=pl.lv;r.look=Object.assign(randLook('p'),pl.lk&&typeof pl.lk==='object'?pl.lk:{})}
-   r.tx=+pl.x||0;r.ty=+pl.y||0;r.f=+pl.f||0;r.mv=pl.mv?1:0;r.y3=+pl.y3||0;r.air=!!pl.air;r.jump=pl.jp?{t:0,jk:pl.jp|0}:null;r.crouch=!!pl.cr;r.lt=pl.lt|0;r.an=pl.an|0;{const g=pl.gs|0,k=WEP[pl.wk]&&WEP[pl.wk].gun?pl.wk:'pistol';if(r.gs!=null&&g>r.gs)for(let n=0;n<Math.min(4,g-r.gs);n++)snd(k,{v:GV[k]||.6,x:r.tx,y:r.ty,r:32,dl:n*.1});r.gs=g}r.tw=+pl.tw||.3;r.jn=pl.jn|0;r.sw=pl.sw?.2:0;
+   r.tx=+pl.x||0;r.ty=+pl.y||0;r.f=+pl.f||0;r.mv=pl.mv?1:0;r.y3=+pl.y3||0;r.air=!!pl.air;r.jump=pl.jp?{t:0,jk:pl.jp|0}:null;r.crouch=!!pl.cr;r.lt=pl.lt|0;r.an=pl.an|0;{const g=pl.gs|0,k=WEP[pl.wk]&&WEP[pl.wk].gun?pl.wk:'pistol';if(r.gs!=null&&g>r.gs)for(let n=0;n<Math.min(4,g-r.gs);n++)gunShot(k,r.tx,r.ty,n*.1);r.gs=g}r.tw=+pl.tw||.3;r.jn=pl.jn|0;r.sw=pl.sw?.2:0;
    r.bf=pl.bf&&typeof pl.bf==='object'?pl.bf:null;r.hp=+pl.hp||0;r.inf=pl.inf?1:0;r.pr=!!pl.pr;{const nd=!!pl.dead;if(nd&&r.dead===false){const k=Array.isArray(pl.kb)?pl.kb:null,n=String(pl.nm||'ผู้เล่น').slice(0,16);if(k&&k[1]===me){S.pk=(S.pk||0)+1;msg('คุณล้ม '+n+' ได้แล้ว! (ล้มผู้เล่นไป '+S.pk+' ครั้ง)','good')}else msg(k?String(k[0]).slice(0,16)+' ล้ม '+n+' ได้แล้ว':n+' ล้มลงแล้ว','bad')}}r.dead=!!pl.dead;r.fn=!!pl.fn;r.aimL=+pl.al||0;r._a=pl.a?{t:0,d:1,chop:pl.a===2}:null;r.wk=WEP[pl.wk]?pl.wk:'fists';r.bag=BAGS[pl.bg]?pl.bg:'';
    r.nm=String(pl.nm||'ผู้เล่น').slice(0,16);r.rl=Array.isArray(pl.rl)?{t:+pl.rl[0]||0,d:+pl.rl[1]||1}:null;if(pl.ht)r.hit=.15;r.pn=Array.isArray(pl.pn)&&pl.pn.length===2&&pl.pn.every(Number.isFinite)?pl.pn:null;if(Array.isArray(pl.ct))for(const e of pl.ct.slice(0,3))if(Array.isArray(e)&&Number.isFinite(e[0])&&e[0]>(r.cn||0)&&typeof e[1]==='string'){r.cn=e[0];const t=e[1].slice(0,80);r.say=[t,performance.now()+6000];chatAdd(r.nm,t)}r.t=now()}
   for(const[k,r]of prox){if(!seen.has(k)){prox.delete(k);if(host||k!==hp)msg(r.nm+' ออกจากเกมแล้ว')}}

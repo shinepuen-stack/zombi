@@ -2553,10 +2553,13 @@ const gAng=o=>o.op?(o.l?1:-1)*o.s*1.45:0;
 function gateTick(i,g,dt){const o=S.obj[i],u=g.userData;if(!o||o.t!=='gdoor')return;if((o.op|0)!==u.op){u.op=o.op|0;if(!o.l||S.obj[i-1]?.t!=='gdoor')snd('door',{x:(i%W+.5)*T,y:(((i/W)|0)+.5)*T,v:.5,r:13,rate:u.op?1:1.25})}
  u.lf.rotation.y+=(gAng(o)-u.lf.rotation.y)*Math.min(1,dt*9)}
 /* สร้างโมเดลของเฉพาะรอบกล้อง (แผนที่ใหญ่) และเฉพาะห้องชั้น 2 ที่อยู่ ไกลออกไปลบทิ้ง */
-function syncObjs(){const at=i=>{const k=okey(S.obj[i],i),cur=om.get(i);if((cur?cur.k:'')===k)return;if(cur&&cur.k==='win1'&&k==='win2')glassFx(i);else if(cur&&(cur.k==='win1'&&k==='win3'||cur.k==='win3'&&k==='win1'))snd('door',{x:(i%W+.5)*T,y:(((i/W)|0)+.5)*T,v:.25,r:8,rate:1.6});if(cur){delG(cur.g);om.delete(i)}if(k){const g=mkObj(S.obj[i],i%W,(i/W)|0);world.add(g);om.set(i,{k,g})}};
+let omP=[];const omAt=i=>{const k=okey(S.obj[i],i),cur=om.get(i);if((cur?cur.k:'')===k)return;if(cur&&cur.k==='win1'&&k==='win2')glassFx(i);else if(cur&&(cur.k==='win1'&&k==='win3'||cur.k==='win3'&&k==='win1'))snd('door',{x:(i%W+.5)*T,y:(((i/W)|0)+.5)*T,v:.25,r:8,rate:1.6});if(cur){delG(cur.g);om.delete(i)}if(k){const g=mkObj(S.obj[i],i%W,(i/W)|0);world.add(g);om.set(i,{k,g})}};
+function omPump(ms){const t=performance.now();while(omP.length&&performance.now()-t<ms)omAt(omP.pop()[1])}
+function syncObjs(all){omP=[];
  const cx=Math.floor(camT.x),cz=Math.floor(camT.z),pu=rm(S.p),u=(S.up||[])[pu];
- for(let y=Math.max(0,cz-34);y<=Math.min(WY-1,cz+24);y++)for(let x=Math.max(0,cx-36);x<=Math.min(W-1,cx+36);x++)at(I(x,y));
- if(u)for(let y=u.y;y<u.y+u.h;y++)for(let x=u.x;x<u.x+u.w;x++)at(I(x,y));
+ const rx=TCH?30:36,t0=performance.now();for(let y=Math.max(0,cz-(TCH?30:34));y<=Math.min(WY-1,cz+(TCH?20:24));y++)for(let x=Math.max(0,cx-rx);x<=Math.min(W-1,cx+rx);x++){const i=I(x,y);if(!all&&S.obj[i]&&!om.has(i)){const d=Math.max(Math.abs(x-cx),Math.abs(y-cz));if(d>9||performance.now()-t0>12){omP.push([d,i]);continue}}omAt(i)}
+ omP.sort((a,b)=>b[0]-a[0]);
+ if(u)for(let y=u.y;y<u.y+u.h;y++)for(let x=u.x;x<u.x+u.w;x++)omAt(I(x,y));
  for(const[i,v]of om){const x=i%W,y=(i/W)|0;if(y>=WY?rmP(x*T,y*T)!==pu:Math.abs(x-cx)>44||y-cz<-42||y-cz>32){delG(v.g);om.delete(i)}}}
 function clearObjs(){for(const v of om.values())delG(v.g);om.clear()}
 
@@ -2769,15 +2772,20 @@ function addTnd(inner,B,g){const i=B.Spine2,bn=inner.getObjectByName('mixamorigS
    const o=new THREE.Mesh(tndG[q],q===N-1?mb:m);o.castShadow=!TCH;j.add(o);P.add(j);P=j;out.push([j,k,q])}});bn.add(R);return out}
 const GEO=new Map();
 const BQ=TCH?{hd:1.1,bd:2.9,hn:1.25,ft:1.7,lo:1}:{hd:.56,bd:1.75,hn:.72,ft:1.1},BQZ=TCH?{hd:1.5,bd:3.3,hn:1.45,ft:2,lo:1}:{hd:.95,bd:2.2,hn:.92,ft:1.4};
-function bodyGeo(L){const key=JSON.stringify([L.sex,L.build,L.hair,L.hat,L.face,L.top,L.bot,L.skin,L.hc,L.tc,L.pc,L.sc,L.hatc,L.z,L.blood,L.mouth,L.spk,L.hood,L.vest,L.vt,L.glove,L.cargo,L.pad,L.boot,L.fat,L.kit,L.bare]);let e=GEO.get(key);if(e){GEO.delete(key);GEO.set(key,e);return e}
+/* งานปั้นหนัก จึงทำเป็นขั้นๆ: geoReq จองคิว, geoPump ทำต่อเฟรมละไม่กี่มิลลิวินาที, bodyGeo ทำให้เสร็จทันทีเมื่อจำเป็น */
+const GQ=new Map(),geoKey=L=>JSON.stringify([L.sex,L.build,L.hair,L.hat,L.face,L.top,L.bot,L.skin,L.hc,L.tc,L.pc,L.sc,L.hatc,L.z,L.blood,L.mouth,L.spk,L.hood,L.vest,L.vt,L.glove,L.cargo,L.pad,L.boot,L.fat,L.kit,L.bare]);
+function bodyGeo(L){const key=geoKey(L),e=GEO.get(key);if(e){GEO.delete(key);GEO.set(key,e);return e}const it=GQ.get(key)||bodyG(L,key);GQ.delete(key);let q;while(!(q=it.next()).done);return q.value}
+function geoReq(L){const key=geoKey(L);if(GEO.has(key))return true;if(!GQ.has(key))GQ.set(key,bodyG(L,key));return false}
+function geoPump(ms){const t=performance.now();for(const[k,it]of GQ){try{do{if(it.next().done){GQ.delete(k);break}if(performance.now()-t>ms)return}while(1)}catch(e){GQ.delete(k);console.warn(e)}if(performance.now()-t>ms)return}}
+function* bodyG(L,key){let e;
  const J=TPL.human.J,q=Object.assign({J},L.z?BQZ:BQ),{LY,RW}=lookLayers(L,q),P=[],N=[],C=[],SF=[],SI=[],SW=[],IX=[],bi=new Map(),bx=n=>{let i=bi.get(n);if(i==null)bi.set(n,i=bi.size);return i},c0=new THREE.Color(),c1=new THREE.Color();
- const ms=LY.map(sculptLayer),occ=(x,y,z)=>{let d=4;for(const m of ms){const v=m.at(x,y,z);if(v<d)d=v}return d},wgt=ws=>{ws.sort((a,b)=>b[1]-a[1]);let t=0;for(let i=0;i<4;i++)t+=ws[i]?ws[i][1]:0;for(let i=0;i<4;i++){SI.push(ws[i]?ws[i][0]:0);SW.push(ws[i]?ws[i][1]/t:0)}};
- LY.forEach((ly,li)=>{const m=ms[li],b0=P.length/3,pr=ly.p.filter(p=>!p.o.sub),ds=new Float64Array(pr.length),tau=ly.tau||2;c0.set(ly.c);
-  for(let i=0;i<m.V.length;i+=3){const x=m.V[i],y=m.V[i+1],z=m.V[i+2],nx=m.N[i],ny=m.N[i+1],nz=m.N[i+2];let mn=1e9,bp=pr[0];for(let k=0;k<pr.length;k++){const d=ds[k]=pr[k].f(x,y,z);if(d<mn){mn=d;bp=pr[k]}}
+ const ms=[];for(let i=0;i<LY.length;i++){ms.push(sculptLayer(LY[i],i,LY));yield}const occ=(x,y,z)=>{let d=4;for(const m of ms){const v=m.at(x,y,z);if(v<d)d=v}return d},wgt=ws=>{ws.sort((a,b)=>b[1]-a[1]);let t=0;for(let i=0;i<4;i++)t+=ws[i]?ws[i][1]:0;for(let i=0;i<4;i++){SI.push(ws[i]?ws[i][0]:0);SW.push(ws[i]?ws[i][1]/t:0)}};
+ for(let li=0;li<LY.length;li++){const ly=LY[li],m=ms[li],b0=P.length/3,pr=ly.p.filter(p=>!p.o.sub),ds=new Float64Array(pr.length),tau=ly.tau||2;c0.set(ly.c);
+  for(let i=0;i<m.V.length;i+=3){if(i%360===357)yield;const x=m.V[i],y=m.V[i+1],z=m.V[i+2],nx=m.N[i],ny=m.N[i+1],nz=m.N[i+2];let mn=1e9,bp=pr[0];for(let k=0;k<pr.length;k++){const d=ds[k]=pr[k].f(x,y,z);if(d<mn){mn=d;bp=pr[k]}}
    const W=new Map();for(let k=0;k<pr.length;k++){const w=Math.exp((mn-ds[k])/tau);if(w<.02)continue;const bn=pr[k].b;if(typeof bn==='string'){const j=bx(bn);W.set(j,Math.max(W.get(j)||0,w))}else for(const[n,a]of bn){const j=bx(n);W.set(j,Math.max(W.get(j)||0,w*a))}}wgt([...W]);
    c1.copy(c0);ly.col&&ly.col(x,y,z,c1,bp.o);const a=.42+.58*Math.min(1,Math.max(0,(occ(x+nx*2.2,y+ny*2.2,z+nz*2.2)/2.2*.5+occ(x+nx*4,y+ny*4,z+nz*4)/4*.5)));
    P.push(x,y,z);N.push(nx,ny,nz);C.push(Math.max(0,c1.r*a),Math.max(0,c1.g*a),Math.max(0,c1.b*a));SF.push(ly.rg??.8,ly.ty||0)}
-  for(let i=0;i<m.I.length;i+=3)IX.push(b0+m.I[i],b0+m.I[i+2],b0+m.I[i+1])});
+  for(let i=0;i<m.I.length;i+=3)IX.push(b0+m.I[i],b0+m.I[i+2],b0+m.I[i+1]);yield}
  const mt=new THREE.Matrix4(),nm=new THREE.Matrix3(),v=new THREE.Vector3();for(const r of RW){const g=r.g,b0=P.length/3,A=g.attributes;mt.compose(new THREE.Vector3(...r.p),new THREE.Quaternion().setFromEuler(new THREE.Euler(...r.r,'ZYX')),new THREE.Vector3(...r.s));nm.getNormalMatrix(mt);const j=bx(r.b);
   for(let i=0;i<A.position.count;i++){v.fromBufferAttribute(A.position,i);c1.set(typeof r.c==='function'?r.c(v.x,v.y,v.z):r.c);v.applyMatrix4(mt);P.push(v.x,v.y,v.z);v.fromBufferAttribute(A.normal,i).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z);C.push(c1.r,c1.g,c1.b);SF.push(r.rg,r.ty);SI.push(j,0,0,0);SW.push(1,0,0,0)}
   if(g.index)for(const i of g.index.array)IX.push(b0+i);else for(let i=0;i<A.position.count;i++)IX.push(b0+i);g.dispose()}
@@ -2854,8 +2862,12 @@ function buildChar(kind,L){
  return g}
 function humanClips(L){const o=Object.assign({},TPL.human.clips,(TPL.sx||{})[L.sex==='f'?'f':'m']);if(TPL.sx)for(const st of'ipwrc')for(const[n,c]of Object.entries(TPL.sx[st]))o[st+'_'+n]=c;return o}
 const ZPL=[],ZPN=TCH?10:22,zPool=id=>{const k=(typeof id==='number'?id:hashS(String(id)))%ZPN;if(!ZPL[k]){const q=_rng;_rng=mulb(hashS('zp'+k));ZPL[k]=randLook('z');_rng=q}return Object.assign({},ZPL[k],{h:[.93,1,1,1.07][(id>>>3)%4||0]})};
-let zpW=0;function warmZ(){if(zpW>=ZPN+7||!TPL.human||!TPL.human.J)return;try{bodyGeo(zpW<7?zpW<6?vLook(zpW+1):vLook(3,1):zPool(zpW-7))}catch(e){console.warn(e)}zpW++}
-function mkChar(e,kind){if(CO.on&&kind!=='p'&&!e.look)_rng=mulb(hashS(kind+e.id));if(!e.look)e.look=kind==='z'&&!e.cr&&!e.scr&&!e.v?zPool(e.id):randLook(kind,kind==='s'?SEX[e.id]:null);if(kind==='z'&&(e.cr||e.scr||e.v)&&!e.look.sp)zLook(e);if(!e.look.sex)e.look.sex=kind==='s'&&SEX[e.id]||(kind==='p'?'m':rnd()<.5?'m':'f');_rng=Math.random;if(e.look.sex==='f'&&/beard|mustache/.test(e.look.face))e.look.face='none';const g=buildChar(kind,e===S.p?gearLook(e.look):kind==='s'&&e.gr?gearLook(e.look,e.gr):e.look);g.userData.an=e.an||0;g.userData.jn=e.jn||0;scene.add(g);return g}
+let zpW=0;function warmZ(){if(zpW>=ZPN+7||!TPL.human||!TPL.human.J)return;if(GQ.size)return;try{geoReq(zpW<7?zpW<6?vLook(zpW+1):vLook(3,1):zPool(zpW-7))}catch(e){console.warn(e)}zpW++}
+let mkN=0;
+function lookL(e,kind){if(CO.on&&kind!=='p'&&!e.look)_rng=mulb(hashS(kind+e.id));if(!e.look)e.look=kind==='z'&&!e.cr&&!e.scr&&!e.v?zPool(e.id):randLook(kind,kind==='s'?SEX[e.id]:null);if(kind==='z'&&(e.cr||e.scr||e.v)&&!e.look.sp)zLook(e);if(!e.look.sex)e.look.sex=kind==='s'&&SEX[e.id]||(kind==='p'?'m':rnd()<.5?'m':'f');_rng=Math.random;if(e.look.sex==='f'&&/beard|mustache/.test(e.look.face))e.look.face='none';return e===S.p?gearLook(e.look):kind==='s'&&e.gr?gearLook(e.look,e.gr):e.look}
+/* ตัวใหม่รอจนปั้นเสร็จก่อนจึงโผล่ และสร้างไม่เกินเฟรมละ 1-2 ตัว */
+function charOk(e,kind){if(!TPL.human||!TPL.human.J)return true;if(mkN<=0)return false;const L=lookL(e,kind);if(!(L.body==='kachujin'&&!L.z)&&!geoReq(L))return false;mkN--;return true}
+function mkChar(e,kind){const g=buildChar(kind,lookL(e,kind));g.userData.an=e.an||0;g.userData.jn=e.jn||0;scene.add(g);return g}
 const clipSpd=c=>(c&&TPL.spd&&TPL.spd.get(c))||1.5;
 /* ท่าถือปืนของท่อนบน (ทิศของกระดูกเทียบกับทางที่ตัวหัน วัดจากท่าในแพ็ก) ใช้ทับเมื่อท่าที่เล่นอยู่ไม่ใช่ท่าถือปืน เช่น ย่องถือปืนพก หรือไฟล์ท่าอาวุธโหลดไม่มา */
 const GPB=['Spine2','RightShoulder','RightArm','RightForeArm','RightHand','LeftShoulder','LeftArm','LeftForeArm','LeftHand'],GPOSE={
@@ -2968,11 +2980,11 @@ function animChar(e,g,kind,dt,tm){
   if(kind==='p'&&ewp(e).gun&&!mv&&!e.sw)u.aR.rotation.z=Math.PI/2}
  const fl=e.hit>0?.8:0;u.ms.sh.emissive.setScalar(fl);u.ms.sk.emissive.setScalar(fl)}
 let dying=[];
-function syncChars(dt,tm){
+function syncChars(dt,tm){geoPump(TCH?3:4);mkN=TCH?1:2;
  const live=new Set(),pu=rm(S.p);const list=[[S.p,'p'],...S.zs.map(z=>[z,'z']),...S.sv.filter(s=>!s.out).map(s=>[s,'s']),...CO.rp().map(r=>[r,'r']),...(S.bd||[]).map(b=>[b,'r'])];
  for(const[e,k]of list){live.add(e);let g=cm.get(e);if(!g&&k==='z'&&(rm(e)!==pu||Math.abs(e.x-S.p.x)>30*T||Math.abs(e.y-S.p.y)>26*T))continue;
   if(g&&k==='p'&&g.userData.lv!==(S.p.lv||0)){scene.remove(g);g=null}if(g&&k==='r'&&g.userData.lv!==e.lv){scene.remove(g);g=null}
-  if(g&&k==='s'&&(g.userData.lv||0)!==(e.lv||0)){scene.remove(g);g=null}if(g&&k==='z'&&e.v===3&&!!e.ab!==!!g.userData.ab){scene.remove(g);g=null;if(e.look)e.look.sp=0}if(!g){g=mkChar(e,k==='r'?'p':k);if(k==='z')g.userData.ab=e.ab;if(k==='s')g.userData.lv=e.lv||0;if(k==='p')g.userData.lv=S.p.lv||0;if(k==='r')g.userData.lv=e.lv;cm.set(e,g)}
+  if(g&&k==='s'&&(g.userData.lv||0)!==(e.lv||0)){scene.remove(g);g=null}if(g&&k==='z'&&e.v===3&&!!e.ab!==!!g.userData.ab){scene.remove(g);g=null;if(e.look)e.look.sp=0}if(!g&&e!==S.p&&!cm.has(e)&&!charOk(e,k==='r'?'p':k))continue;if(!g){g=mkChar(e,k==='r'?'p':k);if(k==='z')g.userData.ab=e.ab;if(k==='s')g.userData.lv=e.lv||0;if(k==='p')g.userData.lv=S.p.lv||0;if(k==='r')g.userData.lv=e.lv;cm.set(e,g)}
   const vf=vo(e.x,e.y),vis=(vf.u<0||vf.u===pu)&&Math.abs(e.x/T+vf.x-camT.x)<22&&Math.abs(e.y/T+vf.z-camT.z)<18;g.visible=vis;if(vis)animChar(e,g,k==='r'||(k==='s'&&e.wk)?'p':k,dt,tm);
   if(k==='p'){const wk=S.eq>=0&&S.weps[S.eq]?S.weps[S.eq].k:'fists';if(g.userData.wk!==wk){g.userData.wk=wk;setWeaponMesh(g,wk)}const bk=S.bag||'';if(g.userData.mx&&g.userData.bk!==bk){g.userData.bk=bk;setBagMesh(g,bk)}}
   if(k==='s'){const wk=e.wk||'fists';if((g.userData.wk||'fists')!==wk){g.userData.wk=wk;setWeaponMesh(g,wk)}}
@@ -3212,7 +3224,7 @@ function howTo(cont){overlay(`<h2>วิธีเล่น</h2><p>เมือ�
 <div class="row"><button id="oBack" class="on">กลับหน้าหลัก</button></div>`,{oBack:()=>intro(cont)})}
 function go(){started=true;hideOv();landscape()}
 function fresh(){S=newGame();resetScene()}
-function resetScene(){_stC=null;setSize(S.w||128,S.h||96,S.wy||96);setVO();buildUp(-1);camT.set(S.p.x/T+vo(S.p.x,S.p.y).x,0,S.p.y/T+vo(S.p.x,S.p.y).z);miniT=0;objT=0;if(S.base){BASE.x=S.base.x;BASE.y=S.base.y}addGates();clearObjs();clearChars();buildStatics();syncObjs();sig={}}
+function resetScene(){_stC=null;setSize(S.w||128,S.h||96,S.wy||96);setVO();buildUp(-1);camT.set(S.p.x/T+vo(S.p.x,S.p.y).x,0,S.p.y/T+vo(S.p.x,S.p.y).z);miniT=0;objT=0;if(S.base){BASE.x=S.base.x;BASE.y=S.base.y}addGates();clearObjs();clearChars();buildStatics();syncObjs(1);sig={}}
 function gameOver(){if(S.over)return;S.over=true;S.p.dead=S.p.dead||{t:9};sel=null;setP(null);if(CO.on){CO.dead();save();return}save();
  const why={zombie:'ถูกซอมบี้รุมทำร้ายจนเสียชีวิต',raider:'ถูกนักปล้นทำร้ายจนเสียชีวิต',hunger:'ขาดอาหารและน้ำจนร่างกายทนไม่ไหว',inf:'เชื้อซอมบี้ลุกลามจนหมดลมหายใจ'}[S.p.cause]||'ไม่รอดจากเมืองนี้',nm=(S.name||'คุณ').replace(/[&<>"]/g,'');
  overlay(`<h2>คุณไม่รอด...</h2><p>${nm} ${why}</p><div class="stats"><b>${S.day}</b><span>วันที่รอด</span><b>${S.kills}</b><span>ซอมบี้ที่กำจัด</span><b>${S.blds.filter(b=>b.f).length}</b><span>สถานที่ที่สำรวจ</span><b>${recruits().length}</b><span>เพื่อนร่วมทีม</span></div><div class="row"><button id="oSame" class="on">เริ่มใหม่ด้วยตัวละครเดิม</button><button id="oAgain">สร้างตัวละครใหม่</button></div>`,
@@ -3351,9 +3363,9 @@ function lab(wx,wz,h,html,cls){const vf=vo(wx*T,wz*T);if(vf.u>=0&&vf.u!==rm(S.p)
  if(el._c!==cls){el.className='lb '+cls;el._c=cls}if(el._h!==html){el.innerHTML=html;el._h=html}el.style.transform=`translate(${x|0}px,${y|0}px) translate(-50%,-100%)`;el.style.display='';lpi++}
 function daylight(h){if(h>=7&&h<18)return 1;if(h>=18&&h<21)return 1-(h-18)/3;if(h>=4&&h<7)return(h-4)/3;return 0}
 const cDay=new THREE.Color(0x87929a),cNight=new THREE.Color(0x06080d),cDark=new THREE.Color(0x010204),cRain=new THREE.Color(0x5b646b),tmpC=new THREE.Color();
-let zpK=60,titleA=0,prM=2,prN=0,prT=0,prL=0;function render(dt,tm){
+let zpK=60,titleA=0,prM=TCH?1.5:2,prN=0,prT=0,prL=0;function render(dt,tm){
  const cw=cv.clientWidth,ch=cv.clientHeight;if(!cw||!ch)return;
- if(started&&!paused&&document.visibilityState==='visible'&&document.hasFocus()){const t=performance.now(),q=(t-prL)/1000;prL=t;if(q<.5){prN++;prT+=q}if(prT>4){if(prN/prT<(TCH?27:40)){prM=Math.min(prM,devicePixelRatio||1);if(!TCH&&sun.shadow.mapSize.x>2048){sun.shadow.mapSize.set(2048,2048);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}else prM=Math.max(TCH?.9:.7,prM-(TCH?.35:.2))}prN=prT=0}}
+ if(started&&!paused&&document.visibilityState==='visible'&&document.hasFocus()){const t=performance.now(),q=(t-prL)/1000;prL=t;if(q<2.5){prN++;prT+=q}if(prT>(TCH?2.5:4)){const lo=TCH&&prM<=.8&&prN/prT<20;if(lo&&sun.castShadow)sun.castShadow=false;if(prN/prT<(TCH?27:40)){prM=Math.min(prM,devicePixelRatio||1);if(!TCH&&sun.shadow.mapSize.x>2048){sun.shadow.mapSize.set(2048,2048);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}else prM=Math.max(TCH?.8:.7,prM-(TCH?.35:.2))}prN=prT=0}}
  const pr=Math.min(prM,devicePixelRatio||1);if(renderer.getPixelRatio()!==pr)renderer.setPixelRatio(pr);
  const sz=renderer.getSize(new THREE.Vector2());if(sz.x!==cw||sz.y!==ch){renderer.setSize(cw,ch,false);camera.aspect=cw/ch;camera.updateProjectionMatrix()}
  const tiOn=!started&&!creating&&$('ovl').classList.contains('ti')&&!$('ovl').hidden;$('stage').classList.toggle('titling',tiOn);if(tiOn)titleA+=dt*.045;
@@ -3388,7 +3400,7 @@ let zpK=60,titleA=0,prM=2,prN=0,prT=0,prL=0;function render(dt,tm){
  trTick(dt);
  rain.visible=!!S.rain;if(rain.visible){rain.position.set(camT.x,0,camT.z);for(let i=0;i<RN;i++){let y=rp[i*6+1]-dt*17;if(y<0)y+=14;rp[i*6+1]=y;rp[i*6+4]=y+.42}rg.attributes.position.needsUpdate=true}
  if(statics&&statics.userData.water){const w=statics.userData.water.material;w.opacity=.5+Math.sin(tm*1.5)*.06;w.map.offset.set(tm*.025%1,Math.sin(tm*.4)*.06)}gsTick(tm);
- objT-=dt;if(objT<=0){objT=.2;syncObjs();for(const[i,v]of om){const dx=v.g.position.x-camT.x,dz=v.g.position.z-camT.z;v.g.visible=Math.abs(dx)<32&&dz>-30&&dz<20}}   /* ซ่อนของที่อยู่นอกจอ */
+ omPump(TCH?3:4);objT-=dt;if(objT<=0){objT=.2;syncObjs();for(const[i,v]of om){const dx=v.g.position.x-camT.x,dz=v.g.position.z-camT.z;v.g.visible=Math.abs(dx)<32&&dz>-30&&dz<20}}   /* ซ่อนของที่อยู่นอกจอ */
  syncChars(dt,tm);fx3Tick(dt);zUi(dt);
  if(sel&&(TCH?BN[sel]:mouse.x>=0)&&started){const[gx,gy]=bTile();ghost.visible=inb(gx,gy);const hgt=BN[sel]?.05:1.3;if(BN[sel]&&ghost.visible)preview(gx,gy,!canPlace(BN[sel],gx,gy));else preview();ghost.scale.set(1,hgt,1);ghost.position.set(gx+.5+vf.x,hgt/2+py,gy+.5+vf.z);
   ghost.material.color.set(sel==='del'?0xff6a4a:sel==='rot'?0xe6c25a:canPlace(BN[sel],gx,gy)?0xff5a4a:0x9fe07a)}else{ghost.visible=false;preview()}
@@ -3808,13 +3820,13 @@ $('bCo').onclick=()=>{setP(null);CO.lobby()};
 
 /* ---------- loop ---------- */
 let last=performance.now();
-function loop(now){let dt=Math.min(.05,(now-last)/1000);last=now;if(hsT>0){hsT-=dt;if(!CO.on)dt*=.07}
- if(started&&!paused&&!creating&&!svOpen&&($('fsg').hidden||CO.on)){if(!S.over)update(dt);else if(CO.host)worldTick(dt)}
- CO.tick(dt);
- render(dt,now/1000);sndTick(dt);tickCreator(dt);tickGear(dt);tickMap();
+let lpE='';const lpTry=f=>{try{f()}catch(e){const m=String(e&&e.message);if(m!==lpE){lpE=m;setTimeout(()=>{throw e})}}};
+function loop(now){requestAnimationFrame(loop);let dt=Math.min(.05,(now-last)/1000);last=now;if(hsT>0){hsT-=dt;if(!CO.on)dt*=.07}
+ lpTry(()=>{if(started&&!paused&&!creating&&!svOpen&&($('fsg').hidden||CO.on)){if(!S.over)update(dt);else if(CO.host)worldTick(dt)}});
+ lpTry(()=>CO.tick(dt));
+ lpTry(()=>render(dt,now/1000));lpTry(()=>{sndTick(dt);tickCreator(dt);tickGear(dt);tickMap()});
  toastT-=dt;if(toastT<=0)$('toast').style.opacity=0;
- uiT-=dt;if(uiT<=0){uiT=.25;renderUI()}
- requestAnimationFrame(loop)}
+ uiT-=dt;if(uiT<=0){uiT=.25;lpTry(renderUI)}}
 setInterval(()=>{if(started&&(!S.over||CO.on))save()},20000);
 
 function start(d){
